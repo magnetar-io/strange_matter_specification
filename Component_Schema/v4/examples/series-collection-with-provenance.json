@@ -1,0 +1,23 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Series.Collection",
+    "SchemaVersion": "1.0",
+    "UsedAsA": "Collection",
+    "KomponentClassfication": {
+      "type": "meeting series",
+      "object": "meeting"
+    },
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000001",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000002",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000003",
+    "PayloadDataType": "application/json",
+    "Name": "Team Meetings"
+  },
+  "Provenance": {
+    "Context": {
+      "ProjectName": "Example Project",
+      "ProjectNumber": "EX-001"
+    }
+  }
+}

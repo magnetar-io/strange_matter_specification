@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Strange Matter component envelope, V4 draft",
+  "version": "4.0-draft",
+  "date": "2026-11-25",
+  "description": "Draft three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance contains optional source and project facts, and Payload contains app-owned data. A member may reference the exact version of a collection that supplies shared provenance.",
+  "type": "object",
+  "required": ["Instance"],
+  "properties": {
+    "Instance": { "$ref": "#/$defs/Instance" },
+    "Provenance": { "$ref": "#/$defs/Provenance" },
+    "Payload": {
+      "description": "The component type or producing app defines the value, URI, or encoded binary representation. Omit this member when the API returns only the component's identifying information."
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "UUIDv7": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "Instance": {
+      "type": "object",
+      "description": "Identity, type, classification, lifecycle, format, and member-specific facts. This object is sufficient to select the component without opening Payload or fetching Provenance.",
+      "required": [
+        "ComponentType",
+        "SchemaVersion",
+        "UsedAsA",
+        "KomponentClassfication",
+        "Status",
+        "EntityGUID",
+        "ComponentGUID",
+        "ComponentVersionGUID",
+        "PayloadDataType"
+      ],
+      "properties": {
+        "ComponentType": { "type": "string", "minLength": 1 },
+        "SchemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+        "UsedAsA": {
+          "enum": ["Instance", "Typical", "Archetype", "Relationship", "Group", "Collection"]
+        },
+        "KomponentClassfication": { "$ref": "#/$defs/KomponentClassfication" },
+        "Status": {
+          "enum": ["draft", "active", "pending_review", "approved", "issued", "superseded", "expired", "archived", "deprecated"]
+        },
+        "EntityGUID": { "$ref": "#/$defs/UUIDv7" },
+        "ComponentGUID": { "$ref": "#/$defs/UUIDv7" },
+        "ComponentVersionGUID": { "$ref": "#/$defs/UUIDv7" },
+        "PayloadDataType": { "type": "string", "minLength": 1 },
+        "Name": { "type": "string" },
+        "Number": { "type": "string" },
+        "Date": { "type": "string", "format": "date-time" },
+        "ForeignIDs": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "type": "string" } }
+        },
+        "Locator": {
+          "$ref": "#/$defs/Locator",
+          "description": "Optional component-specific source location, such as a particular file, page, or position. Common project and source context belongs in Provenance or a referenced collection."
+        },
+        "SpatialContext": { "$ref": "#/$defs/SpatialContext" },
+        "Series": { "$ref": "#/$defs/Series" },
+        "fractionalIndex": { "type": "string", "minLength": 1 },
+        "Extends": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/UUIDv7" },
+          "description": "EntityGUIDs of entities this component extends or participates in, including a series collection."
+        },
+        "SharedProvenanceRef": { "$ref": "#/$defs/SharedProvenanceRef" },
+        "Assignment": { "$ref": "#/$defs/Assignment" }
+      },
+      "additionalProperties": false
+    },
+    "SharedProvenanceRef": {
+      "type": "object",
+      "description": "Exact collection version whose Provenance supplies common information. The collection entity alone is not enough because its metadata may change between versions. A resolver must verify that the target is a Collection and that any Extends membership agrees with CollectionEntityGUID.",
+      "required": ["CollectionEntityGUID", "CollectionComponentVersionGUID"],
+      "properties": {
+        "CollectionEntityGUID": { "$ref": "#/$defs/UUIDv7" },
+        "CollectionComponentVersionGUID": { "$ref": "#/$defs/UUIDv7" }
+      },
+      "additionalProperties": false
+    },
+    "Provenance": {
+      "type": "object",
+      "description": "Optional separately retrievable origin and shared context. On a collection, these facts can apply to its members through their SharedProvenanceRef. Component-specific provenance can be returned separately for exceptions.",
+      "properties": {
+        "AuthorIdentifier": { "type": "string", "format": "email" },
+        "Context": { "$ref": "#/$defs/Context" }
+      },
+      "additionalProperties": false
+    },
+    "Locator": {
+      "type": "object",
+      "description": "Component-specific source location used for selection without fetching provenance.",
+      "properties": {
+        "Path": { "type": "string", "format": "uri-reference" },
+        "Document": {
+          "type": "object",
+          "properties": {
+            "Name": { "type": "string" },
+            "LocalContext": {
+              "type": "object",
+              "required": ["Kind", "Reference"],
+              "properties": {
+                "Kind": { "enum": ["page", "sheet", "cell", "tab", "layer", "category"] },
+                "Reference": { "type": "string" }
+              },
+              "additionalProperties": false
+            },
+            "PositionReference": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "Context": {
+      "type": "object",
+      "description": "Source and project context, preserving V3's Context shape while allowing it to be placed with the component or separately in Provenance.",
+      "properties": {
+        "Path": { "type": "string", "format": "uri-reference" },
+        "Document": {
+          "type": "object",
+          "properties": {
+            "Name": { "type": "string" },
+            "LocalContext": {
+              "type": "object",
+              "required": ["Kind", "Reference"],
+              "properties": {
+                "Kind": { "enum": ["page", "sheet", "cell", "tab", "layer", "category"] },
+                "Reference": { "type": "string" }
+              },
+              "additionalProperties": false
+            },
+            "PositionReference": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "ProjectName": { "type": "string" },
+        "ProjectNumber": { "type": "string" },
+        "Alias1": { "type": "string" },
+        "Alias2": { "type": "string" },
+        "Alias3": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "KomponentClassfication": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "creator": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "object": { "type": "string", "minLength": 1 },
+        "phase": { "type": "string", "minLength": 1 },
+        "measurement": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "SpatialContext": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["contextType", "referencedEntityGUIDs"],
+          "properties": {
+            "contextType": { "type": "string", "minLength": 1 },
+            "referencedEntityGUIDs": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/UUIDv7" }
+            },
+            "attributes": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "Series": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "value"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "value": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "Assignment": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "type": "string" },
+          {
+            "type": "object",
+            "required": ["action"],
+            "properties": {
+              "action": { "type": "string" },
+              "assignment": { "type": "string" },
+              "dueDate": { "type": "string", "format": "date-time" }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
