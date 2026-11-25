@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "StrangeMatter.Series.Collection",
+  "title": "StrangeMatter.Collection.Series",
   "version": "1.0",
-  "description": "A named series collection whose Payload is an array of exact component-version references. Its shared source context belongs in Provenance; its entity name belongs in a separate Identity component.",
+  "description": "A named series collection whose Payload is an array of exact component-version references. Its entity name belongs in a separate Identity component. Its Provenance.Context may state project or source context shared with listed versions; Provenance.AuthorIdentifier remains the author of the series collection only.",
   "allOf": [
     {
       "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
@@ -14,7 +14,7 @@
       "type": "object",
       "properties": {
         "ComponentType": {
-          "const": "StrangeMatter.Series.Collection"
+          "const": "StrangeMatter.Collection.Series"
         },
         "SchemaVersion": {
           "const": "1.0"
@@ -55,7 +55,7 @@
           "type": "object",
           "properties": {
             "ComponentType": {
-              "const": "StrangeMatter.Series.Collection"
+              "const": "StrangeMatter.Collection.Series"
             }
           }
         }

@@ -9,7 +9,7 @@ Every type schema constrains `Instance.InheritsFrom.ComponentType` to its own `C
 | Directory | Scope |
 | --- | --- |
 | `Identity/` | First component for each new entity; human-facing identity payload. |
-| `Collections/` | Collection metadata and coverage of exact component versions. |
+| `Collections/` | Collection types with distinct membership and relationship payload contracts. |
 | `Recordings/` | Capture sessions, media tracks, events, logs, transcripts, and transcript provenance. |
 | `Views/` | View-specific geometry and representations. |
 | `Drawings/` | Drawing and sheet compositions. |
@@ -21,7 +21,7 @@ Every type schema constrains `Instance.InheritsFrom.ComponentType` to its own `C
 | Type schema | Current `Instance.KomponentClassfication.type` values | Output or use |
 | --- | --- | --- |
 | [Entity.Identity](Identity/StrangeMatter.Entity.Identity.schema.json) | `entity identity` | Establishes a new entity with a name, number, or initial attributes in its payload |
-| [Series.Collection](Collections/StrangeMatter.Series.Collection.schema.json) | `meeting series` | An array of exact covered component-version references in `Payload` |
+| [Collection.Series](Collections/StrangeMatter.Collection.Series.schema.json) | `meeting series` | An array of exact covered component-version references in `Payload` |
 | [Recording.Session](Recordings/StrangeMatter.Recording.Session.schema.json) | `meeting recording session`, `narration recording session` | Session metadata |
 | [Recording.Video](Recordings/StrangeMatter.Recording.Video.schema.json) | `screen capture video`, `review video` | Screen and review video |
 | [Recording.Audio](Recordings/StrangeMatter.Recording.Audio.schema.json) | `microphone audio`, `system audio` | Audio tracks |
@@ -32,4 +32,4 @@ Every type schema constrains `Instance.InheritsFrom.ComponentType` to its own `C
 | [Recording.TranscriptProvenance](Recordings/StrangeMatter.Recording.TranscriptProvenance.schema.json) | `transcript generation metadata` | Transcript generation details |
 | [View.Geometry](Views/StrangeMatter.View.Geometry.schema.json) | Full orthographic view names | View geometry values |
 
-Create an Identity component first for every new entity, including a collection entity. All later components reuse its `EntityGUID`. The recording type schemas leave `Payload` unconstrained because the recording app owns those structures. Their K classifications and media types remain in `Instance`, allowing selection without opening data. The view geometry type defines its own payload structure. The collection type requires `UsedAsA: "Collection"` and a `Payload` array. Collection coverage is declared only by that payload; covered components do not carry collection references or series labels. `Extends` targets entities and does not substitute for exact member references.
+Create an Identity component first for every new entity, including a collection entity. All later components reuse its `EntityGUID`. The recording type schemas leave `Payload` unconstrained because the recording app owns those structures. Their K classifications and media types remain in `Instance`, allowing selection without opening data. The view geometry type defines its own payload structure. `StrangeMatter.Collection.Series` requires `UsedAsA: "Collection"` and a `Payload` array. Other collection types may require graphs or objects instead. The covered components do not carry collection references or series labels. `Extends` targets entities and does not substitute for exact member references. See the [collection-type design guide](../../../../docs/v4-collection-types.md) before adding another collection schema.

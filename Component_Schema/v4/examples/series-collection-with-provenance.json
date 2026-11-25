@@ -1,6 +1,6 @@
 {
   "Instance": {
-    "ComponentType": "StrangeMatter.Series.Collection",
+    "ComponentType": "StrangeMatter.Collection.Series",
     "SchemaVersion": "1.0",
     "UsedAsA": "Collection",
     "KomponentClassfication": {

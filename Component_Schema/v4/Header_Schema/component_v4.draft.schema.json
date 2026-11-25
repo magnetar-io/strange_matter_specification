@@ -86,7 +86,7 @@
     },
     "Provenance": {
       "type": "object",
-      "description": "Optional separately retrievable origin and shared context. On a collection, these facts apply to the component versions listed in its Payload. A covered component does not identify the collection.",
+      "description": "Optional separately retrievable origin and source context for this component. A collection type may explicitly define which provenance facts also apply to components listed in its Payload; coverage alone does not imply inheritance. A covered component does not identify the collection.",
       "properties": {
         "AuthorIdentifier": { "type": "string", "format": "email" },
         "Context": { "$ref": "#/$defs/Context" }
