@@ -36,11 +36,12 @@
         "ComponentType": {
           "type": "string",
           "minLength": 1,
-          "description": "The complete publisher-qualified name of the component's reusable contract and intended use. Build it by joining meaningful namespace segments: publisher, family, subject or representation, and a use qualifier when that qualifier changes which component a consumer should select. For example, StrangeMatter.Collection.Program.Archetype identifies StrangeMatter as publisher, Collection as family, Program as subject, and Archetype as the intended use. StrangeMatter.Collection.Hierarchy names a reusable hierarchy contract without that specialization. A component type schema fixes the complete name with const; KomponentClassfication then describes a more specific representation within that type.",
+          "description": "Publisher-qualified component type and use, written as dot-separated segments. The publisher prefix names who defines the type; the remaining segments name the component kind and how it is used. For example, StrangeMatter.Collection.Hierarchy is a Strange Matter collection used as a hierarchy, and IFC.Wall.Instance is an IFC wall used as an instance. A type schema fixes this complete value with const. The value identifies this component's type and use; source component references are expressed separately through InheritsFrom. KomponentClassfication describes a more specific representation within the type.",
           "examples": [
             "StrangeMatter.Collection.Hierarchy",
-            "StrangeMatter.Collection.Program.Archetype",
-            "StrangeMatter.View.Geometry"
+            "IFC.Wall.Instance",
+            "IFC.Wall.Typical",
+            "IFC.Wall.Archetype"
           ]
         },
         "SchemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },

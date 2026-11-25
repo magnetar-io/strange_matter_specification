@@ -1,6 +1,6 @@
 # V4 collection type boundaries
 
-`UsedAsA` is expressed as a segment of the publisher-qualified `ComponentType` string, not as a separate JSON property. A type under `StrangeMatter.Collection.*` identifies a collection and defines what membership means and how its payload is interpreted. For an archetypal program with its own type contract, a name such as `StrangeMatter.Collection.Program.Archetype` carries the use role in the type itself; its type schema must require that exact full string. A K classification names a specific representation or application within that type. Create a new type when its use role or payload contract needs distinct selection or interpretation. Reuse a generic type such as `StrangeMatter.Collection.Hierarchy` when a building program simply follows that same hierarchy contract and does not claim archetype semantics.
+The publisher-qualified `ComponentType` names the component kind and its use. `StrangeMatter.Collection.Hierarchy` describes a Strange Matter collection used as a hierarchy, in the same way that `IFC.Wall.Instance` describes an IFC wall used as an instance. A type schema requires the complete string. A K classification identifies a specific representation or application, such as a building program hierarchy, without changing the collection type. The type suffix describes the component itself; it does not point to another component.
 
 ## Every collection is an entity
 
@@ -32,6 +32,6 @@ A collection component's `Provenance` always describes that **collection compone
 
 ## Open distinctions
 
-- Define the payload and behavior of a future `StrangeMatter.Collection.Program.Archetype` type before publishing its schema. Its `Archetype` segment would be part of `ComponentType`, never a separate `UsedAsA` value or a K classification substitute.
+- Define any future typical or archetype component type when a real workflow needs its contract. Its use suffix would be part of `ComponentType`; inheritance from an existing component would still require an explicit `InheritsFrom` reference.
 - Define how assembly part roles, system connections, scene traits, hierarchy placement, and deliverable publication data are represented before publishing those type schemas.
 - Decide whether a collection covers exact component versions, entities through their Identity components, or both for each type. The current Series schema covers exact component versions.
