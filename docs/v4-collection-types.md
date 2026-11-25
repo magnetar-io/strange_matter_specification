@@ -1,6 +1,6 @@
 # V4 collection type boundaries
 
-There is no separate `UsedAsA` role. A publisher-qualified `ComponentType` under `StrangeMatter.Collection.*` identifies a collection and defines what membership means and how its payload is interpreted. A K classification names a specific use of that reusable type, such as a meeting series versus a document-page series, or a building program implemented as a hierarchy. Create a new collection type when the payload contract or relationship semantics differ, rather than for each subject or file format. If archetype behavior changes the contract, represent it in the type name and schema rather than a redundant global role field.
+`UsedAsA` is expressed as a segment of the publisher-qualified `ComponentType` string, not as a separate JSON property. A type under `StrangeMatter.Collection.*` identifies a collection and defines what membership means and how its payload is interpreted. For an archetypal program with its own type contract, a name such as `StrangeMatter.Collection.Program.Archetype` carries the use role in the type itself; its type schema must require that exact full string. A K classification names a specific representation or application within that type. Create a new type when its use role or payload contract needs distinct selection or interpretation. Reuse a generic type such as `StrangeMatter.Collection.Hierarchy` when a building program simply follows that same hierarchy contract and does not claim archetype semantics.
 
 ## Every collection is an entity
 
@@ -32,6 +32,6 @@ A collection component's `Provenance` always describes that **collection compone
 
 ## Open distinctions
 
-- Define whether archetype and typical variations of a collection need distinct type contracts, or can use the same type with different K classifications. Do not reintroduce a global `UsedAsA` value to make this distinction.
+- Define the payload and behavior of a future `StrangeMatter.Collection.Program.Archetype` type before publishing its schema. Its `Archetype` segment would be part of `ComponentType`, never a separate `UsedAsA` value or a K classification substitute.
 - Define how assembly part roles, system connections, scene traits, hierarchy placement, and deliverable publication data are represented before publishing those type schemas.
 - Decide whether a collection covers exact component versions, entities through their Identity components, or both for each type. The current Series schema covers exact component versions.

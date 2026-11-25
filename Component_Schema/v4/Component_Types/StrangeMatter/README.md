@@ -2,6 +2,8 @@
 
 This library contains Strange Matter-published V4 type schemas. Other publishers can define their own types against the [V4 envelope](../../Header_Schema/component_v4.draft.schema.json). Each type schema constrains the envelope's `Instance` fields, and constrains `Payload` only when Strange Matter owns that payload contract. A type's publisher-qualified `ComponentType` is its stable identity; directory names are for navigation.
 
+When a use role matters, concatenate it into the `ComponentType` value and require that exact string in the type schema. For example, a future `StrangeMatter.Collection.Program.Archetype` would be a distinct type; `Archetype` would not be an optional `UsedAsA` property. The current `StrangeMatter.Collection.Hierarchy` remains a generic hierarchy contract that can classify a building program without claiming archetype behavior.
+
 Create a type schema when a real workflow needs a reusable contract, then validate instances against that type schema. Choose a directory by the data contract, not by a file extension or one K classification.
 
 Every type schema constrains `Instance.InheritsFrom.ComponentType` to its own `ComponentType` value. This makes a mismatched type claim fail local validation. A consumer must also resolve the referenced `ComponentVersionGUID` and verify the target's actual type, identity, and acyclic inheritance chain. `InheritsFrom` is component-to-component; `Extends` remains entity-to-entity.

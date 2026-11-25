@@ -33,7 +33,11 @@
         "PayloadDataType"
       ],
       "properties": {
-        "ComponentType": { "type": "string", "minLength": 1 },
+        "ComponentType": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Publisher-qualified type identity. Concatenate a use role into this value when it distinguishes the contract, for example StrangeMatter.Collection.Program.Archetype. There is no separate UsedAsA property; each type schema requires its exact full ComponentType string."
+        },
         "SchemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
         "KomponentClassfication": { "$ref": "#/$defs/KomponentClassfication" },
         "Status": {
