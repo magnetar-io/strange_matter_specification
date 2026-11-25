@@ -3,7 +3,7 @@
   "title": "Strange Matter component envelope, V4 draft",
   "version": "4.0-draft",
   "date": "2026-11-25",
-  "description": "Draft three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance contains optional source and project facts, and Payload contains app-owned data. A collection lists the exact component versions its shared provenance covers; covered components do not reference the collection.",
+  "description": "Draft three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance contains optional source and project facts, and Payload contains type-owned data. A collection's Payload lists the exact component versions it covers; covered components do not reference the collection.",
   "type": "object",
   "required": ["Instance"],
   "properties": {
@@ -21,7 +21,7 @@
     },
     "Instance": {
       "type": "object",
-      "description": "Identity, type, classification, lifecycle, format, and member-specific facts. This object is sufficient to select the component without opening Payload or fetching Provenance.",
+      "description": "Universal component identity, type, classification, lifecycle, format, and structural references. This object is sufficient to select the component without opening Payload or fetching Provenance. Human-facing entity values such as name and number belong in the entity's first StrangeMatter.Entity.Identity component Payload.",
       "required": [
         "ComponentType",
         "SchemaVersion",
@@ -47,11 +47,10 @@
         "ComponentGUID": { "$ref": "#/$defs/UUIDv7" },
         "ComponentVersionGUID": { "$ref": "#/$defs/UUIDv7" },
         "PayloadDataType": { "type": "string", "minLength": 1 },
-        "Name": { "type": "string" },
-        "Number": { "type": "string" },
         "Date": { "type": "string", "format": "date-time" },
         "ForeignIDs": {
           "type": "object",
+          "description": "External identifiers specific to this component or its representation. Entity-level external identifiers may also be recorded by the Identity component.",
           "additionalProperties": { "type": "array", "items": { "type": "string" } }
         },
         "Locator": {
@@ -59,42 +58,35 @@
           "description": "Optional component-specific source location, such as a particular file, page, or position. Common project and source context belongs in Provenance or on a collection that covers this component."
         },
         "SpatialContext": { "$ref": "#/$defs/SpatialContext" },
-        "fractionalIndex": { "type": "string", "minLength": 1 },
+        "fractionalIndex": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Component-level order key; its encoding and comparison rules must be agreed by producer and consumer."
+        },
         "Extends": {
           "type": "array",
           "items": { "$ref": "#/$defs/UUIDv7" },
           "description": "EntityGUIDs of source entities this component extends with additional information. Collection coverage is declared by the collection, not by covered components."
         },
-        "CoveredComponents": { "$ref": "#/$defs/CoveredComponents" },
+        "InheritsFrom": { "$ref": "#/$defs/InheritsFrom" },
         "Assignment": { "$ref": "#/$defs/Assignment" }
       },
-      "if": { "properties": { "UsedAsA": { "const": "Collection" } } },
-      "then": { "required": ["CoveredComponents"] },
-      "else": { "not": { "required": ["CoveredComponents"] } },
       "additionalProperties": false
     },
-    "CoveredComponents": {
-      "type": "array",
-      "description": "Only a Collection declares coverage. Its Provenance applies to these exact component versions. Adding or removing a covered version creates a new collection component version.",
-      "uniqueItems": true,
-      "items": {
-        "type": "object",
-        "required": ["ComponentGUID", "ComponentVersionGUID"],
-        "properties": {
-          "ComponentGUID": { "$ref": "#/$defs/UUIDv7" },
-          "ComponentVersionGUID": { "$ref": "#/$defs/UUIDv7" },
-          "MemberLabel": {
-            "type": "string",
-            "minLength": 1,
-            "description": "Optional human-readable value within this collection, such as Meeting 2. The collection's Name supplies the series name."
-          }
-        },
-        "additionalProperties": false
-      }
+    "InheritsFrom": {
+      "type": "object",
+      "description": "A version-pinned component-to-component inheritance source. The declared source ComponentType must match this component's type; a type schema constrains it and a resolver verifies the actual referenced version, rejecting self-reference or cycles. The component type defines how inherited values combine with this component's Payload.",
+      "required": ["ComponentType", "ComponentGUID", "ComponentVersionGUID"],
+      "properties": {
+        "ComponentType": { "type": "string", "minLength": 1 },
+        "ComponentGUID": { "$ref": "#/$defs/UUIDv7" },
+        "ComponentVersionGUID": { "$ref": "#/$defs/UUIDv7" }
+      },
+      "additionalProperties": false
     },
     "Provenance": {
       "type": "object",
-      "description": "Optional separately retrievable origin and shared context. On a collection, these facts apply to the component versions listed in its CoveredComponents. A covered component does not identify the collection.",
+      "description": "Optional separately retrievable origin and shared context. On a collection, these facts apply to the component versions listed in its Payload. A covered component does not identify the collection.",
       "properties": {
         "AuthorIdentifier": { "type": "string", "format": "email" },
         "Context": { "$ref": "#/$defs/Context" }
@@ -128,7 +120,7 @@
     },
     "Context": {
       "type": "object",
-      "description": "Source and project context, preserving V3's Context shape while allowing it to be placed with the component or separately in Provenance.",
+      "description": "Source and project context retrievable directly for a component or through a collection that covers it.",
       "properties": {
         "Path": { "type": "string", "format": "uri-reference" },
         "Document": {
@@ -170,6 +162,7 @@
     },
     "SpatialContext": {
       "type": "array",
+      "description": "Explicit containment paths for header-first spatial lookup.",
       "items": {
         "type": "array",
         "minItems": 1,

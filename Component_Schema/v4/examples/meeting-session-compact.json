@@ -9,8 +9,8 @@
     },
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000011",
-    "ComponentGUID": "019a0000-0000-7000-8000-000000000012",
-    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000013",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000014",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000015",
     "PayloadDataType": "application/json"
   },
   "Payload": "https://example.org/recordings/team-meeting-2/session.json"

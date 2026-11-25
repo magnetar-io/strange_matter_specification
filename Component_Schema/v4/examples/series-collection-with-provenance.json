@@ -9,22 +9,31 @@
     },
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000001",
-    "ComponentGUID": "019a0000-0000-7000-8000-000000000002",
-    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000003",
-    "PayloadDataType": "application/json",
-    "Name": "Team Meetings",
-    "CoveredComponents": [
-      {
-        "ComponentGUID": "019a0000-0000-7000-8000-000000000012",
-        "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000013",
-        "MemberLabel": "Meeting 2"
-      }
-    ]
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000004",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000005",
+    "PayloadDataType": "application/json"
   },
   "Provenance": {
     "Context": {
       "ProjectName": "Example Project",
       "ProjectNumber": "EX-001"
     }
-  }
+  },
+  "Payload": [
+      {
+        "ComponentGUID": "019a0000-0000-7000-8000-000000000012",
+        "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000013",
+        "MemberLabel": "Meeting 2"
+      },
+      {
+        "ComponentGUID": "019a0000-0000-7000-8000-000000000014",
+        "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000015",
+        "MemberLabel": "Meeting 2"
+      },
+      {
+        "ComponentGUID": "019a0000-0000-7000-8000-000000000016",
+        "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000017",
+        "MemberLabel": "Meeting 2"
+      }
+  ]
 }

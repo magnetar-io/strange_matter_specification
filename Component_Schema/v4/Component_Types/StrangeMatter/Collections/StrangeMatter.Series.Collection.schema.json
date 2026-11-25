@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Series.Collection",
+  "version": "1.0",
+  "description": "A named series collection whose Payload is an array of exact component-version references. Its shared source context belongs in Provenance; its entity name belongs in a separate Identity component.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Series.Collection"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "KomponentClassfication": {
+          "type": "object",
+          "description": "Classify the representation and subject in the header so consumers can select this component without reading Payload.",
+          "properties": {
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Name the kind of series; use 'meeting series' for a meeting collection. Other series kinds may use this reusable type.",
+              "examples": [
+                "meeting series"
+              ]
+            },
+            "object": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Subject collected by the series; use 'meeting' for a meeting collection.",
+              "examples": [
+                "meeting"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "object"
+          ]
+        },
+        "UsedAsA": {
+          "const": "Collection"
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
+        "InheritsFrom": {
+          "type": "object",
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Series.Collection"
+            }
+          }
+        }
+      }
+    },
+    "Payload": {
+      "type": "array",
+      "description": "The collection's members. An empty array means the loaded collection currently covers no component versions; an omitted Payload means the membership was not included in this response. A loader may populate its in-memory list from persisted collection data.",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["ComponentGUID", "ComponentVersionGUID"],
+        "properties": {
+          "ComponentGUID": {
+            "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7"
+          },
+          "ComponentVersionGUID": {
+            "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7"
+          },
+          "MemberLabel": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional label for this member within the collection, such as Meeting 2."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["Payload"]
+}

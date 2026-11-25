@@ -1,6 +1,6 @@
 # Strange Matter V4: three-part component draft
 
-This is a draft on `codex/core-schema-three-part`. V3.04 remains the current contract. The [V4 draft schema](../Component_Schema/v4/Header_Schema/component_v4.draft.schema.json) separates information by retrieval need while keeping the identifying header available without reading a payload.
+This is the standalone draft on `codex/core-schema-three-part`. The [V4 draft schema](../Component_Schema/v4/Header_Schema/component_v4.draft.schema.json) separates information by retrieval need while keeping the identifying header available without reading a payload.
 
 ## The three pieces
 
@@ -12,36 +12,56 @@ This is a draft on `codex/core-schema-three-part`. V3.04 remains the current con
 
 `Instance` is required. `Provenance` and `Payload` are independently optional in the envelope, allowing API projections without changing the component's identity. An omitted piece means **not included in this representation**; it must not be interpreted as proof that the piece does not exist. API implementations should make that distinction explicit in their response contract.
 
+## Creating an entity
+
+The first component published for every new entity is `StrangeMatter.Entity.Identity`. Give it a new `EntityGUID` and ordinary component/version GUIDs. Its payload holds the name, number, display name, aliases, external identifiers, or specialty attributes that start describing the entity. That component is how the entity is created; there is no separate entity record. Later components share its `EntityGUID` but have their own component identities. This applies to a meeting, a view, a door, and the collection entity itself. When an initial attribute becomes an independently useful reusable contract, give it a dedicated component type rather than growing the universal header.
+
+JSON Schema validates each component's shape but cannot establish cross-document creation order. A producer should publish the Identity component first; a repository or API accepting a new `EntityGUID` should require that entity's Identity component before accepting its other components.
+
 ## Collection-supplied provenance: direction of references
 
-**The collection points to the components it covers. Covered components never point to their collection.** This is the source direction for a collection component: it declares the existing component versions whose common context it supplies. A covered component can be created, fetched, and validated without knowing that a collection will later include it.
+**The collection points to the components it covers, in its payload. Covered components never point to their collection.** This is the source direction for a collection component: it declares the existing component versions whose common context it supplies. A covered component can be created, fetched, and validated without knowing that a collection will later include it. The header identifies the component as a collection and classifies it; the membership array is the collection's data.
 
-A collection is an entity with a component whose `Instance.UsedAsA` is `Collection`. Its `Instance.CoveredComponents` contains exact `{ ComponentGUID, ComponentVersionGUID }` pairs. Its `Provenance` applies to those listed versions. An optional `MemberLabel` on each pair can say `Meeting 2`; the collection's `Instance.Name` can say `Team Meetings`. The covered component carries no collection GUID, collection version, series name, or inherited-provenance pointer. `Extends` on an ordinary component remains available for links to **its own source entities**, not collection membership.
+A collection is an entity first established by an Identity component. A separate component on that entity has `Instance.UsedAsA: "Collection"`. Its `Payload` is an array of exact `{ ComponentGUID, ComponentVersionGUID }` pairs. Its `Provenance` applies to those listed versions. An optional `MemberLabel` on each pair can say `Meeting 2`; the collection entity's Identity payload can say `Team Meetings`. A component-level `fractionalIndex` remains available for order without carrying a collection reference. The covered component carries no collection GUID, collection version, series name, or inherited-provenance pointer. `Extends` on an ordinary component remains available for links to **its own source entities**, not collection membership. `Extends` cannot replace the payload array because it targets entities, whereas collection membership identifies exact component versions.
 
-To answer a provenance request for a component version, a resolver needs a reverse index over collection components' `CoveredComponents` arrays. It should find collections listing both the requested `ComponentGUID` and `ComponentVersionGUID`, then check that each candidate has `UsedAsA: "Collection"` and retrievable `Provenance`. A collection's new version can change coverage or provenance without changing any covered component. Multiple collections may cover the same component version; the API must identify each source rather than silently merge conflicting claims.
+## Two source relationships
+
+`Instance.Extends` points to an **entity** when a new component adds information about that entity. `Instance.InheritsFrom` points to an exact **component version** when the new component reuses a component's values. The inheriting component may describe its own entity. These fields are independent; neither implies the other.
+
+An `InheritsFrom` target must have the same `ComponentType` as the inheriting component. The reference declares the source `ComponentType`, and each type schema constrains that declaration to its own type name. A resolver must still fetch the target version, check its `ComponentGUID` and `ComponentVersionGUID`, compare the actual `ComponentType`, and reject self-reference or cycles. JSON Schema cannot compare fields across documents. Each type schema must define what inheritance means for its payload before a producer relies on it. Geometry reuse and placement built on a prior placement are motivating cases; this draft does not yet define their merge or transform rules.
+
+To answer a provenance request for a component version, a resolver needs a reverse index over collection payload arrays. Build that index as collections are stored or loaded; a query need not reopen every payload. Find collections listing both the requested `ComponentGUID` and `ComponentVersionGUID`, then check that each candidate has `UsedAsA: "Collection"` and retrievable `Provenance`. A collection's new version can change coverage or provenance without changing any covered component. Multiple collections may cover the same component version; the API must identify each source rather than silently merge conflicting claims.
+
+The in-memory member array may start empty and be populated by a loader. In a serialized API response, an omitted `Payload` means membership was not requested or returned; `Payload: []` means it was returned and the collection currently covers no component versions. A loader needs persisted collection data or an index to populate the array; an empty array alone cannot discover members.
+
+Validate a full stored collection against its type schema, which requires the payload array. Validate an API projection that deliberately omits the payload against the common envelope and the selected `Instance` constraints; it is not a complete stored collection document.
 
 The references establish which versions are covered. UUIDs alone do not authenticate bytes or prove that a publisher is trusted; integrity and access control remain transport or future protocol concerns. JSON Schema validates the reference shapes but cannot prove that a listed component exists or that the collection's claims are true.
 
-For the recording example, the Team Meetings series is a collection entity. Meeting 2 is a distinct entity; its recording and transcript components share the meeting `EntityGUID` but contain no collection reference. The collection lists each covered recording and transcript version. Meeting 3 has another entity GUID, and a later collection version can list its components too. A component-level `fractionalIndex` can still express order without identifying the collection.
+For the recording example, first create [Team Meetings Identity](../Component_Schema/v4/examples/series-identity.json), then its [collection component](../Component_Schema/v4/examples/series-collection-with-provenance.json). Separately create [Meeting 2 Identity](../Component_Schema/v4/examples/meeting-identity.json); its [recording](../Component_Schema/v4/examples/meeting-session-compact.json) and [transcript](../Component_Schema/v4/examples/meeting-transcript-compact.json) components share the meeting `EntityGUID` but contain no collection reference. The collection payload lists the meeting Identity, recording, and transcript versions. Meeting 3 would get another Identity component and entity GUID; a later collection version could cover its components too.
 
-## Placement of V3 fields
+## Field placement
 
-| V3.04 root field | V4 draft placement | Reason |
+| Information | V4 draft placement | Reason |
 | --- | --- | --- |
 | `ComponentType`, `SchemaVersion`, `UsedAsA`, `KomponentClassfication`, `Status`, `EntityGUID`, `ComponentGUID`, `ComponentVersionGUID`, `PayloadDataType` | `Instance` (required) | Select and identify without fetching other pieces. |
-| `Name`, `Number`, `Date`, `ForeignIDs`, `Assignment`, `SpatialContext`, `fractionalIndex`, `Extends` | `Instance` (optional) | These can identify, order, or relate a particular component or entity without naming its collections. |
-| `Series` | Collection `Instance.Name` plus optional `CoveredComponents[].MemberLabel` | Series identity and the value of a covered component belong to the collection that declares coverage. |
-| `Context.Document.LocalContext`, `PositionReference`, and a component-specific path/document | `Instance.Locator` | A page, region, or file may distinguish one member from another. |
-| `AuthorIdentifier`, shared project fields, and shared source `Context` | `Provenance` (direct or collection-supplied) | These can be retrieved separately and reused across members. |
+| `Extends`, `InheritsFrom` | `Instance` (as applicable) | Entity extension and same-type component inheritance are direct source relationships. |
+| Collection member references | Collection `Payload` array | Membership is the collection's data, and each entry names an exact component version. |
+| `Date`, component-specific `ForeignIDs`, `SpatialContext`, `fractionalIndex`, `Assignment` | `Instance` (optional) | Preserve header-first lookup for a component's time, external representation, location, order, or assignment. |
+| Name, number, display name, aliases, entity-level external IDs, initial specialty attributes | First `StrangeMatter.Entity.Identity` component's `Payload` | These describe the entity, not every component header. |
+| Series name and member label | Collection entity's Identity `Payload.Name` plus optional collection `Payload[].MemberLabel` | Series identity and member values belong to components that declare them. |
+| Detailed assignment, spatial, and other mature domain values | Dedicated component payloads when needed | They can be independently useful beyond a header lookup. |
+| A component-specific file, page, or position | `Instance.Locator` | It may distinguish one component from another during selection. |
+| Author, project, and common source `Context` | `Provenance` (direct or collection-supplied) | These can be retrieved separately and reused across covered components. |
 | `Payload` | `Payload` | Its contract remains with the type publisher or app. |
 
-V3's `Context` needs a data-aware migration. Move facts common to a collection into that collection's `Provenance.Context`. Move a component's unique file/page/position into `Instance.Locator`. A component that cannot rely on a collection can carry direct `Provenance`. Do not discard a field merely because it has no home in a given collection. `ForeignIDs` stay on `Instance` because they can identify a specific component or entity in an outside system.
+Put facts common to covered components in the collection's `Provenance.Context`. Put a component's unique file/page/position in `Instance.Locator`. A component without a covering collection can carry direct `Provenance`. Entity-level external IDs can live in its Identity payload; component-specific external IDs remain available in `Instance.ForeignIDs`.
 
 The draft permits a component's direct `Provenance` and one or more covering collections' `Provenance` together. They are separately attributed sources, not an implicit deep merge. A producer and consumer need a defined conflict rule before treating them as one flattened provenance record.
 
 ## API projections (illustrative)
 
-The schema defines JSON shapes, not routes. A compact component response can return `Instance` and `Payload` while omitting `Provenance`. A separate provenance response can return direct `Provenance` and provenance from collections found through the reverse coverage index. A collection response returns its own `Instance.CoveredComponents` and `Provenance`. A client can select by `Instance.ComponentType`, `Instance.KomponentClassfication`, and `Instance.PayloadDataType` before requesting either provenance or payload content.
+The schema defines JSON shapes, not routes. A compact component response can return `Instance` and `Payload` while omitting `Provenance`. A separate provenance response can return direct `Provenance` and provenance from collections found through the reverse coverage index. A collection response can return its `Instance` alone or include the member-list `Payload` and shared `Provenance` independently. A client can select by `Instance.ComponentType`, `Instance.KomponentClassfication`, and `Instance.PayloadDataType` before requesting either provenance or payload content.
 
 ## Questions for the next revision
 
@@ -49,4 +69,4 @@ The schema defines JSON shapes, not routes. A compact component response can ret
 - Define the conflict and override policy when direct provenance or multiple collections assert the same field.
 - Decide whether collection coverage claims need a digest or signature when components cross trust boundaries.
 - Decide whether `Payload` presence must be explicit in API responses so omission cannot be confused with a stored JSON `null`.
-- Migrate V3 type schemas only after the V4 envelope and field placement are agreed; existing V3 types still validate against V3.04.
+- Finalize the inheritance semantics for geometry, placement, and other type-specific payloads before treating `InheritsFrom` as executable composition.

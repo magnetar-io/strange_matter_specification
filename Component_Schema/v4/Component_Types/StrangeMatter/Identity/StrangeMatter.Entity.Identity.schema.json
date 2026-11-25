@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Entity.Identity",
+  "version": "1.0",
+  "description": "The first component created for a new entity. Its universal Instance fields establish the entity and component identities; its Payload carries human-facing name, number, aliases, external IDs, and initial specialty attributes. Other components reuse the EntityGUID without repeating these values.",
+  "allOf": [
+    { "$ref": "../../../Header_Schema/component_v4.draft.schema.json" }
+  ],
+  "type": "object",
+  "required": ["Payload"],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": { "const": "StrangeMatter.Entity.Identity" },
+        "SchemaVersion": { "const": "1.0" },
+        "UsedAsA": { "const": "Instance" },
+        "KomponentClassfication": {
+          "type": "object",
+          "properties": {
+            "type": { "const": "entity identity" },
+            "object": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Kind of entity being established, such as meeting, meeting series, view, or door."
+            }
+          },
+          "required": ["type", "object"]
+        },
+        "PayloadDataType": { "const": "application/json" },
+        "InheritsFrom": {
+          "type": "object",
+          "properties": {
+            "ComponentType": { "const": "StrangeMatter.Entity.Identity" }
+          }
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Initial human-facing identity information. Specialty attributes can be added in Attributes without changing the universal component header.",
+      "properties": {
+        "Name": { "type": "string" },
+        "Number": { "type": "string" },
+        "DisplayName": { "type": "string" },
+        "Aliases": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "ForeignIDs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "Attributes": {
+          "type": "object",
+          "description": "Open, type-specific starting values for this entity. Define a dedicated component type when these values become an independent reusable data contract."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

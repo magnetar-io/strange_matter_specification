@@ -1,56 +1,27 @@
-<p align="center">
-  <img src="Logo.png" alt="Strange Matter logo" width="400" />
-</p>
+# Strange Matter V4 draft
 
-# Strange Matter Protocol
+Strange Matter represents a subject as an **entity** described by independently authored **components**. A component's type and K classification identify what it contains before a consumer opens its payload.
 
-**Strange Matter — It's What Data Craves**
+This branch is a standalone V4 draft. The authoritative draft contract is the [three-part component envelope](Component_Schema/v4/Header_Schema/component_v4.draft.schema.json). Agents creating components or type schemas should follow the [Strange Matter V4 skill](.agents/skills/strange-matter-v4/SKILL.md). The [design note](docs/v4-three-part-refactor.md) explains retrieval and collection coverage.
 
-Strange Matter is a format, vendor, and tool agnostic way to compose data about a shared **entity**. An entity can be a building, room, door, asset, or another subject that different people and systems describe over time. Each description is a **component** with a common header and a payload. Components can be authored, related, and versioned independently.
+## Three parts
 
-## Current specification
+| Part | Purpose |
+| --- | --- |
+| `Instance` | Required identity, type, `KomponentClassfication`, status, format, and component-specific facts needed to select the component. |
+| `Provenance` | Optional author, project, and common source context, retrievable separately or supplied by a covering collection. |
+| `Payload` | Optional app- or type-owned data, inline JSON, a URI, or encoded content according to the type contract. |
 
-The authoritative header contract is [Component Schema V3.04](Component_Schema/v3/Header_Schema/component_v3.json), declared as JSON Schema Draft 2020-12. Use that file for exact property names, required fields, types, and constraints. Agents implementing this version should read the [Strange Matter V3 skill](.agents/skills/strange-matter-v3/SKILL.md).
+The [component type library](Component_Schema/v4/Component_Types/StrangeMatter/README.md) contains reusable Strange Matter type schemas. Define a type schema when a workflow needs it, then create instances that validate against that schema. `ComponentType` names the reusable contract; `Instance.KomponentClassfication` names the specific representation; `Instance.PayloadDataType` identifies its format.
 
-The [V4 three-part draft](docs/v4-three-part-refactor.md) and its [draft schema](Component_Schema/v4/Header_Schema/component_v4.draft.schema.json) explore separate instance, provenance, and payload retrieval. In that draft, a collection lists the component versions it covers; covered components do not point back to the collection. V3.04 remains the current validation contract and retains its existing relationship rules.
+**Create every new entity by publishing an [Entity.Identity component](Component_Schema/v4/Component_Types/StrangeMatter/Identity/StrangeMatter.Entity.Identity.schema.json) first.** It has the same universal `Instance` header as other components. Its payload holds the entity's human-facing name, number, aliases, external IDs, and initial specialty attributes. Later components reuse its `EntityGUID` instead of repeating those values in their headers. Collection entities follow the same rule.
 
-For a new kind of component, define a reusable component type JSON Schema first, then create instances that validate against it. The component type fixes a publisher-qualified `ComponentType` name and defines the common payload structure; `KomponentClassfication` describes how each instance is used.
+## Collections and sources
 
-Strange Matter-published component types live in the [component type library](Component_Schema/v3/Component_Types/StrangeMatter/README.md), organized by provisional subject areas. The first example is [StrangeMatter.View.Geometry](Component_Schema/v3/Component_Types/StrangeMatter/Views/StrangeMatter.View.Geometry.schema.json). It describes view geometry separately from view metadata. `KomponentClassfication.type` names a complete representation such as “floor plan orthographic” or “structural ceiling plan orthographic.” Consumers should know what a component contains from its type, classification, and other header fields without opening the payload. The payload supplies the values. Perspective representations can be added in a later type-schema version with a classification-selected payload branch.
+A collection is itself a component with `Instance.UsedAsA: "Collection"`. Its `Payload` is an array of the exact component versions it covers, and its `Provenance` can supply context common to them. **The reference goes from collection to covered component. A covered component never identifies the collection.** Creating or revising a collection does not change the covered component. A service can index collection payload arrays when stored so a provenance lookup does not need to open every collection payload. An omitted payload was not returned; `Payload: []` is a loaded, empty collection.
 
-The library also contains [series collection and recording type schemas](Component_Schema/v3/Component_Types/StrangeMatter/README.md) for meeting sessions, media tracks, event streams, logs, transcripts, and transcript provenance. These schemas define discoverable headers and leave payload structures to the recording app.
+The [series Identity](Component_Schema/v4/examples/series-identity.json) establishes the collection entity. The [meeting Identity](Component_Schema/v4/examples/meeting-identity.json) establishes the meeting entity. The [meeting collection example](Component_Schema/v4/examples/series-collection-with-provenance.json) covers the meeting Identity, [recording session](Component_Schema/v4/examples/meeting-session-compact.json), and [transcript](Component_Schema/v4/examples/meeting-transcript-compact.json). These three covered components share one meeting `EntityGUID`, have separate component identities, and contain no series or collection pointer.
 
-For a view workflow, `StrangeMatter.View.Geometry` describes input geometry. A future `StrangeMatter.View.Graphics` type can describe graphical output such as a PNG or PDF; `PayloadDataType` distinguishes those formats. Both can describe the same view entity, with `KomponentClassfication.object` set to `view` for view-first discovery.
+`Instance.InheritsFrom` is a separate source reference to an exact component version of the **same `ComponentType`**. It can reuse geometry or build on a placement even when the components describe different entities. `Instance.Extends` targets an entity to add information about it; it does not mean component inheritance. A resolver verifies target type and rejects inheritance cycles. The type schema defines how inherited payload values combine.
 
-The [historical overview](docs/legacy-readme.md) preserves earlier design discussion and a v.9 schema. It is background material, not the V3.04 validation contract. The [wiki](https://github.com/magnetar-io/strange_matter_specification/wiki) contains broader development topics.
-
-## How the pieces fit
-
-- **Entity:** The thing being described. Its `EntityGUID` is reused by components that describe that same thing.
-- **Component:** One independently authored contribution of data. `ComponentGUID` identifies the component and `ComponentVersionGUID` identifies a version of it. All three Strange Matter GUIDs are UUIDv7.
-- **Type and classification:** `ComponentType` names a reusable data contract. `KomponentClassfication` names the particular representation, such as `floor plan orthographic`. A view's geometry and graphics can be separate components on the same entity, selected from their headers without reading payloads.
-- **Role and relationships:** `UsedAsA` distinguishes instances, reusable Typicals, Archetypes, relationships, groups, and collections. `Extends` references another entity when adding information or when a component belongs to a series collection; the referenced entity's data remains independently owned.
-- **Context:** `Context` identifies the source project, document, and location within that document. Optional `SpatialContext` gives explicit containment paths that can be read without opening payloads.
-- **Series and order:** A collection entity holds series metadata. Meeting components point to it through `Extends` and can carry a readable `Series` entry such as Team Meetings / Meeting 2. A separate component-level `fractionalIndex` supplies an order key when entries may be inserted or created out of order.
-- **Payload:** `PayloadDataType` identifies the content format. `Payload` can hold inline JSON or a string whose meaning is defined by the component type or payload profile.
-
-## Putting data in `Payload`
-
-When the data is JSON, put its value directly after the `Payload` key. For example, a GeoJSON object is an object value, not a string containing escaped JSON:
-
-```json
-"Payload": {
-  "type": "FeatureCollection",
-  "features": []
-}
-```
-
-A payload stored elsewhere can be represented by a URI string. Binary content stored inside the JSON component must be encoded into JSON-safe text, such as Base64; raw binary bytes cannot appear in a JSON string. The component type or payload profile must tell a consumer whether a string is a URI, literal text, or encoded binary, and how to decode it.
-
-## Design intent
-
-The shared header makes independently authored data identifiable and connectable while leaving payload formats to their producers. Relationships and collections can organize data across tools and storage systems. Version identity and explicit references allow one contributor to add information about another contributor's entity without overwriting the original component data.
-
-<p align="center">
-  <img src="What_Data_Craves.png" alt="Strange Matter — It's What Data Craves" width="600" />
-</p>
+The schema remains a draft. The API's provenance conflict policy, integrity model, and precise representation of omitted versus stored-null payloads are open design decisions in the [design note](docs/v4-three-part-refactor.md).
