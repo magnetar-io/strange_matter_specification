@@ -36,12 +36,11 @@
         "ComponentType": {
           "type": "string",
           "minLength": 1,
-          "description": "Publisher-qualified component type and use, written as dot-separated segments. The publisher prefix names who defines the type; the remaining segments name the component kind and how it is used. For example, StrangeMatter.Collection.Hierarchy is a Strange Matter collection used as a hierarchy, and IFC.Wall.Instance is an IFC wall used as an instance. A type schema fixes this complete value with const. The value identifies this component's type and use; source component references are expressed separately through InheritsFrom. KomponentClassfication describes a more specific representation within the type.",
+          "description": "Publisher-qualified reusable component contract and use. Name the data representation and append a use segment, rather than naming the kind of entity the component describes. StrangeMatter.Collection.Hierarchy is a collection used as a hierarchy. IFC.BRep.Instance and IFC.BRep.Typical share the IFC.BRep representation contract; their final segments distinguish an instance from a definition intended for repeated use, whether the geometry describes a wall, door, or another entity. A type schema fixes its complete ComponentType value with const. KomponentClassfication identifies a more specific subject or representation for header-first selection. The use segment states the component's intended role; an actual source-component link uses InheritsFrom.",
           "examples": [
             "StrangeMatter.Collection.Hierarchy",
-            "IFC.Wall.Instance",
-            "IFC.Wall.Typical",
-            "IFC.Wall.Archetype"
+            "IFC.BRep.Instance",
+            "IFC.BRep.Typical"
           ]
         },
         "SchemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
@@ -75,10 +74,14 @@
     },
     "InheritsFrom": {
       "type": "object",
-      "description": "A version-pinned component-to-component inheritance source. The declared source ComponentType must match this component's type; a type schema constrains it and a resolver verifies the actual referenced version, rejecting self-reference or cycles. The component type defines how inherited values combine with this component's Payload.",
+      "description": "A version-pinned component-to-component source. The inheriting type schema declares which source ComponentType values share a compatible payload contract. It may allow the exact type or compatible use variants, such as IFC.BRep.Instance and IFC.BRep.Typical; a shared prefix alone does not establish compatibility. A resolver verifies the target's actual type and version and rejects self-reference or cycles. The component type defines how inherited values combine with this component's Payload.",
       "required": ["ComponentType", "ComponentGUID", "ComponentVersionGUID"],
       "properties": {
-        "ComponentType": { "type": "string", "minLength": 1 },
+        "ComponentType": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Complete type name declared by the referenced source component. The inheriting type schema constrains this to its compatible source types; the resolver checks the actual target."
+        },
         "ComponentGUID": { "$ref": "#/$defs/UUIDv7" },
         "ComponentVersionGUID": { "$ref": "#/$defs/UUIDv7" }
       },

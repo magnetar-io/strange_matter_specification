@@ -2,11 +2,11 @@
 
 This library contains Strange Matter-published V4 type schemas. Other publishers can define their own types against the [V4 envelope](../../Header_Schema/component_v4.draft.schema.json). Each type schema constrains the envelope's `Instance` fields, and constrains `Payload` only when Strange Matter owns that payload contract. A type's publisher-qualified `ComponentType` is its stable identity; directory names are for navigation.
 
-The `ComponentType` value combines publisher, component kind, and use. `StrangeMatter.Collection.Hierarchy` names a Strange Matter collection used as a hierarchy; `IFC.Wall.Instance` follows the same convention for an IFC wall used as an instance. Each type schema requires its complete value. A building program can use the hierarchy type and identify its specific application through K classification. The name itself creates no reference to another component.
+The `ComponentType` value combines publisher, reusable contract, and a final use segment. `StrangeMatter.Collection.Hierarchy` names a Strange Matter collection used as a hierarchy; `IFC.BRep.Instance` and `IFC.BRep.Typical` illustrate B-rep geometry components used as instances or reusable typicals across walls, doors, and other subjects. Each type schema requires its complete value. A building program can use the hierarchy type and identify its specific application through K classification. The type name itself creates no reference to another component.
 
 Create a type schema when a real workflow needs a reusable contract, then validate instances against that type schema. Choose a directory by the data contract, not by a file extension or one K classification.
 
-Every type schema constrains `Instance.InheritsFrom.ComponentType` to its own `ComponentType` value. This makes a mismatched type claim fail local validation. A consumer must also resolve the referenced `ComponentVersionGUID` and verify the target's actual type, identity, and acyclic inheritance chain. `InheritsFrom` is component-to-component; `Extends` remains entity-to-entity.
+Every current Strange Matter type schema constrains `Instance.InheritsFrom.ComponentType` to its own `ComponentType` value. A future type family with compatible use variants can instead allow an explicit list of source types. For example, both `IFC.BRep.Instance` and `IFC.BRep.Typical` could allow either B-rep source type if they share a payload contract. A matching prefix alone does not grant compatibility. A consumer must also resolve the referenced `ComponentVersionGUID` and verify the target's actual type, identity, and acyclic inheritance chain. `InheritsFrom` is component-to-component; `Extends` remains entity-to-entity.
 
 | Directory | Scope |
 | --- | --- |

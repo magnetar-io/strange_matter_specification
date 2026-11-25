@@ -1,6 +1,6 @@
 # V4 collection type boundaries
 
-The publisher-qualified `ComponentType` names the component kind and its use. `StrangeMatter.Collection.Hierarchy` describes a Strange Matter collection used as a hierarchy, in the same way that `IFC.Wall.Instance` describes an IFC wall used as an instance. A type schema requires the complete string. A K classification identifies a specific representation or application, such as a building program hierarchy, without changing the collection type. The type suffix describes the component itself; it does not point to another component.
+The publisher-qualified `ComponentType` names a reusable component contract and its use. `StrangeMatter.Collection.Hierarchy` describes a Strange Matter collection used as a hierarchy, in the same way that `IFC.BRep.Instance` describes reusable B-rep geometry used as an instance. A type schema requires the complete string. A K classification identifies a specific subject or application, such as a building program hierarchy, without changing the collection type. The use name describes the component itself; it does not point to another component.
 
 ## Every collection is an entity
 
@@ -8,7 +8,7 @@ Create the collection entity's `StrangeMatter.Entity.Identity` component first. 
 
 For example, a door can be an assembly entity. Its Identity component establishes the door and carries the user's door name or number. A future `StrangeMatter.Collection.Assembly` component on that entity would identify its parts and their assembly roles. A placement component on the same entity can say where the door is placed. The assembly payload should not become a catch-all for placement or every other fact about the door.
 
-Collection payloads point to the components they use; the referenced components never need to know which collections include them. `Extends` targets an entity being augmented, and `InheritsFrom` reuses a component of the same type; neither field is a collection member list. A collection's header identifies its kind, classification, identity, and payload format without opening the payload. The membership and relationship values belong in its payload. Services may index those references at ingestion for fast reverse lookup.
+Collection payloads point to the components they use; the referenced components never need to know which collections include them. `Extends` targets an entity being augmented, and `InheritsFrom` reuses an explicitly allowed compatible component type; neither field is a collection member list. A collection's header identifies its kind, classification, identity, and payload format without opening the payload. The membership and relationship values belong in its payload. Services may index those references at ingestion for fast reverse lookup.
 
 ## Type families
 
