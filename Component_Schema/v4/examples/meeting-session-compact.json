@@ -11,15 +11,7 @@
     "EntityGUID": "019a0000-0000-7000-8000-000000000011",
     "ComponentGUID": "019a0000-0000-7000-8000-000000000012",
     "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000013",
-    "PayloadDataType": "application/json",
-    "Series": [
-      { "name": "Team Meetings", "value": "Meeting 2" }
-    ],
-    "Extends": ["019a0000-0000-7000-8000-000000000001"],
-    "SharedProvenanceRef": {
-      "CollectionEntityGUID": "019a0000-0000-7000-8000-000000000001",
-      "CollectionComponentVersionGUID": "019a0000-0000-7000-8000-000000000003"
-    }
+    "PayloadDataType": "application/json"
   },
   "Payload": "https://example.org/recordings/team-meeting-2/session.json"
 }

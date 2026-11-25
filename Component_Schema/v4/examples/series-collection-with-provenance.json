@@ -12,7 +12,14 @@
     "ComponentGUID": "019a0000-0000-7000-8000-000000000002",
     "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000003",
     "PayloadDataType": "application/json",
-    "Name": "Team Meetings"
+    "Name": "Team Meetings",
+    "CoveredComponents": [
+      {
+        "ComponentGUID": "019a0000-0000-7000-8000-000000000012",
+        "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000013",
+        "MemberLabel": "Meeting 2"
+      }
+    ]
   },
   "Provenance": {
     "Context": {

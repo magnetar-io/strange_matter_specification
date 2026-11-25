@@ -12,7 +12,7 @@ Strange Matter is a format, vendor, and tool agnostic way to compose data about 
 
 The authoritative header contract is [Component Schema V3.04](Component_Schema/v3/Header_Schema/component_v3.json), declared as JSON Schema Draft 2020-12. Use that file for exact property names, required fields, types, and constraints. Agents implementing this version should read the [Strange Matter V3 skill](.agents/skills/strange-matter-v3/SKILL.md).
 
-The [V4 three-part draft](docs/v4-three-part-refactor.md) and its [draft schema](Component_Schema/v4/Header_Schema/component_v4.draft.schema.json) explore separate instance, provenance, and payload retrieval. They are not the current validation contract.
+The [V4 three-part draft](docs/v4-three-part-refactor.md) and its [draft schema](Component_Schema/v4/Header_Schema/component_v4.draft.schema.json) explore separate instance, provenance, and payload retrieval. In that draft, a collection lists the component versions it covers; covered components do not point back to the collection. V3.04 remains the current validation contract and retains its existing relationship rules.
 
 For a new kind of component, define a reusable component type JSON Schema first, then create instances that validate against it. The component type fixes a publisher-qualified `ComponentType` name and defines the common payload structure; `KomponentClassfication` describes how each instance is used.
 
