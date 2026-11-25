@@ -2,7 +2,6 @@
   "Instance": {
     "ComponentType": "StrangeMatter.Recording.Transcript",
     "SchemaVersion": "1.0",
-    "UsedAsA": "Instance",
     "KomponentClassfication": {
       "type": "timed structured transcript",
       "object": "meeting"

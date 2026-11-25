@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Entity.Identity",
   "version": "1.0",
-  "description": "The first component created for a new entity. Its universal Instance fields establish the entity and component identities; its Payload carries human-facing name, number, aliases, external IDs, and initial specialty attributes. Other components reuse the EntityGUID without repeating these values.",
+  "description": "The first component created for a new entity. Its Instance establishes the entity and component identities; its Payload carries human-facing name, number, aliases, external IDs, and initial specialty attributes. Other components reuse the EntityGUID without repeating these values.",
   "allOf": [
     { "$ref": "../../../Header_Schema/component_v4.draft.schema.json" }
   ],
@@ -14,7 +14,6 @@
       "properties": {
         "ComponentType": { "const": "StrangeMatter.Entity.Identity" },
         "SchemaVersion": { "const": "1.0" },
-        "UsedAsA": { "const": "Instance" },
         "KomponentClassfication": {
           "type": "object",
           "properties": {

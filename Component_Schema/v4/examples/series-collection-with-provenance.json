@@ -2,7 +2,6 @@
   "Instance": {
     "ComponentType": "StrangeMatter.Collection.Series",
     "SchemaVersion": "1.0",
-    "UsedAsA": "Collection",
     "KomponentClassfication": {
       "type": "meeting series",
       "object": "meeting"

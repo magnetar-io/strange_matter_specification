@@ -1,0 +1,13 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Entity.Identity",
+    "SchemaVersion": "1.0",
+    "KomponentClassfication": { "type": "entity identity", "object": "building program" },
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000100",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000101",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000102",
+    "PayloadDataType": "application/json"
+  },
+  "Payload": { "Name": "Office Building Program" }
+}

@@ -1,0 +1,13 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Entity.Identity",
+    "SchemaVersion": "1.0",
+    "KomponentClassfication": { "type": "entity identity", "object": "program space" },
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000120",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000121",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000122",
+    "PayloadDataType": "application/json"
+  },
+  "Payload": { "Name": "Open Office" }
+}

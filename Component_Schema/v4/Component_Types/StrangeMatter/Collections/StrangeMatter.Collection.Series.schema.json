@@ -45,9 +45,6 @@
             "object"
           ]
         },
-        "UsedAsA": {
-          "const": "Collection"
-        },
         "PayloadDataType": {
           "const": "application/json"
         },

@@ -25,7 +25,6 @@
       "required": [
         "ComponentType",
         "SchemaVersion",
-        "UsedAsA",
         "KomponentClassfication",
         "Status",
         "EntityGUID",
@@ -36,9 +35,6 @@
       "properties": {
         "ComponentType": { "type": "string", "minLength": 1 },
         "SchemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
-        "UsedAsA": {
-          "enum": ["Instance", "Typical", "Archetype", "Relationship", "Group", "Collection"]
-        },
         "KomponentClassfication": { "$ref": "#/$defs/KomponentClassfication" },
         "Status": {
           "enum": ["draft", "active", "pending_review", "approved", "issued", "superseded", "expired", "archived", "deprecated"]
@@ -56,12 +52,6 @@
         "Locator": {
           "$ref": "#/$defs/Locator",
           "description": "Optional component-specific source location, such as a particular file, page, or position. Common project and source context belongs in Provenance or on a collection that covers this component."
-        },
-        "SpatialContext": { "$ref": "#/$defs/SpatialContext" },
-        "fractionalIndex": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Component-level order key; its encoding and comparison rules must be agreed by producer and consumer."
         },
         "Extends": {
           "type": "array",
@@ -159,31 +149,6 @@
         "measurement": { "type": "string", "minLength": 1 }
       },
       "additionalProperties": false
-    },
-    "SpatialContext": {
-      "type": "array",
-      "description": "Explicit containment paths for header-first spatial lookup.",
-      "items": {
-        "type": "array",
-        "minItems": 1,
-        "items": {
-          "type": "object",
-          "required": ["contextType", "referencedEntityGUIDs"],
-          "properties": {
-            "contextType": { "type": "string", "minLength": 1 },
-            "referencedEntityGUIDs": {
-              "type": "array",
-              "minItems": 1,
-              "items": { "$ref": "#/$defs/UUIDv7" }
-            },
-            "attributes": {
-              "type": "object",
-              "additionalProperties": { "type": "string" }
-            }
-          },
-          "additionalProperties": false
-        }
-      }
     },
     "Assignment": {
       "type": "array",

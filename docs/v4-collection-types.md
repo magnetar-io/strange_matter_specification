@@ -1,10 +1,10 @@
 # V4 collection type boundaries
 
-`Collection` is the generic `Instance.UsedAsA` role. It does not prescribe one payload shape. A publisher-qualified `ComponentType` under `StrangeMatter.Collection.*` defines what membership means and how its payload is interpreted. A K classification names a specific use of that reusable type, such as a meeting series versus a document-page series. Create a new collection type when the payload contract or relationship semantics differ, rather than for each subject or file format.
+There is no separate `UsedAsA` role. A publisher-qualified `ComponentType` under `StrangeMatter.Collection.*` identifies a collection and defines what membership means and how its payload is interpreted. A K classification names a specific use of that reusable type, such as a meeting series versus a document-page series, or a building program implemented as a hierarchy. Create a new collection type when the payload contract or relationship semantics differ, rather than for each subject or file format. If archetype behavior changes the contract, represent it in the type name and schema rather than a redundant global role field.
 
 ## Every collection is an entity
 
-Create the collection entity's `StrangeMatter.Entity.Identity` component first. Its payload holds the name, number, aliases, and initial human-facing description. Then publish a collection component on the **same `EntityGUID`** with `UsedAsA: "Collection"`. The collection component's payload expresses its members and type-specific relationships. Additional components on that entity can describe placement, requirements, geometry, status, or other independently useful information.
+Create the collection entity's `StrangeMatter.Entity.Identity` component first. Its payload holds the name, number, aliases, and initial human-facing description. Then publish a `StrangeMatter.Collection.*` component on the **same `EntityGUID`**. The collection component's payload expresses its members and type-specific relationships. Additional components on that entity can describe placement, requirements, geometry, status, or other independently useful information.
 
 For example, a door can be an assembly entity. Its Identity component establishes the door and carries the user's door name or number. A future `StrangeMatter.Collection.Assembly` component on that entity would identify its parts and their assembly roles. A placement component on the same entity can say where the door is placed. The assembly payload should not become a catch-all for placement or every other fact about the door.
 
@@ -12,7 +12,7 @@ Collection payloads point to the components they use; the referenced components 
 
 ## Type families
 
-Only [Collection.Series](../Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Series.schema.json) has a published V4 type schema so far. The other names below are design candidates; define their payloads with a real producer before creating schemas.
+[Collection.Series](../Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Series.schema.json) and [Collection.Hierarchy](../Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Hierarchy.schema.json) have published V4 draft type schemas. The other names below are design candidates; define their payloads with a real producer before creating schemas.
 
 | Candidate `ComponentType` | Distinct payload contract to define |
 | --- | --- |
@@ -22,9 +22,9 @@ Only [Collection.Series](../Component_Schema/v4/Component_Types/StrangeMatter/Co
 | `StrangeMatter.Collection.Group` | Members plus an assertion or trait that the group makes about them. If no assertion exists, assess whether another collection type already covers the use. |
 | `StrangeMatter.Collection.Deliverable` | A named, intentionally selected set of component versions with deliverable or publication semantics. |
 | `StrangeMatter.Collection.Scene` | Members plus scene or presentation traits used to bring them together. |
-| `StrangeMatter.Collection.Hierarchy` | Parent-child structure, sibling display order, and optional relative placement within that hierarchy. |
+| `StrangeMatter.Collection.Hierarchy` | Parent-child entries with exact member-version references and `FractionalIndex` sibling order keys. A building program is one K-classified use. Relative placement, if needed, belongs in a spatial or placement component. |
 
-These contracts may use arrays, objects, trees, or graphs. Do not force them into the Series array shape merely because they all have `UsedAsA: "Collection"`. If two proposed types turn out to have the same payload contract and semantics, use one type with different K classifications.
+These contracts may use arrays, objects, trees, or graphs. Do not force them into the Series array shape merely because they are collections. If two proposed types turn out to have the same payload contract and semantics, use one type with different K classifications. A hierarchy's order key belongs to its payload entry, because it expresses the position of a member within that particular hierarchy; referenced members have no order field or back-pointer.
 
 ## Provenance scope
 
@@ -32,6 +32,6 @@ A collection component's `Provenance` always describes that **collection compone
 
 ## Open distinctions
 
-- The V4 envelope still allows `UsedAsA: "Group"`. The proposed `Collection.Group` would instead use `UsedAsA: "Collection"`. Prefer the collection type for new grouped membership, but decide whether to remove or retain the separate `Group` role before finalizing V4.
+- Define whether archetype and typical variations of a collection need distinct type contracts, or can use the same type with different K classifications. Do not reintroduce a global `UsedAsA` value to make this distinction.
 - Define how assembly part roles, system connections, scene traits, hierarchy placement, and deliverable publication data are represented before publishing those type schemas.
 - Decide whether a collection covers exact component versions, entities through their Identity components, or both for each type. The current Series schema covers exact component versions.

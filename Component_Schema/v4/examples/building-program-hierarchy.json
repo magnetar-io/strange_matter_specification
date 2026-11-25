@@ -1,0 +1,30 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Collection.Hierarchy",
+    "SchemaVersion": "1.0",
+    "KomponentClassfication": { "type": "building program hierarchy", "object": "building program" },
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000100",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000103",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000104",
+    "PayloadDataType": "application/json"
+  },
+  "Payload": {
+    "Entries": [
+      {
+        "Member": { "ComponentGUID": "019a0000-0000-7000-8000-000000000111", "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000112" },
+        "FractionalIndex": "a0"
+      },
+      {
+        "Member": { "ComponentGUID": "019a0000-0000-7000-8000-000000000121", "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000122" },
+        "Parent": { "ComponentGUID": "019a0000-0000-7000-8000-000000000111", "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000112" },
+        "FractionalIndex": "a0"
+      },
+      {
+        "Member": { "ComponentGUID": "019a0000-0000-7000-8000-000000000131", "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000132" },
+        "Parent": { "ComponentGUID": "019a0000-0000-7000-8000-000000000111", "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000112" },
+        "FractionalIndex": "a1"
+      }
+    ]
+  }
+}

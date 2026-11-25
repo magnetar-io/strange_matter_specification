@@ -2,7 +2,6 @@
   "Instance": {
     "ComponentType": "StrangeMatter.Recording.Session",
     "SchemaVersion": "1.0",
-    "UsedAsA": "Instance",
     "KomponentClassfication": {
       "type": "meeting recording session",
       "object": "meeting"

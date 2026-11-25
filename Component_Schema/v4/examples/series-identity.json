@@ -2,7 +2,6 @@
   "Instance": {
     "ComponentType": "StrangeMatter.Entity.Identity",
     "SchemaVersion": "1.0",
-    "UsedAsA": "Instance",
     "KomponentClassfication": {
       "type": "entity identity",
       "object": "meeting series"
