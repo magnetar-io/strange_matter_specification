@@ -36,7 +36,12 @@
         "ComponentType": {
           "type": "string",
           "minLength": 1,
-          "description": "Publisher-qualified type identity. Concatenate a use role into this value when it distinguishes the contract, for example StrangeMatter.Collection.Program.Archetype. There is no separate UsedAsA property; each type schema requires its exact full ComponentType string."
+          "description": "The complete publisher-qualified name of the component's reusable contract and intended use. Build it by joining meaningful namespace segments: publisher, family, subject or representation, and a use qualifier when that qualifier changes which component a consumer should select. For example, StrangeMatter.Collection.Program.Archetype identifies StrangeMatter as publisher, Collection as family, Program as subject, and Archetype as the intended use. StrangeMatter.Collection.Hierarchy names a reusable hierarchy contract without that specialization. A component type schema fixes the complete name with const; KomponentClassfication then describes a more specific representation within that type.",
+          "examples": [
+            "StrangeMatter.Collection.Hierarchy",
+            "StrangeMatter.Collection.Program.Archetype",
+            "StrangeMatter.View.Geometry"
+          ]
         },
         "SchemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
         "KomponentClassfication": { "$ref": "#/$defs/KomponentClassfication" },
