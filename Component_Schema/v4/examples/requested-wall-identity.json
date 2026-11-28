@@ -1,0 +1,19 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Entity.Identity",
+    "SchemaVersion": "1.0",
+    "KomponentClassfication": {
+      "type": "entity identity",
+      "object": "wall"
+    },
+    "Status": "requested",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000200",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000201",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000202",
+    "PayloadDataType": "application/json"
+  },
+  "Payload": {
+    "Name": "Requested wall",
+    "Number": "W-101"
+  }
+}

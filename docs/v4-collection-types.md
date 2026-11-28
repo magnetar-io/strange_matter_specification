@@ -8,7 +8,7 @@ Create the collection entity's `StrangeMatter.Entity.Identity` component first. 
 
 For example, a door can be an assembly entity. Its Identity component establishes the door and carries the user's door name or number. A future `StrangeMatter.Collection.Assembly` component on that entity would identify its parts and their assembly roles. A placement component on the same entity can say where the door is placed. The assembly payload should not become a catch-all for placement or every other fact about the door.
 
-Collection payloads point to the components they use; the referenced components never need to know which collections include them. `Extends` targets an entity being augmented, and `InheritsFrom` reuses an explicitly allowed compatible component type; neither field is a collection member list. A collection's header identifies its kind, classification, identity, and payload format without opening the payload. The membership and relationship values belong in its payload. Services may index those references at ingestion for fast reverse lookup.
+Collection payloads point to the components they use; the referenced components never need to know which collections include them. `Relations` can target an entity being extended or an exact component version being superseded, while `InheritsFrom` reuses an explicitly allowed compatible component type; neither field is a collection member list. A collection's header identifies its kind, classification, identity, and payload format without opening the payload. The membership and relationship values belong in its payload. Services may index those references at ingestion for fast reverse lookup.
 
 ## Type families
 

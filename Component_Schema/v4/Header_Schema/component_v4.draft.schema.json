@@ -46,7 +46,7 @@
         "SchemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
         "KomponentClassfication": { "$ref": "#/$defs/KomponentClassfication" },
         "Status": {
-          "description": "State of the component data. requested means the data has been requested and is awaiting production or fulfillment; it does not describe the schema's status.",
+          "description": "State of this component version's data. requested means data has been requested and awaits production or fulfillment. A newer version records supersession in its Relations; an older immutable version need not be rewritten. Status does not describe the schema's state.",
           "enum": ["requested", "draft", "active", "pending_review", "approved", "issued", "superseded", "expired", "archived", "deprecated"]
         },
         "EntityGUID": { "$ref": "#/$defs/UUIDv7" },
@@ -59,11 +59,7 @@
           "description": "External identifiers specific to this component or its representation. Entity-level external identifiers may also be recorded by the Identity component.",
           "additionalProperties": { "type": "array", "items": { "type": "string" } }
         },
-        "Extends": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/UUIDv7" },
-          "description": "EntityGUIDs of source entities this component extends with additional information. Collection coverage is declared by the collection, not by covered components."
-        },
+        "Relations": { "$ref": "#/$defs/Relations" },
         "InheritsFrom": { "$ref": "#/$defs/InheritsFrom" },
         "Assignment": { "$ref": "#/$defs/Assignment" }
       },
@@ -83,6 +79,49 @@
         "ComponentVersionGUID": { "$ref": "#/$defs/UUIDv7" }
       },
       "additionalProperties": false
+    },
+    "Relations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Typed links from this component to earlier or external data. extends adds information about another entity; supersedes replaces an exact earlier component version. Sharing an EntityGUID already associates ordinary components on one entity. Relations do not define payload inheritance or collection membership.",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["Kind", "Target"],
+            "properties": {
+              "Kind": { "const": "extends" },
+              "Target": {
+                "type": "object",
+                "required": ["EntityGUID"],
+                "properties": {
+                  "EntityGUID": { "$ref": "#/$defs/UUIDv7" }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": ["Kind", "Target"],
+            "properties": {
+              "Kind": { "const": "supersedes" },
+              "Target": {
+                "type": "object",
+                "required": ["ComponentGUID", "ComponentVersionGUID"],
+                "properties": {
+                  "ComponentGUID": { "$ref": "#/$defs/UUIDv7" },
+                  "ComponentVersionGUID": { "$ref": "#/$defs/UUIDv7" }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
     },
     "Provenance": {
       "type": "object",
