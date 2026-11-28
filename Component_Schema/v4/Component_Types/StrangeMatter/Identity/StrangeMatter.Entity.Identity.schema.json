@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Entity.Identity",
-  "version": "1.1",
+  "version": "1.2",
   "description": "The first component created for a new entity. Its Instance establishes the entity and component identities; its Payload carries human-facing name, number, aliases, external IDs, and initial specialty attributes. A separate StrangeMatter.Entity.Classification component states the entity kind. Other components reuse the EntityGUID without repeating these values.",
   "allOf": [
     {
@@ -20,7 +20,7 @@
           "const": "StrangeMatter.Entity.Identity"
         },
         "SchemaVersion": {
-          "const": "1.1"
+          "const": "1.2"
         },
         "PayloadDataType": {
           "const": "application/json"

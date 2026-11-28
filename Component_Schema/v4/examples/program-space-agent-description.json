@@ -1,7 +1,7 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Agent.Description",
-    "SchemaVersion": "1.1",
+    "SchemaVersion": "1.2",
     "ComponentClassification": "agent description",
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000120",
@@ -21,8 +21,7 @@
         "Qualifier": null
       }
     ],
-    "InheritsFrom": null,
-    "Assignment": []
+    "InheritsFrom": null
   },
   "Provenance": {
     "Initiator": {

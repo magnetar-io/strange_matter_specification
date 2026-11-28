@@ -1,7 +1,7 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Spatial.Context",
-    "SchemaVersion": "1.1",
+    "SchemaVersion": "1.2",
     "ComponentClassification": "spatial context",
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000120",
@@ -38,8 +38,7 @@
         }
       }
     ],
-    "InheritsFrom": null,
-    "Assignment": []
+    "InheritsFrom": null
   },
   "Provenance": {
     "Initiator": {

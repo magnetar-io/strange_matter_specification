@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Recording.Transcript",
-  "version": "1.1",
+  "version": "1.2",
   "description": "Transcript of recording audio. Classification distinguishes timed structured data from a readable rendering; PayloadDataType identifies JSON or Markdown. Payload structure belongs to the producing app.",
   "allOf": [
     {
@@ -52,7 +52,7 @@
           "const": "StrangeMatter.Recording.Transcript"
         },
         "SchemaVersion": {
-          "const": "1.1"
+          "const": "1.2"
         },
         "PayloadDataType": {
           "enum": [

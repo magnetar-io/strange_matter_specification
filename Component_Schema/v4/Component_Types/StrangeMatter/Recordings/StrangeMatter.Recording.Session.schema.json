@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Recording.Session",
-  "version": "1.1",
+  "version": "1.2",
   "description": "Capture-session metadata for a meeting or narration. The session component can act as the entity's series-order anchor. Payload structure belongs to the producing app.",
   "allOf": [
     {
@@ -17,7 +17,7 @@
           "const": "StrangeMatter.Recording.Session"
         },
         "SchemaVersion": {
-          "const": "1.1"
+          "const": "1.2"
         },
         "PayloadDataType": {
           "enum": [

@@ -1,7 +1,7 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Entity.Classification",
-    "SchemaVersion": "1.0",
+    "SchemaVersion": "1.1",
     "ComponentClassification": "entity classification",
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000310",
@@ -11,8 +11,7 @@
     "Date": null,
     "ForeignIDs": {},
     "Relations": null,
-    "InheritsFrom": null,
-    "Assignment": []
+    "InheritsFrom": null
   },
   "Provenance": {
     "Initiator": {

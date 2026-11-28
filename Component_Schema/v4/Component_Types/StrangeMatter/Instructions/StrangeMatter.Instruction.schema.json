@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Instruction",
+  "version": "1.0",
+  "description": "An independently versioned request for work on an entity or exact component version. Instance.Status describes this instruction component's data; Payload.Status tracks execution of the requested work. The payload can state topics, issues, an assignee, timing, and an outcome without embedding target entity or component IDs.",
+  "allOf": [
+    { "$ref": "../../../Header_Schema/component_v4.schema.json" }
+  ],
+  "type": "object",
+  "required": ["Payload"],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": { "const": "StrangeMatter.Instruction" },
+        "SchemaVersion": { "const": "1.0" },
+        "ComponentClassification": { "type": "string", "minLength": 1 },
+        "PayloadDataType": { "const": "application/json" },
+        "InheritsFrom": {
+          "type": ["object", "null"],
+          "properties": { "ComponentType": { "const": "StrangeMatter.Instruction" } }
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "description": "Work to perform, its owner and progress, and the returned outcome. Topics and issues are text labels or descriptions; links to issue entities or exact data versions belong in Instance.Relations.",
+      "required": ["Instruction", "Status"],
+      "properties": {
+        "Topics": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "Issues": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "Instruction": { "type": "string", "minLength": 1 },
+        "AssignedTo": {
+          "type": ["object", "null"],
+          "required": ["Kind", "ID"],
+          "properties": {
+            "Kind": { "enum": ["human", "agent", "tool"] },
+            "ID": { "type": "string", "minLength": 1 },
+            "Authority": { "type": ["string", "null"], "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "Status": { "enum": ["requested", "assigned", "in_progress", "blocked", "completed", "failed", "cancelled"] },
+        "Priority": { "enum": ["low", "normal", "high", "urgent", null] },
+        "DueAt": { "type": ["string", "null"], "format": "date-time" },
+        "CompletedAt": { "type": ["string", "null"], "format": "date-time" },
+        "Result": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}
