@@ -13,6 +13,7 @@
     "PayloadDataType": "application/json",
     "Relations": [
       {
+        "Scope": "component",
         "Kind": "supersedes",
         "Target": {
           "ComponentGUID": "019a0000-0000-7000-8000-000000000201",

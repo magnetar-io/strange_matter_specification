@@ -84,31 +84,30 @@
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "description": "Typed links from this component to earlier or external data. extends adds information about another entity; supersedes replaces an exact earlier component version. Sharing an EntityGUID already associates ordinary components on one entity. Relations do not define payload inheritance or collection membership.",
+      "description": "Typed links from this component to an entity or exact component version. Scope selects the target identity level; Kind states the relation, including extends or supersedes. A supersedes link may replace an entity or a component version. Publishers may define further kinds, but consumers must not infer behavior from an unknown kind. Relations do not define payload inheritance or collection membership.",
       "items": {
-        "oneOf": [
-          {
-            "type": "object",
-            "required": ["Kind", "Target"],
-            "properties": {
-              "Kind": { "const": "extends" },
-              "Target": {
+        "type": "object",
+        "required": ["Scope", "Kind", "Target"],
+        "properties": {
+          "Scope": {
+            "enum": ["entity", "component"],
+            "description": "Choose whether Target identifies a whole entity or one exact component version."
+          },
+          "Kind": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Relation meaning. V4 currently defines extends for additive entity links and supersedes for replacing an entity or component version. Other values require an explicit published meaning; consumers preserve but do not execute unknown kinds.",
+            "examples": ["extends", "supersedes"]
+          },
+          "Target": {
+            "oneOf": [
+              {
                 "type": "object",
                 "required": ["EntityGUID"],
-                "properties": {
-                  "EntityGUID": { "$ref": "#/$defs/UUIDv7" }
-                },
+                "properties": { "EntityGUID": { "$ref": "#/$defs/UUIDv7" } },
                 "additionalProperties": false
-              }
-            },
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "required": ["Kind", "Target"],
-            "properties": {
-              "Kind": { "const": "supersedes" },
-              "Target": {
+              },
+              {
                 "type": "object",
                 "required": ["ComponentGUID", "ComponentVersionGUID"],
                 "properties": {
@@ -117,10 +116,21 @@
                 },
                 "additionalProperties": false
               }
-            },
-            "additionalProperties": false
+            ]
           }
-        ]
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "Scope": { "const": "entity" } }, "required": ["Scope"] },
+            "then": { "properties": { "Target": { "required": ["EntityGUID"] } } },
+            "else": { "properties": { "Target": { "required": ["ComponentGUID", "ComponentVersionGUID"] } } }
+          },
+          {
+            "if": { "properties": { "Kind": { "const": "extends" } }, "required": ["Kind"] },
+            "then": { "properties": { "Scope": { "const": "entity" } } }
+          }
+        ],
+        "additionalProperties": false
       }
     },
     "Provenance": {

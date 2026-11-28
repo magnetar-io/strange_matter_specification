@@ -1,0 +1,28 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Entity.Identity",
+    "SchemaVersion": "1.0",
+    "KomponentClassfication": {
+      "type": "entity identity",
+      "object": "wall"
+    },
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000210",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000211",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000212",
+    "PayloadDataType": "application/json",
+    "Relations": [
+      {
+        "Scope": "entity",
+        "Kind": "supersedes",
+        "Target": {
+          "EntityGUID": "019a0000-0000-7000-8000-000000000200"
+        }
+      }
+    ]
+  },
+  "Payload": {
+    "Name": "Replacement wall",
+    "Number": "W-101R"
+  }
+}
