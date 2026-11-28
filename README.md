@@ -4,6 +4,8 @@ Strange Matter represents a subject as an **entity** described by independently 
 
 This branch is a standalone V4 draft. The authoritative draft contract is the [three-part component envelope](Component_Schema/v4/Header_Schema/component_v4.draft.schema.json). Agents creating components or type schemas should follow the [Strange Matter V4 skill](.agents/skills/strange-matter-v4/SKILL.md). The [design note](docs/v4-three-part-refactor.md) explains retrieval and collection coverage.
 
+For migrations from C# object models, use the [C# to Strange Matter V4 skill](.agents/skills/csharp-to-strange-matter-v4/SKILL.md) to review component boundaries and preserve source constraints.
+
 ## Three parts
 
 | Part | Purpose |
