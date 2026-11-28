@@ -3,7 +3,7 @@
   "title": "Strange Matter component envelope, V4 draft",
   "version": "4.0-draft",
   "date": "2026-11-25",
-  "description": "Draft three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance contains optional source and project facts, and Payload contains type-owned data. A collection's Payload lists the exact component versions it covers; covered components do not reference the collection.",
+  "description": "Draft three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance separates the human or agent initiator, producing tool, and source/project context, and Payload contains type-owned data. A collection's Payload lists the exact component versions it covers; covered components do not reference the collection.",
   "type": "object",
   "required": ["Instance"],
   "properties": {
@@ -90,10 +90,53 @@
     },
     "Provenance": {
       "type": "object",
-      "description": "Optional separately retrievable origin and source context for this component. A collection type may explicitly define which provenance facts also apply to components listed in its Payload; coverage alone does not imply inheritance. A covered component does not identify the collection.",
+      "description": "Optional separately retrievable origin and source context for this component. Initiator identifies the human or agent that caused its creation; Source identifies the producing tool; Context identifies source documents and project context. A collection type may explicitly share selected context facts with components listed in its Payload; coverage alone does not transfer its initiator or tool to members.",
       "properties": {
-        "AuthorIdentifier": { "type": "string", "format": "email" },
+        "Initiator": { "$ref": "#/$defs/Initiator" },
+        "Source": { "$ref": "#/$defs/ToolSource" },
         "Context": { "$ref": "#/$defs/Context" }
+      },
+      "additionalProperties": false
+    },
+    "Initiator": {
+      "description": "The human or agent that initiated creation of this component. HumanID and AgentID are opaque nonempty identifiers; this schema does not prescribe who assigns them. Authority, when present, scopes an identifier. A human email, when present, is contact information rather than the required identity.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["Kind", "HumanID"],
+          "properties": {
+            "Kind": { "const": "human" },
+            "HumanID": { "type": "string", "minLength": 1 },
+            "Authority": { "type": "string", "minLength": 1 },
+            "DisplayName": { "type": "string" },
+            "Email": { "type": "string", "format": "email" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["Kind", "AgentID"],
+          "properties": {
+            "Kind": { "const": "agent" },
+            "AgentID": { "type": "string", "minLength": 1 },
+            "Authority": { "type": "string", "minLength": 1 },
+            "DisplayName": { "type": "string" },
+            "Version": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ToolSource": {
+      "type": "object",
+      "description": "The tool that produced this component's data. ToolID names the tool, Version identifies its release or build, and RunID identifies one execution when available. These are source-system identifiers, not component GUIDs.",
+      "required": ["Kind", "ToolID"],
+      "properties": {
+        "Kind": { "const": "tool" },
+        "ToolID": { "type": "string", "minLength": 1 },
+        "Authority": { "type": "string", "minLength": 1 },
+        "Version": { "type": "string", "minLength": 1 },
+        "RunID": { "type": "string", "minLength": 1 }
       },
       "additionalProperties": false
     },

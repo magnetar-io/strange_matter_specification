@@ -7,7 +7,7 @@ This is the standalone draft on `codex/v4-schema`. The [V4 draft schema](../Comp
 | Piece | Purpose | Returned by a compact component call? |
 | --- | --- | --- |
 | `Instance` | Identity, type, K classification, state, format, relationships, and component-specific location. It contains enough to find and select a component. | Yes |
-| `Provenance` | Author, project, and source context for this component. A collection type may explicitly share selected context facts with members. | Separately, on request |
+| `Provenance` | Initiating human or agent, producing tool, and project or source-document context for this component. A collection type may explicitly share selected context facts with members. | Separately, on request |
 | `Payload` | The value or URI defined by the component type and producing app. | On request, independently of provenance |
 
 `Instance` is required. `Provenance` and `Payload` are independently optional in the envelope, allowing API projections without changing the component's identity. An omitted piece means **not included in this representation**; it must not be interpreted as proof that the piece does not exist. API implementations should make that distinction explicit in their response contract.
@@ -60,10 +60,13 @@ For the recording example, first create [Team Meetings Identity](../Component_Sc
 | Series name and member label | Collection entity's Identity `Payload.Name` plus optional Collection.Series `Payload[].MemberLabel` | Series identity and member values belong to components that declare them. |
 | Detailed assignment and other mature domain values | Dedicated component payloads when needed | They can be independently useful beyond a header lookup. |
 | A component-specific file, page, or position | `Instance.Locator` | It may distinguish one component from another during selection. |
-| Author, project, and common source `Context` | `Provenance` (direct or collection-supplied) | These can be retrieved separately and reused across covered components. |
+| `Initiator` (`HumanID` or `AgentID`) and producing `Source` (`ToolID`, optional version/run ID) | Direct `Provenance` | These identify who caused this component to be created and which tool produced it. IDs are opaque; their issuance is outside the schema. |
+| Project and source-document `Context` | `Provenance` (direct or collection-supplied when type-declared) | Selected context facts can be retrieved separately and shared across covered components. |
 | `Payload` | `Payload` | Its contract remains with the type publisher or app. |
 
-Put a component's unique file/page/position in `Instance.Locator`. A component can carry direct `Provenance`. A collection can carry shared project or source context when its type declares how those facts apply to members; its author remains the collection author. Entity-level external IDs can live in an Identity payload; component-specific external IDs remain available in `Instance.ForeignIDs`.
+Put a component's unique file/page/position in `Instance.Locator`. A component can carry direct `Provenance`. `Initiator.Kind` is `human` or `agent`, with the corresponding `HumanID` or `AgentID`; `Source.Kind` is `tool`, with `ToolID`. An optional `Authority` can scope an otherwise local ID, while `Version` and `RunID` distinguish a tool release and one execution. The schema does not specify where IDs come from. A collection can carry shared project or source context when its type declares how those facts apply to members; its initiator and tool remain the collection's own. Entity-level external IDs can live in an Identity payload; component-specific external IDs remain available in `Instance.ForeignIDs`.
+
+The [transcript provenance example](../Component_Schema/v4/examples/meeting-transcript-with-provenance.json) shows an agent initiating a transcript produced by a tool. The compact transcript example represents the same component version without returning its provenance.
 
 The draft permits a component's direct `Provenance` and one or more covering collections' `Provenance` together. They are separately attributed sources, not an implicit deep merge. A producer and consumer need a defined conflict rule before treating them as one flattened provenance record.
 
@@ -78,3 +81,4 @@ The schema defines JSON shapes, not routes. A compact component response can ret
 - Decide whether collection coverage claims need a digest or signature when components cross trust boundaries.
 - Decide whether `Payload` presence must be explicit in API responses so omission cannot be confused with a stored JSON `null`.
 - Finalize the inheritance semantics for geometry, placement, and other type-specific payloads before treating `InheritsFrom` as executable composition.
+- Decide how to represent a multi-tool generation pipeline. `Provenance.Source` currently identifies one producing tool and may include one `RunID`; it does not describe every prior tool invocation.
