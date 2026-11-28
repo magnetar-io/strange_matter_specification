@@ -11,7 +11,7 @@ For mappings from JSON data or JSON Schema, use the [JSON to Strange Matter V4 s
 | Part | Purpose |
 | --- | --- |
 | `Instance` | Required identity, type, `KomponentClassfication`, status, format, and component-specific facts needed to select the component. |
-| `Provenance` | Optional initiator, producing tool, project, and source-document context, retrievable separately or partly supplied by a covering collection. |
+| `Provenance` | Optional initiator, producing tool, and project context, retrievable separately or partly supplied by a covering collection. |
 | `Payload` | Optional app- or type-owned data, inline JSON, a URI, or encoded content according to the type contract. |
 
 The [component type library](Component_Schema/v4/Component_Types/StrangeMatter/README.md) contains reusable Strange Matter type schemas. Define a type schema when a workflow needs it, then create instances that validate against that schema. `ComponentType` names the reusable contract; `Instance.KomponentClassfication` names the specific representation; `Instance.PayloadDataType` identifies its format.

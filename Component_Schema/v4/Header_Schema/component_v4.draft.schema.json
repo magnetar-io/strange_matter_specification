@@ -3,7 +3,7 @@
   "title": "Strange Matter component envelope, V4 draft",
   "version": "4.0-draft",
   "date": "2026-11-25",
-  "description": "Draft three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance separates the human or agent initiator, producing tool, and source/project context, and Payload contains type-owned data. A collection's Payload lists the exact component versions it covers; covered components do not carry collection-membership back-pointers. An entity may separately declare a structural sub_entity_of relation to a parent entity.",
+  "description": "Draft three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance separates the human or agent initiator, producing tool, and project context, and Payload contains type-owned data. Source file, document, page, and position belong in a separate StrangeMatter.Source.Locator component targeting an entity or exact component version. A collection's Payload lists the exact component versions it covers; covered components do not carry collection-membership back-pointers. An entity may separately declare a structural sub_entity_of relation to a parent entity.",
   "type": "object",
   "required": ["Instance"],
   "properties": {
@@ -139,7 +139,7 @@
     },
     "Provenance": {
       "type": "object",
-      "description": "Optional separately retrievable origin and source context for this component. Initiator identifies the human or agent that caused its creation; Source identifies the producing tool; Context identifies source documents and project context. A collection type may explicitly share selected context facts with components listed in its Payload; coverage alone does not transfer its initiator or tool to members.",
+      "description": "Optional separately retrievable origin and project context for this component. Initiator identifies the human or agent that caused its creation; Source identifies the producing tool; Context identifies project context. Source document and within-document locations belong in a separate StrangeMatter.Source.Locator component. A collection type may explicitly share selected project context facts with components listed in its Payload; coverage alone does not transfer its initiator or tool to members.",
       "properties": {
         "Initiator": { "$ref": "#/$defs/Initiator" },
         "Source": { "$ref": "#/$defs/ToolSource" },
@@ -191,26 +191,8 @@
     },
     "Context": {
       "type": "object",
-      "description": "Source and project context retrievable directly for a component or through a collection that covers it.",
+      "description": "Project context retrievable directly for a component or through a collection that covers it. File paths, documents, pages, and positions belong in a separate StrangeMatter.Source.Locator component.",
       "properties": {
-        "Path": { "type": "string", "format": "uri-reference" },
-        "Document": {
-          "type": "object",
-          "properties": {
-            "Name": { "type": "string" },
-            "LocalContext": {
-              "type": "object",
-              "required": ["Kind", "Reference"],
-              "properties": {
-                "Kind": { "enum": ["page", "sheet", "cell", "tab", "layer", "category"] },
-                "Reference": { "type": "string" }
-              },
-              "additionalProperties": false
-            },
-            "PositionReference": { "type": "string" }
-          },
-          "additionalProperties": false
-        },
         "ProjectName": { "type": "string" },
         "ProjectNumber": { "type": "string" },
         "Alias1": { "type": "string" },
