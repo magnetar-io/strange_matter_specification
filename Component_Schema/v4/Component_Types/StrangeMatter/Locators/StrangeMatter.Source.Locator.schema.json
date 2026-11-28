@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Source.Locator",
-  "version": "1.0",
-  "description": "A local position within a source resource for an entity or one exact component version on that entity. The locator component shares the subject's EntityGUID. Its Provenance.Context identifies the source Path, Document.Name, or DataSource; its Payload targets the subject and states local context or position within that source.",
+  "version": "2.0",
+  "description": "A local position within a source resource for an entity or one exact component version on that entity. The locator component shares the subject's EntityGUID. Its Instance.Relations contains one locates link to the subject, Provenance.Context identifies the source Path, Document.Name, or DataSource, and Payload contains only local context or position within that source.",
   "allOf": [
     { "$ref": "../../../Header_Schema/component_v4.draft.schema.json" }
   ],
@@ -27,7 +27,7 @@
       "type": "object",
       "properties": {
         "ComponentType": { "const": "StrangeMatter.Source.Locator" },
-        "SchemaVersion": { "const": "1.0" },
+        "SchemaVersion": { "const": "2.0" },
         "KomponentClassfication": {
           "type": "object",
           "properties": {
@@ -41,63 +41,42 @@
           "required": ["type", "object"]
         },
         "PayloadDataType": { "const": "application/json" },
+        "Relations": {
+          "type": "array",
+          "contains": {
+            "type": "object",
+            "required": ["Scope", "Kind", "Target"],
+            "properties": { "Kind": { "const": "locates" } }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
         "InheritsFrom": {
           "type": "object",
           "properties": {
             "ComponentType": { "const": "StrangeMatter.Source.Locator" }
           }
         }
-      }
+      },
+      "required": ["Relations"]
     },
     "Payload": {
       "type": "object",
-      "required": ["Scope", "Target"],
-      "description": "The exact entity or component version being located, and its local context or position within the source identified by this Locator's Provenance.Context. A resolver checks that the target exists and belongs to the locator's EntityGUID. A target without local context refers to the source resource as a whole.",
+      "minProperties": 1,
+      "description": "Only the local position within the source identified by this Locator's Provenance.Context. Instance.Relations contains the locates target. A resolver checks that the target exists and belongs to the locator's EntityGUID.",
       "properties": {
-        "Scope": {
-          "enum": ["entity", "component"],
-          "description": "Choose whether the source describes the whole entity or one exact component version."
-        },
-        "Target": {
-          "oneOf": [
-            {
-              "type": "object",
-              "required": ["EntityGUID"],
-              "properties": {
-                "EntityGUID": { "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7" }
-              },
-              "additionalProperties": false
-            },
-            {
-              "type": "object",
-              "required": ["ComponentGUID", "ComponentVersionGUID"],
-              "properties": {
-                "ComponentGUID": { "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7" },
-                "ComponentVersionGUID": { "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7" }
-              },
-              "additionalProperties": false
-            }
-          ]
-        },
         "LocalContext": {
           "type": "object",
           "required": ["Kind", "Reference"],
           "properties": {
-            "Kind": { "enum": ["page", "sheet", "cell", "tab", "layer", "category"] },
+            "Kind": { "enum": ["document", "page", "sheet", "cell", "tab", "layer", "category"] },
             "Reference": { "type": "string" }
           },
           "additionalProperties": false
         },
         "PositionReference": { "type": "string" }
       },
-      "additionalProperties": false,
-      "allOf": [
-        {
-          "if": { "properties": { "Scope": { "const": "component" } }, "required": ["Scope"] },
-          "then": { "properties": { "Target": { "required": ["ComponentGUID", "ComponentVersionGUID"] } } },
-          "else": { "properties": { "Target": { "required": ["EntityGUID"] } } }
-        }
-      ]
+      "additionalProperties": false
     }
   }
 }

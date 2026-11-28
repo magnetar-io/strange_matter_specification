@@ -1,19 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Spatial.Context",
-  "version": "1.0",
-  "description": "Spatial containment and location context for an entity. Publish this component on the entity whose location is being described; other components on that entity do not repeat these paths.",
+  "version": "2.0",
+  "description": "Spatial containment paths for an entity. Publish this component on the entity whose context is described. Instance.Relations contains spatial_context links to the context entities; each link's Qualifier identifies its path, depth, context type, and optional attributes. No entity IDs appear in Payload.",
   "allOf": [
     { "$ref": "../../../Header_Schema/component_v4.draft.schema.json" }
   ],
   "type": "object",
-  "required": ["Payload"],
+  "not": { "required": ["Payload"] },
   "properties": {
     "Instance": {
       "type": "object",
+      "required": ["Relations"],
       "properties": {
         "ComponentType": { "const": "StrangeMatter.Spatial.Context" },
-        "SchemaVersion": { "const": "1.0" },
+        "SchemaVersion": { "const": "2.0" },
         "KomponentClassfication": {
           "type": "object",
           "properties": {
@@ -22,37 +23,46 @@
           },
           "required": ["type", "object"]
         },
-        "PayloadDataType": { "const": "application/json" },
+        "PayloadDataType": { "const": "none" },
+        "Relations": {
+          "type": "array",
+          "contains": {
+            "type": "object",
+            "properties": { "Kind": { "const": "spatial_context" } },
+            "required": ["Kind"]
+          },
+          "minContains": 1,
+          "items": {
+            "if": {
+              "properties": { "Kind": { "const": "spatial_context" } },
+              "required": ["Kind"]
+            },
+            "then": {
+              "required": ["Qualifier"],
+              "properties": {
+                "Qualifier": {
+                  "type": "object",
+                  "required": ["PathIndex", "Depth", "ContextType"],
+                  "properties": {
+                    "PathIndex": { "type": "integer", "minimum": 0 },
+                    "Depth": { "type": "integer", "minimum": 0 },
+                    "ContextType": { "type": "string", "minLength": 1 },
+                    "Attributes": {
+                      "type": "object",
+                      "additionalProperties": { "type": "string" }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
         "InheritsFrom": {
           "type": "object",
           "properties": {
             "ComponentType": { "const": "StrangeMatter.Spatial.Context" }
           }
-        }
-      }
-    },
-    "Payload": {
-      "type": "array",
-      "description": "Alternative containment paths. Each path lists spatial contexts from broadest to narrowest. A consumer resolves referenced entities to learn their names and other attributes.",
-      "items": {
-        "type": "array",
-        "minItems": 1,
-        "items": {
-          "type": "object",
-          "required": ["contextType", "referencedEntityGUIDs"],
-          "properties": {
-            "contextType": { "type": "string", "minLength": 1 },
-            "referencedEntityGUIDs": {
-              "type": "array",
-              "minItems": 1,
-              "items": { "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7" }
-            },
-            "attributes": {
-              "type": "object",
-              "additionalProperties": { "type": "string" }
-            }
-          },
-          "additionalProperties": false
         }
       }
     }

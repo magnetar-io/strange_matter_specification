@@ -10,7 +10,7 @@
     "Instance": { "$ref": "#/$defs/Instance" },
     "Provenance": { "$ref": "#/$defs/Provenance" },
     "Payload": {
-      "description": "The component type or producing app defines the value, URI, or encoded binary representation. Omit this member when the API returns only the component's identifying information."
+      "description": "The component type or producing app defines the value, URI, or encoded binary representation. Except for collection membership payloads, entity and component references belong in Instance.Relations or InheritsFrom, not here. Omit this member when the API returns only the component's identifying information."
     }
   },
   "additionalProperties": false,
@@ -84,7 +84,7 @@
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "description": "Typed links from this component to an entity or exact component version. Scope selects the target identity level; Kind states the relation. extends adds information to an entity; supersedes replaces an entity or component version; sub_entity_of says this component's entity is structurally part of the target parent entity. Put sub_entity_of on the child entity's Identity component so other components on that entity need not repeat it. Publishers may define further kinds, but consumers must not infer behavior from an unknown kind. Relations do not define payload inheritance or collection membership.",
+      "description": "Typed links from this component to an entity or exact component version. Scope selects the target identity level; Kind states the relation. extends adds information to an entity; supersedes replaces an entity or component version; sub_entity_of links a child entity to its parent; locates identifies the subject of a Source.Locator component; spatial_context identifies a spatial context entity. A type schema may constrain optional Qualifier data for a relation. Publishers may define further kinds, but consumers must not infer behavior from an unknown kind. Relations do not define payload inheritance or collection membership.",
       "items": {
         "type": "object",
         "required": ["Scope", "Kind", "Target"],
@@ -96,8 +96,8 @@
           "Kind": {
             "type": "string",
             "minLength": 1,
-            "description": "Relation meaning. V4 currently defines extends for additive entity links, supersedes for replacing an entity or component version, and sub_entity_of for a child entity pointing to its structural parent. Other values require an explicit published meaning; consumers preserve but do not execute unknown kinds.",
-            "examples": ["extends", "supersedes", "sub_entity_of"]
+            "description": "Relation meaning. V4 currently defines extends, supersedes, sub_entity_of, locates, and spatial_context. Other values require an explicit published meaning; consumers preserve but do not execute unknown kinds.",
+            "examples": ["extends", "supersedes", "sub_entity_of", "locates", "spatial_context"]
           },
           "Target": {
             "oneOf": [
@@ -117,6 +117,10 @@
                 "additionalProperties": false
               }
             ]
+          },
+          "Qualifier": {
+            "type": "object",
+            "description": "Optional type-defined facts about this relation, such as spatial path and order. The owning type schema constrains its shape; do not repeat target IDs here."
           }
         },
         "allOf": [
@@ -131,6 +135,10 @@
           },
           {
             "if": { "properties": { "Kind": { "const": "sub_entity_of" } }, "required": ["Kind"] },
+            "then": { "properties": { "Scope": { "const": "entity" } } }
+          },
+          {
+            "if": { "properties": { "Kind": { "const": "spatial_context" } }, "required": ["Kind"] },
             "then": { "properties": { "Scope": { "const": "entity" } } }
           }
         ],

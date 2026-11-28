@@ -1,7 +1,7 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Source.Locator",
-    "SchemaVersion": "1.0",
+    "SchemaVersion": "2.0",
     "KomponentClassfication": {
       "type": "source locator",
       "object": "program space"
@@ -10,7 +10,17 @@
     "EntityGUID": "019a0000-0000-7000-8000-000000000120",
     "ComponentGUID": "019a0000-0000-7000-8000-000000000123",
     "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000124",
-    "PayloadDataType": "application/json"
+    "PayloadDataType": "application/json",
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "locates",
+        "Target": {
+          "ComponentGUID": "019a0000-0000-7000-8000-000000000121",
+          "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000122"
+        }
+      }
+    ]
   },
   "Provenance": {
     "Source": { "Kind": "document" },
@@ -20,11 +30,6 @@
     }
   },
   "Payload": {
-    "Scope": "component",
-    "Target": {
-      "ComponentGUID": "019a0000-0000-7000-8000-000000000121",
-      "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000122"
-    },
     "LocalContext": { "Kind": "page", "Reference": "2" },
     "PositionReference": "x=40,y=60,w=200,h=80"
   }

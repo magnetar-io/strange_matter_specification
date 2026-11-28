@@ -1,0 +1,29 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Spatial.Context",
+    "SchemaVersion": "2.0",
+    "KomponentClassfication": {
+      "type": "spatial context",
+      "object": "program space"
+    },
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000120",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000125",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000126",
+    "PayloadDataType": "none",
+    "Relations": [
+      {
+        "Scope": "entity",
+        "Kind": "spatial_context",
+        "Target": { "EntityGUID": "019a0000-0000-7000-8000-000000000100" },
+        "Qualifier": { "PathIndex": 0, "Depth": 0, "ContextType": "building program" }
+      },
+      {
+        "Scope": "entity",
+        "Kind": "spatial_context",
+        "Target": { "EntityGUID": "019a0000-0000-7000-8000-000000000110" },
+        "Qualifier": { "PathIndex": 0, "Depth": 1, "ContextType": "program area" }
+      }
+    ]
+  }
+}
