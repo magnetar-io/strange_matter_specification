@@ -1,7 +1,7 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Instruction",
-    "SchemaVersion": "1.0",
+    "SchemaVersion": "1.1",
     "ComponentClassification": "Revit wall creation instruction",
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000200",
@@ -64,7 +64,9 @@
     "AssignedTo": {
       "Kind": "agent",
       "ID": "revit-agent-01",
-      "Authority": null
+      "Authority": null,
+      "DisplayName": "Revit wall agent",
+      "Organization": null
     },
     "Status": "assigned",
     "Priority": "normal",

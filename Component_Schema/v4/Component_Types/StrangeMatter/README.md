@@ -29,7 +29,7 @@ Every current Strange Matter type schema constrains `Instance.InheritsFrom.Compo
 | [Entity.Identity](Identity/StrangeMatter.Entity.Identity.schema.json) | `entity identity` | Establishes a new entity with a name, number, or initial attributes in its payload |
 | [Entity.Classification](Identity/StrangeMatter.Entity.Classification.schema.json) | `entity classification` | Classifies the entity through a value and optional scheme in its payload; shares the Identity component's `EntityGUID` |
 | [Agent.Description](Agents/StrangeMatter.Agent.Description.schema.json) | `agent description` | Markdown explanation that explicitly extends an entity or exact component version |
-| [Instruction](Instructions/StrangeMatter.Instruction.schema.json) | Work-specific labels such as `Revit wall creation instruction` | Work request, assignee, workflow status, and result in its payload |
+| [Instruction](Instructions/StrangeMatter.Instruction.schema.json) | Work-specific labels such as `Revit wall creation instruction` | Work request, person/agent/company/tool recipient, workflow status, and result in its payload |
 | [Collection.Series](Collections/StrangeMatter.Collection.Series.schema.json) | `meeting series` | An array of exact covered component-version references in `Payload` |
 | [Collection.Hierarchy](Collections/StrangeMatter.Collection.Hierarchy.schema.json) | `building program hierarchy` and other hierarchies | Parent-child entries and sibling `FractionalIndex` keys in `Payload` |
 | [Spatial.Context](Spatial/StrangeMatter.Spatial.Context.schema.json) | `spatial context` | Spatial entity links and ordered paths in its own `Instance.Relations` |

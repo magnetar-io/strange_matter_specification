@@ -13,7 +13,7 @@ Identify the subject, stable source identifiers, data that consumers need to dis
 
 Name a component type for its reusable representation and use, not a source file path or one object's name. Use the single-string `Instance.ComponentClassification` to identify this component's specific use or representation without opening its payload. Put entity kind in a separate `StrangeMatter.Entity.Classification` component on the entity. Define a V4 type schema before publishing instances. Distinguish a component whose payload **contains a JSON Schema definition** from one whose payload contains **values governed by that definition**; they are different contracts.
 
-Map source tasks, assignments, issue notes, progress, and returned outcomes to a `StrangeMatter.Instruction` component when they describe work to be performed on the data. Keep `Instance.Status` for the data component's state and use `Instruction.Payload.Status` for work progress. Do not recreate the removed `Instance.Assignment` field.
+Map source tasks, assignments, issue notes, progress, and returned outcomes to a `StrangeMatter.Instruction` component when they describe work to be performed on the data. Keep the intended person, agent, company, or tool in `Instruction.Payload.AssignedTo`; distinguish that recipient from the component's `Provenance.Initiator` and `Provenance.Source`. Keep `Instance.Status` for the data component's state and use `Instruction.Payload.Status` for work progress. Do not recreate the removed `Instance.Assignment` field.
 
 ## Preserve source meaning
 
