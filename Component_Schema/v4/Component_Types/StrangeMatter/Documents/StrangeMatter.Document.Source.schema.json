@@ -5,7 +5,7 @@
   "description": "The document or other source resource from which information about an entity or one exact component version came. This component shares the subject's EntityGUID. With no extends relation it describes the entity; one component-scope extends relation may narrow it to an exact component version. Provenance.Context identifies the source Path, Document.Name, or DataSource, and Payload contains only local context or position within that source.",
   "allOf": [
     {
-      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
     }
   ],
   "type": "object",

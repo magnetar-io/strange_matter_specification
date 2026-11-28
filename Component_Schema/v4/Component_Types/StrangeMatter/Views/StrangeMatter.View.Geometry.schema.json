@@ -5,7 +5,7 @@
   "description": "Reusable Strange Matter component type for view geometry, separate from view metadata. Version 1.0 defines orthographic geometry values; other projection value shapes can be added in later type-schema versions without renaming the component type. KomponentClassfication.type names the full view representation, such as floor plan orthographic or structural ceiling plan orthographic, so consumers can select it without reading Payload.",
   "allOf": [
     {
-      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
     }
   ],
   "type": "object",

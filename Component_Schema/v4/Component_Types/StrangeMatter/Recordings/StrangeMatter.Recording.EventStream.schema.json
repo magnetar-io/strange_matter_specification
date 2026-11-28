@@ -5,7 +5,7 @@
   "description": "Time-aligned recorder event stream, including capture and application events. Payload and individual event-record structures belong to the producing app.",
   "allOf": [
     {
-      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
     }
   ],
   "type": "object",

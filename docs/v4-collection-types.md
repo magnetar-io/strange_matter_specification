@@ -12,7 +12,7 @@ Collection payloads point to the components they use; referenced components carr
 
 ## Type families
 
-[Collection.Series](../Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Series.schema.json) and [Collection.Hierarchy](../Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Hierarchy.schema.json) have published V4 draft type schemas. The other names below are design candidates; define their payloads with a real producer before creating schemas.
+[Collection.Series](../Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Series.schema.json) and [Collection.Hierarchy](../Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Hierarchy.schema.json) have published V4 type schemas. The other names below are design candidates; define their payloads with a real producer before creating schemas.
 
 | Candidate `ComponentType` | Distinct payload contract to define |
 | --- | --- |

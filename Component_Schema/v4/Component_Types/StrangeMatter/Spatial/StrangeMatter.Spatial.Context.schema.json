@@ -5,7 +5,7 @@
   "description": "Spatial containment paths for an entity. Publish this component on the entity whose context is described. Instance.Relations contains spatial_context links to the context entities; each link's Qualifier identifies its path, depth, context type, and optional attributes. No entity IDs appear in Payload.",
   "allOf": [
     {
-      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
     }
   ],
   "type": "object",

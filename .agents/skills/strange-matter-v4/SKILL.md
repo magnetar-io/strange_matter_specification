@@ -3,9 +3,9 @@ name: strange-matter-v4
 description: Design and implement Strange Matter V4 components, type schemas, collections, and provenance using the three-part envelope and collection-to-component source direction. Use for V4 examples, producers, consumers, and migrations.
 ---
 
-# Strange Matter V4 draft
+# Strange Matter V4
 
-Read the [V4 envelope schema](../../../Component_Schema/v4/Header_Schema/component_v4.draft.schema.json) and [design note](../../../docs/v4-three-part-refactor.md) before implementing a producer, consumer, type, example, or migration. The V4 contract is a draft; keep that status explicit until it is finalized.
+Read the [V4 envelope schema](../../../Component_Schema/v4/Header_Schema/component_v4.schema.json) and [design note](../../../docs/v4-three-part-refactor.md) before implementing a producer, consumer, type, example, or migration.
 
 ## Choose the component boundary
 

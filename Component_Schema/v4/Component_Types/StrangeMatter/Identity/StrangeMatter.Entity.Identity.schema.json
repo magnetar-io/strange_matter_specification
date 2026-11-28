@@ -5,7 +5,7 @@
   "description": "The first component created for a new entity. Its Instance establishes the entity and component identities; its Payload carries human-facing name, number, aliases, external IDs, and initial specialty attributes. Other components reuse the EntityGUID without repeating these values.",
   "allOf": [
     {
-      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
     }
   ],
   "type": "object",

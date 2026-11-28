@@ -5,7 +5,7 @@
   "description": "A recording video asset. Classification distinguishes the source screen capture from a review output; PayloadDataType identifies the media format. Payload structure belongs to the producing app.",
   "allOf": [
     {
-      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
     }
   ],
   "type": "object",

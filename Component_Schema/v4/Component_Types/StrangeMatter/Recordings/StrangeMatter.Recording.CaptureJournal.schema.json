@@ -5,7 +5,7 @@
   "description": "Capture progress, segments, and recorder state. Payload structure belongs to the producing app.",
   "allOf": [
     {
-      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
     }
   ],
   "type": "object",

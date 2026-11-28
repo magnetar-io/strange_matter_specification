@@ -5,7 +5,7 @@ description: Map JSON data or JSON Schema documents into Strange Matter V4 entit
 
 # Map JSON to Strange Matter V4
 
-Read the [V4 component skill](../strange-matter-v4/SKILL.md), [component envelope](../../../Component_Schema/v4/Header_Schema/component_v4.draft.schema.json), and applicable type schemas before producing output. Inspect representative JSON documents and any governing JSON Schema. Their nesting and file boundaries provide source structure, not automatic Strange Matter entity or component boundaries.
+Read the [V4 component skill](../strange-matter-v4/SKILL.md), [component envelope](../../../Component_Schema/v4/Header_Schema/component_v4.schema.json), and applicable type schemas before producing output. Inspect representative JSON documents and any governing JSON Schema. Their nesting and file boundaries provide source structure, not automatic Strange Matter entity or component boundaries.
 
 ## Review the boundary
 

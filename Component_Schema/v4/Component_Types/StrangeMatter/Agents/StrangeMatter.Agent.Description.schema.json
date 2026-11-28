@@ -5,7 +5,7 @@
   "description": "Optional agent-facing explanation of one or more entities or exact component versions. This independent component explicitly extends its subjects; including or excluding it from a transfer does not change them. Its payload is Markdown text, not a reference list. If the targets span unrelated entities, first establish a separate description entity with Identity.",
   "allOf": [
     {
-      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
     }
   ],
   "type": "object",

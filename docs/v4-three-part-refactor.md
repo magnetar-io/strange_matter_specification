@@ -1,6 +1,6 @@
-# Strange Matter V4: three-part component draft
+# Strange Matter V4: three-part component envelope
 
-This is the standalone draft on `codex/v4-schema`. The [V4 draft schema](../Component_Schema/v4/Header_Schema/component_v4.draft.schema.json) separates information by retrieval need while keeping the identifying header available without reading a payload.
+The [V4 schema](../Component_Schema/v4/Header_Schema/component_v4.schema.json) separates information by retrieval need while keeping the identifying header available without reading a payload.
 
 ## The three pieces
 
@@ -42,7 +42,7 @@ In the [requested wall](../Component_Schema/v4/examples/requested-wall-identity.
 
 The [replacement wall](../Component_Schema/v4/examples/replacement-wall-identity.json) creates a different entity and uses `Scope: "entity", Kind: "supersedes"` to point to the prior wall entity. That relation says the replacement takes the place of the whole earlier entity; it does not claim the two entities share component identities or payload values. Entity and component supersession can therefore use the same kind without confusing their targets.
 
-An `InheritsFrom` target must have a payload contract declared compatible with the inheriting type. The reference declares the source's complete `ComponentType`, and each inheriting type schema constrains it to an explicit set of allowed source names. Most current Strange Matter type schemas allow only their own exact type. An `IFC.BRep.Instance` schema could allow `IFC.BRep.Instance` and `IFC.BRep.Typical`; a corresponding typical schema could allow the same pair. A shared prefix alone does not authorize inheritance across distinct contracts. A resolver must fetch the target version, check its `ComponentGUID` and `ComponentVersionGUID`, verify its actual `ComponentType` is allowed, and reject self-reference or cycles. JSON Schema cannot compare fields across documents. Each type schema must define what inheritance means for its payload before a producer relies on it. Geometry reuse and placement built on a prior placement are motivating cases; this draft does not yet define their merge or transform rules.
+An `InheritsFrom` target must have a payload contract declared compatible with the inheriting type. The reference declares the source's complete `ComponentType`, and each inheriting type schema constrains it to an explicit set of allowed source names. Most current Strange Matter type schemas allow only their own exact type. An `IFC.BRep.Instance` schema could allow `IFC.BRep.Instance` and `IFC.BRep.Typical`; a corresponding typical schema could allow the same pair. A shared prefix alone does not authorize inheritance across distinct contracts. A resolver must fetch the target version, check its `ComponentGUID` and `ComponentVersionGUID`, verify its actual `ComponentType` is allowed, and reject self-reference or cycles. JSON Schema cannot compare fields across documents. Each type schema must define what inheritance means for its payload before a producer relies on it. Geometry reuse and placement built on a prior placement are motivating cases; V4 does not yet define their merge or transform rules.
 
 For either illustrative IFC B-rep type, the type schema can constrain the source declaration with `"InheritsFrom": { "properties": { "ComponentType": { "enum": ["IFC.BRep.Instance", "IFC.BRep.Typical"] } } }` under `Instance.properties`. The full component type on the new component still has its own `const`. This permits references among B-rep components without saying that every typical must inherit from anything or that every instance must point to a typical.
 
@@ -58,7 +58,7 @@ For the recording example, first create [Team Meetings Identity](../Component_Sc
 
 ## Field placement
 
-| Information | V4 draft placement | Reason |
+| Information | V4 placement | Reason |
 | --- | --- | --- |
 | `ComponentType`, `SchemaVersion`, `KomponentClassfication`, `Status`, `EntityGUID`, `ComponentGUID`, `ComponentVersionGUID`, `PayloadDataType` | `Instance` (required) | Select and identify without fetching other pieces; the type carries the collection or other role. |
 | `Relations`, `InheritsFrom` | `Instance` (as applicable) | Scoped entity or component relations, including extension, supersession, and structural child-to-parent links, separate from compatible-type value inheritance. |
@@ -81,7 +81,7 @@ A component can carry direct `Provenance`. `Initiator.Kind` is `human` or `agent
 
 The [transcript example](../Component_Schema/v4/examples/meeting-transcript.json) shows an agent initiating a transcript produced by a tool. All stored examples use the same full envelope; an API projection may omit fields according to its response contract.
 
-The draft permits a component's direct `Provenance` and one or more covering collections' `Provenance` together. They are separately attributed sources, not an implicit deep merge. A producer and consumer need a defined conflict rule before treating them as one flattened provenance record.
+V4 permits a component's direct `Provenance` and one or more covering collections' `Provenance` together. They are separately attributed sources, not an implicit deep merge. A producer and consumer need a defined conflict rule before treating them as one flattened provenance record.
 
 ## Agent descriptions
 
@@ -95,7 +95,7 @@ The schema defines JSON shapes, not routes. A compact component response can ret
 
 ## Questions for the next revision
 
-- Define whether a component without direct provenance or coverage from a collection is valid in production. The draft permits it.
+- Define whether a component without direct provenance or coverage from a collection is valid in production. V4 permits it.
 - Define the conflict and override policy when direct provenance or multiple collections assert the same field.
 - Decide whether collection coverage claims need a digest or signature when components cross trust boundaries.
 - Decide whether `Payload` presence must be explicit in API responses so omission cannot be confused with a stored JSON `null`.

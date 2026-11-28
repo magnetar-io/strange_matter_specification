@@ -5,7 +5,7 @@
   "description": "A named series collection whose Payload is an array of exact component-version references. Its entity name belongs in a separate Identity component. Its Provenance.Context may state source-resource or project context shared with listed versions; Provenance.Initiator and Provenance.Source describe the series collection's own origin. Local page, cell, and position values belong in separate Document.Source components.",
   "allOf": [
     {
-      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
     }
   ],
   "type": "object",
@@ -73,10 +73,10 @@
         ],
         "properties": {
           "ComponentGUID": {
-            "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7"
+            "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
           },
           "ComponentVersionGUID": {
-            "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7"
+            "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
           },
           "MemberLabel": {
             "type": "string",

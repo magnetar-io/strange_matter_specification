@@ -1,8 +1,8 @@
-# Strange Matter V4 draft
+# Strange Matter V4
 
 Strange Matter represents a subject as an **entity** described by independently authored **components**. A component's type and K classification identify what it contains before a consumer opens its payload.
 
-This branch is a standalone V4 draft. The authoritative draft contract is the [three-part component envelope](Component_Schema/v4/Header_Schema/component_v4.draft.schema.json). Agents creating components or type schemas should follow the [Strange Matter V4 skill](.agents/skills/strange-matter-v4/SKILL.md). The [design note](docs/v4-three-part-refactor.md) explains retrieval and collection coverage.
+This branch contains Strange Matter V4. The authoritative contract is the [three-part component envelope](Component_Schema/v4/Header_Schema/component_v4.schema.json). Agents creating components or type schemas should follow the [Strange Matter V4 skill](.agents/skills/strange-matter-v4/SKILL.md). The [design note](docs/v4-three-part-refactor.md) explains retrieval and collection coverage.
 
 For mappings from JSON data or JSON Schema, use the [JSON to Strange Matter V4 skill](.agents/skills/json-to-strange-matter-v4/SKILL.md) to review component boundaries and preserve source constraints.
 
@@ -36,4 +36,4 @@ The [series Identity](Component_Schema/v4/examples/series-identity.json) establi
 
 `Instance.InheritsFrom` is a source reference to an exact component version with a **compatible representation contract**. An `IFC.BRep.Instance` type can allow a source of type `IFC.BRep.Typical` or `IFC.BRep.Instance`; the type schema declares allowed source types. `Typical` signals intended reuse and does not itself point to a source. Each entry in the single `Instance.Relations` array declares `Scope` (`entity` or `component`) and `Kind`. `extends` adds information about an entity or exact component version; `supersedes` can replace either; `sub_entity_of` links a full child entity to its structural parent. The [door](Component_Schema/v4/examples/door-identity.json), [panel](Component_Schema/v4/examples/door-panel-identity.json), and [frame](Component_Schema/v4/examples/door-frame-identity.json) show distinct entities linked this way. A resolver verifies referenced targets and rejects inheritance and parentage cycles. The type schema defines how inherited payload values combine. The [realized wall](Component_Schema/v4/examples/realized-wall-identity.json) supersedes a component version; the [replacement wall](Component_Schema/v4/examples/replacement-wall-identity.json) supersedes an entity.
 
-The schema remains a draft. The API's provenance conflict policy, integrity model, and precise representation of omitted versus stored-null payloads are open design decisions in the [design note](docs/v4-three-part-refactor.md).
+The API's provenance conflict policy, integrity model, and precise representation of omitted versus stored-null payloads remain open design decisions in the [design note](docs/v4-three-part-refactor.md).

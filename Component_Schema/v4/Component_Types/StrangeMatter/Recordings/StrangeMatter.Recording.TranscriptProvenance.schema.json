@@ -5,7 +5,7 @@
   "description": "Generation details and corrections for a transcript. Payload structure belongs to the producing app.",
   "allOf": [
     {
-      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
     }
   ],
   "type": "object",

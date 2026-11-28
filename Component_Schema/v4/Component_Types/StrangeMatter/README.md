@@ -1,6 +1,6 @@
 # Strange Matter V4 component types
 
-This library contains Strange Matter-published V4 type schemas. Other publishers can define their own types against the [V4 envelope](../../Header_Schema/component_v4.draft.schema.json). Each type schema constrains the envelope's `Instance` fields, and constrains `Payload` only when Strange Matter owns that payload contract. A type's publisher-qualified `ComponentType` is its stable identity; directory names are for navigation.
+This library contains Strange Matter-published V4 type schemas. Other publishers can define their own types against the [V4 envelope](../../Header_Schema/component_v4.schema.json). Each type schema constrains the envelope's `Instance` fields, and constrains `Payload` only when Strange Matter owns that payload contract. A type's publisher-qualified `ComponentType` is its stable identity; directory names are for navigation.
 
 The `ComponentType` value combines publisher, reusable contract, and a final use segment. `StrangeMatter.Collection.Hierarchy` names a Strange Matter collection used as a hierarchy; `IFC.BRep.Instance` and `IFC.BRep.Typical` illustrate B-rep geometry components used as instances or reusable typicals across walls, doors, and other subjects. Each type schema requires its complete value. A building program can use the hierarchy type and identify its specific application through K classification. The type name itself creates no reference to another component.
 
