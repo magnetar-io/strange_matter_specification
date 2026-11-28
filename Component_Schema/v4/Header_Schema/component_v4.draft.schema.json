@@ -46,7 +46,8 @@
         "SchemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
         "KomponentClassfication": { "$ref": "#/$defs/KomponentClassfication" },
         "Status": {
-          "enum": ["draft", "active", "pending_review", "approved", "issued", "superseded", "expired", "archived", "deprecated"]
+          "description": "State of the component data. requested means the data has been requested and is awaiting production or fulfillment; it does not describe the schema's status.",
+          "enum": ["requested", "draft", "active", "pending_review", "approved", "issued", "superseded", "expired", "archived", "deprecated"]
         },
         "EntityGUID": { "$ref": "#/$defs/UUIDv7" },
         "ComponentGUID": { "$ref": "#/$defs/UUIDv7" },
