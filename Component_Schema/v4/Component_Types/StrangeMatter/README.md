@@ -11,9 +11,10 @@ Every current Strange Matter type schema constrains `Instance.InheritsFrom.Compo
 | Directory | Scope |
 | --- | --- |
 | `Identity/` | First component for each new entity; human-facing identity payload. |
+| `Agents/` | Optional agent-facing explanations that extend an entity or exact component version. |
 | `Collections/` | Collection types with distinct membership and relationship payload contracts. |
 | `Spatial/` | Spatial containment and location context on an entity. |
-| `Locators/` | Source locations for whole entities or exact component versions. |
+| `Documents/` | Document or source-resource context for whole entities or exact component versions. |
 | `Recordings/` | Capture sessions, media tracks, events, logs, transcripts, and transcript provenance. |
 | `Views/` | View-specific geometry and representations. |
 | `Drawings/` | Drawing and sheet compositions. |
@@ -25,10 +26,11 @@ Every current Strange Matter type schema constrains `Instance.InheritsFrom.Compo
 | Type schema | Current `Instance.KomponentClassfication.type` values | Output or use |
 | --- | --- | --- |
 | [Entity.Identity](Identity/StrangeMatter.Entity.Identity.schema.json) | `entity identity` | Establishes a new entity with a name, number, or initial attributes in its payload |
+| [Agent.Description](Agents/StrangeMatter.Agent.Description.schema.json) | `agent description` | Markdown explanation that explicitly extends an entity or exact component version |
 | [Collection.Series](Collections/StrangeMatter.Collection.Series.schema.json) | `meeting series` | An array of exact covered component-version references in `Payload` |
 | [Collection.Hierarchy](Collections/StrangeMatter.Collection.Hierarchy.schema.json) | `building program hierarchy` and other hierarchies | Parent-child entries and sibling `FractionalIndex` keys in `Payload` |
 | [Spatial.Context](Spatial/StrangeMatter.Spatial.Context.schema.json) | `spatial context` | Spatial entity links and ordered paths in its own `Instance.Relations` |
-| [Source.Locator](Locators/StrangeMatter.Source.Locator.schema.json) | `source locator` | Source resource in Provenance, entity-wide subject from `EntityGUID` or exact component target from `extends`, local position in Payload |
+| [Document.Source](Documents/StrangeMatter.Document.Source.schema.json) | `document source` | Source resource in Provenance, entity-wide subject from `EntityGUID` or exact component target from `extends`, local context in Payload |
 | [Recording.Session](Recordings/StrangeMatter.Recording.Session.schema.json) | `meeting recording session`, `narration recording session` | Session metadata |
 | [Recording.Video](Recordings/StrangeMatter.Recording.Video.schema.json) | `screen capture video`, `review video` | Screen and review video |
 | [Recording.Audio](Recordings/StrangeMatter.Recording.Audio.schema.json) | `microphone audio`, `system audio` | Audio tracks |

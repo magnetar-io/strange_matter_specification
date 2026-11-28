@@ -2,12 +2,35 @@
   "Instance": {
     "ComponentType": "StrangeMatter.Entity.Identity",
     "SchemaVersion": "1.0",
-    "KomponentClassfication": { "type": "entity identity", "object": "program space" },
+    "KomponentClassfication": {
+      "creator": null,
+      "type": "entity identity",
+      "object": "program space",
+      "phase": null,
+      "measurement": null
+    },
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000130",
     "ComponentGUID": "019a0000-0000-7000-8000-000000000131",
     "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000132",
-    "PayloadDataType": "application/json"
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": null,
+    "InheritsFrom": null,
+    "Assignment": []
   },
-  "Payload": { "Name": "Conference Room" }
+  "Provenance": {
+    "Initiator": null,
+    "Source": null,
+    "Context": null
+  },
+  "Payload": {
+    "Name": "Conference Room",
+    "Number": null,
+    "DisplayName": null,
+    "Aliases": [],
+    "ForeignIDs": {},
+    "Attributes": {}
+  }
 }

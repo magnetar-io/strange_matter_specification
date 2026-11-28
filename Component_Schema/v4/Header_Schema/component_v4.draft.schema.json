@@ -3,7 +3,7 @@
   "title": "Strange Matter component envelope, V4 draft",
   "version": "4.0-draft",
   "date": "2026-11-25",
-  "description": "Draft three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance separates the human or agent initiator, source kind and optional tool identity, source resource and project context, and Payload contains type-owned data. A separate StrangeMatter.Source.Locator component targets an entity or exact component version and records its local position within the source resource. A collection's Payload lists the exact component versions it covers; covered components do not carry collection-membership back-pointers. An entity may separately declare a structural sub_entity_of relation to a parent entity.",
+  "description": "Draft three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance separates the human or agent initiator, source kind and optional tool identity, source resource and project context, and Payload contains type-owned data. A separate StrangeMatter.Document.Source component describes where entity or component information came from and records local context within the source resource. A collection's Payload lists the exact component versions it covers; covered components do not carry collection-membership back-pointers. An entity may separately declare a structural sub_entity_of relation to a parent entity.",
   "type": "object",
   "required": ["Instance"],
   "properties": {
@@ -53,14 +53,14 @@
         "ComponentGUID": { "$ref": "#/$defs/UUIDv7" },
         "ComponentVersionGUID": { "$ref": "#/$defs/UUIDv7" },
         "PayloadDataType": { "type": "string", "minLength": 1 },
-        "Date": { "type": "string", "format": "date-time" },
+        "Date": { "type": ["string", "null"], "format": "date-time" },
         "ForeignIDs": {
           "type": "object",
           "description": "External identifiers specific to this component or its representation. Entity-level external identifiers may also be recorded by the Identity component.",
           "additionalProperties": { "type": "array", "items": { "type": "string" } }
         },
-        "Relations": { "$ref": "#/$defs/Relations" },
-        "InheritsFrom": { "$ref": "#/$defs/InheritsFrom" },
+        "Relations": { "anyOf": [{ "$ref": "#/$defs/Relations" }, { "type": "null" }] },
+        "InheritsFrom": { "anyOf": [{ "$ref": "#/$defs/InheritsFrom" }, { "type": "null" }] },
         "Assignment": { "$ref": "#/$defs/Assignment" }
       },
       "additionalProperties": false
@@ -119,7 +119,7 @@
             ]
           },
           "Qualifier": {
-            "type": "object",
+            "type": ["object", "null"],
             "description": "Optional type-defined facts about this relation, such as spatial path and order. The owning type schema constrains its shape; do not repeat target IDs here."
           }
         },
@@ -143,11 +143,11 @@
     },
     "Provenance": {
       "type": "object",
-      "description": "Optional separately retrievable origin, source resource, and project context for this component. Initiator identifies the human or agent that caused its creation; Source identifies whether the source is a tool, document, data source, or URI and may identify a tool when applicable; Context identifies the source URI/path or document and project. A separate StrangeMatter.Source.Locator component records local context within a source. A collection type may explicitly share selected context facts with components listed in its Payload; coverage alone does not transfer its initiator or source identity to members.",
+      "description": "Optional separately retrievable origin, source resource, and project context for this component. Initiator identifies the human or agent that caused its creation; Source identifies whether the source is a tool, document, data source, or URI and may identify a tool when applicable; Context identifies the source URI/path or document and project. A separate StrangeMatter.Document.Source component can describe the source and local context of an entity or exact component version. A collection type may explicitly share selected context facts with components listed in its Payload; coverage alone does not transfer its initiator or source identity to members.",
       "properties": {
-        "Initiator": { "$ref": "#/$defs/Initiator" },
-        "Source": { "$ref": "#/$defs/Source" },
-        "Context": { "$ref": "#/$defs/Context" }
+        "Initiator": { "anyOf": [{ "$ref": "#/$defs/Initiator" }, { "type": "null" }] },
+        "Source": { "anyOf": [{ "$ref": "#/$defs/Source" }, { "type": "null" }] },
+        "Context": { "anyOf": [{ "$ref": "#/$defs/Context" }, { "type": "null" }] }
       },
       "additionalProperties": false
     },
@@ -160,9 +160,9 @@
           "properties": {
             "Kind": { "const": "human" },
             "HumanID": { "type": "string", "minLength": 1 },
-            "Authority": { "type": "string", "minLength": 1 },
-            "DisplayName": { "type": "string" },
-            "Email": { "type": "string", "format": "email" }
+            "Authority": { "type": ["string", "null"], "minLength": 1 },
+            "DisplayName": { "type": ["string", "null"] },
+            "Email": { "type": ["string", "null"], "format": "email" }
           },
           "additionalProperties": false
         },
@@ -172,9 +172,9 @@
           "properties": {
             "Kind": { "const": "agent" },
             "AgentID": { "type": "string", "minLength": 1 },
-            "Authority": { "type": "string", "minLength": 1 },
-            "DisplayName": { "type": "string" },
-            "Version": { "type": "string", "minLength": 1 }
+            "Authority": { "type": ["string", "null"], "minLength": 1 },
+            "DisplayName": { "type": ["string", "null"] },
+            "Version": { "type": ["string", "null"], "minLength": 1 }
           },
           "additionalProperties": false
         }
@@ -188,10 +188,10 @@
           "required": ["Kind"],
           "properties": {
             "Kind": { "const": "tool" },
-            "ToolID": { "type": "string", "minLength": 1 },
-            "Authority": { "type": "string", "minLength": 1 },
-            "Version": { "type": "string", "minLength": 1 },
-            "RunID": { "type": "string", "minLength": 1 }
+            "ToolID": { "type": ["string", "null"], "minLength": 1 },
+            "Authority": { "type": ["string", "null"], "minLength": 1 },
+            "Version": { "type": ["string", "null"], "minLength": 1 },
+            "RunID": { "type": ["string", "null"], "minLength": 1 }
           },
           "additionalProperties": false
         },
@@ -217,23 +217,23 @@
     },
     "Context": {
       "type": "object",
-      "description": "Source resource and project context retrievable directly for a component or through a collection that covers it. Path, Document.Name, or DataSource identifies the source resource; local page, cell, region, and position belong in a separate StrangeMatter.Source.Locator component.",
+      "description": "Source resource and project context retrievable directly for a component or through a collection that covers it. Path, Document.Name, or DataSource identifies the source resource; local page, cell, region, and position can be described by a separate StrangeMatter.Document.Source component.",
       "properties": {
-        "Path": { "type": "string", "format": "uri-reference" },
+        "Path": { "type": ["string", "null"], "format": "uri-reference" },
         "Document": {
-          "type": "object",
+          "type": ["object", "null"],
           "required": ["Name"],
           "properties": {
             "Name": { "type": "string", "minLength": 1 }
           },
           "additionalProperties": false
         },
-        "DataSource": { "type": "string", "minLength": 1 },
-        "ProjectName": { "type": "string" },
-        "ProjectNumber": { "type": "string" },
-        "Alias1": { "type": "string" },
-        "Alias2": { "type": "string" },
-        "Alias3": { "type": "string" }
+        "DataSource": { "type": ["string", "null"], "minLength": 1 },
+        "ProjectName": { "type": ["string", "null"] },
+        "ProjectNumber": { "type": ["string", "null"] },
+        "Alias1": { "type": ["string", "null"] },
+        "Alias2": { "type": ["string", "null"] },
+        "Alias3": { "type": ["string", "null"] }
       },
       "additionalProperties": false
     },
@@ -241,12 +241,19 @@
       "type": "object",
       "minProperties": 1,
       "properties": {
-        "creator": { "type": "string", "minLength": 1 },
-        "type": { "type": "string", "minLength": 1 },
-        "object": { "type": "string", "minLength": 1 },
-        "phase": { "type": "string", "minLength": 1 },
-        "measurement": { "type": "string", "minLength": 1 }
+        "creator": { "type": ["string", "null"], "minLength": 1 },
+        "type": { "type": ["string", "null"], "minLength": 1 },
+        "object": { "type": ["string", "null"], "minLength": 1 },
+        "phase": { "type": ["string", "null"], "minLength": 1 },
+        "measurement": { "type": ["string", "null"], "minLength": 1 }
       },
+      "anyOf": [
+        { "required": ["creator"], "properties": { "creator": { "type": "string" } } },
+        { "required": ["type"], "properties": { "type": { "type": "string" } } },
+        { "required": ["object"], "properties": { "object": { "type": "string" } } },
+        { "required": ["phase"], "properties": { "phase": { "type": "string" } } },
+        { "required": ["measurement"], "properties": { "measurement": { "type": "string" } } }
+      ],
       "additionalProperties": false
     },
     "Assignment": {

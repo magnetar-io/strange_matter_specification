@@ -3,17 +3,34 @@
     "ComponentType": "StrangeMatter.Entity.Identity",
     "SchemaVersion": "1.0",
     "KomponentClassfication": {
+      "creator": null,
       "type": "entity identity",
-      "object": "door"
+      "object": "door",
+      "phase": null,
+      "measurement": null
     },
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000300",
     "ComponentGUID": "019a0000-0000-7000-8000-000000000301",
     "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000302",
-    "PayloadDataType": "application/json"
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": null,
+    "InheritsFrom": null,
+    "Assignment": []
+  },
+  "Provenance": {
+    "Initiator": null,
+    "Source": null,
+    "Context": null
   },
   "Payload": {
     "Name": "Door D-101",
-    "Number": "D-101"
+    "Number": "D-101",
+    "DisplayName": null,
+    "Aliases": [],
+    "ForeignIDs": {},
+    "Attributes": {}
   }
 }

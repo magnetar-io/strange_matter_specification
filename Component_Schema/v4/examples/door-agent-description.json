@@ -1,0 +1,36 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Agent.Description",
+    "SchemaVersion": "1.0",
+    "KomponentClassfication": {
+      "creator": null,
+      "type": "agent description",
+      "object": "door",
+      "phase": null,
+      "measurement": null
+    },
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000300",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000303",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000304",
+    "PayloadDataType": "text/markdown",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "entity",
+        "Kind": "extends",
+        "Target": { "EntityGUID": "019a0000-0000-7000-8000-000000000300" },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null,
+    "Assignment": []
+  },
+  "Provenance": {
+    "Initiator": null,
+    "Source": null,
+    "Context": null
+  },
+  "Payload": "This entity represents the complete door. The panel and frame are separate child entities. Resolve their Identity components before describing the assembly."
+}

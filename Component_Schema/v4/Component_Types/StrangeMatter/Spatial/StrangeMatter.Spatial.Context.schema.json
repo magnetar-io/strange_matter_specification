@@ -4,52 +4,101 @@
   "version": "2.0",
   "description": "Spatial containment paths for an entity. Publish this component on the entity whose context is described. Instance.Relations contains spatial_context links to the context entities; each link's Qualifier identifies its path, depth, context type, and optional attributes. No entity IDs appear in Payload.",
   "allOf": [
-    { "$ref": "../../../Header_Schema/component_v4.draft.schema.json" }
+    {
+      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+    }
   ],
   "type": "object",
-  "not": { "required": ["Payload"] },
   "properties": {
+    "Payload": {
+      "type": "null"
+    },
     "Instance": {
       "type": "object",
-      "required": ["Relations"],
+      "required": [
+        "Relations"
+      ],
       "properties": {
-        "ComponentType": { "const": "StrangeMatter.Spatial.Context" },
-        "SchemaVersion": { "const": "2.0" },
+        "ComponentType": {
+          "const": "StrangeMatter.Spatial.Context"
+        },
+        "SchemaVersion": {
+          "const": "2.0"
+        },
         "KomponentClassfication": {
           "type": "object",
           "properties": {
-            "type": { "const": "spatial context" },
-            "object": { "type": "string", "minLength": 1 }
+            "type": {
+              "const": "spatial context"
+            },
+            "object": {
+              "type": "string",
+              "minLength": 1
+            }
           },
-          "required": ["type", "object"]
+          "required": [
+            "type",
+            "object"
+          ]
         },
-        "PayloadDataType": { "const": "none" },
+        "PayloadDataType": {
+          "const": "none"
+        },
         "Relations": {
           "type": "array",
           "contains": {
             "type": "object",
-            "properties": { "Kind": { "const": "spatial_context" } },
-            "required": ["Kind"]
+            "properties": {
+              "Kind": {
+                "const": "spatial_context"
+              }
+            },
+            "required": [
+              "Kind"
+            ]
           },
           "minContains": 1,
           "items": {
             "if": {
-              "properties": { "Kind": { "const": "spatial_context" } },
-              "required": ["Kind"]
+              "properties": {
+                "Kind": {
+                  "const": "spatial_context"
+                }
+              },
+              "required": [
+                "Kind"
+              ]
             },
             "then": {
-              "required": ["Qualifier"],
+              "required": [
+                "Qualifier"
+              ],
               "properties": {
                 "Qualifier": {
                   "type": "object",
-                  "required": ["PathIndex", "Depth", "ContextType"],
+                  "required": [
+                    "PathIndex",
+                    "Depth",
+                    "ContextType"
+                  ],
                   "properties": {
-                    "PathIndex": { "type": "integer", "minimum": 0 },
-                    "Depth": { "type": "integer", "minimum": 0 },
-                    "ContextType": { "type": "string", "minLength": 1 },
+                    "PathIndex": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "Depth": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "ContextType": {
+                      "type": "string",
+                      "minLength": 1
+                    },
                     "Attributes": {
                       "type": "object",
-                      "additionalProperties": { "type": "string" }
+                      "additionalProperties": {
+                        "type": "string"
+                      }
                     }
                   },
                   "additionalProperties": false
@@ -59,9 +108,14 @@
           }
         },
         "InheritsFrom": {
-          "type": "object",
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
-            "ComponentType": { "const": "StrangeMatter.Spatial.Context" }
+            "ComponentType": {
+              "const": "StrangeMatter.Spatial.Context"
+            }
           }
         }
       }

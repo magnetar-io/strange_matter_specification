@@ -4,47 +4,90 @@
   "version": "1.0",
   "description": "An ordered parent-child collection. A building program is one use, identified by K classification. Each entry references an exact component version, optionally names a parent entry, and stores its order key in this collection payload rather than on the referenced component.",
   "allOf": [
-    { "$ref": "../../../Header_Schema/component_v4.draft.schema.json" }
+    {
+      "$ref": "../../../Header_Schema/component_v4.draft.schema.json"
+    }
   ],
   "type": "object",
-  "required": ["Payload"],
+  "required": [
+    "Payload"
+  ],
   "properties": {
     "Instance": {
       "type": "object",
       "properties": {
-        "ComponentType": { "const": "StrangeMatter.Collection.Hierarchy" },
-        "SchemaVersion": { "const": "1.0" },
+        "ComponentType": {
+          "const": "StrangeMatter.Collection.Hierarchy"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
         "KomponentClassfication": {
           "type": "object",
           "properties": {
-            "type": { "type": "string", "minLength": 1 },
-            "object": { "type": "string", "minLength": 1 }
+            "type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "object": {
+              "type": "string",
+              "minLength": 1
+            }
           },
-          "required": ["type", "object"]
+          "required": [
+            "type",
+            "object"
+          ]
         },
-        "PayloadDataType": { "const": "application/json" },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
         "InheritsFrom": {
-          "type": "object",
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
-            "ComponentType": { "const": "StrangeMatter.Collection.Hierarchy" }
+            "ComponentType": {
+              "const": "StrangeMatter.Collection.Hierarchy"
+            }
           }
         }
       }
     },
     "Payload": {
       "type": "object",
-      "required": ["Entries"],
+      "required": [
+        "Entries"
+      ],
       "properties": {
         "Entries": {
           "type": "array",
           "description": "Hierarchy entries. FractionalIndex orders siblings under the same Parent; it does not order unrelated components globally. A resolver must check that parents are present, references exist, keys are unique among siblings, and the graph is acyclic.",
           "items": {
             "type": "object",
-            "required": ["Member", "FractionalIndex"],
+            "required": [
+              "Member",
+              "FractionalIndex"
+            ],
             "properties": {
-              "Member": { "$ref": "#/$defs/ComponentVersionReference" },
-              "Parent": { "$ref": "#/$defs/ComponentVersionReference" },
-              "FractionalIndex": { "type": "string", "minLength": 1 }
+              "Member": {
+                "$ref": "#/$defs/ComponentVersionReference"
+              },
+              "Parent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ComponentVersionReference"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "FractionalIndex": {
+                "type": "string",
+                "minLength": 1
+              }
             },
             "additionalProperties": false
           }
@@ -56,10 +99,17 @@
   "$defs": {
     "ComponentVersionReference": {
       "type": "object",
-      "required": ["ComponentGUID", "ComponentVersionGUID"],
+      "required": [
+        "ComponentGUID",
+        "ComponentVersionGUID"
+      ],
       "properties": {
-        "ComponentGUID": { "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7" },
-        "ComponentVersionGUID": { "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7" }
+        "ComponentGUID": {
+          "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7"
+        },
+        "ComponentVersionGUID": {
+          "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7"
+        }
       },
       "additionalProperties": false
     }

@@ -1,16 +1,21 @@
 {
   "Instance": {
-    "ComponentType": "StrangeMatter.Source.Locator",
-    "SchemaVersion": "3.0",
+    "ComponentType": "StrangeMatter.Document.Source",
+    "SchemaVersion": "1.0",
     "KomponentClassfication": {
-      "type": "source locator",
-      "object": "program space"
+      "creator": null,
+      "type": "document source",
+      "object": "program space",
+      "phase": null,
+      "measurement": null
     },
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000120",
     "ComponentGUID": "019a0000-0000-7000-8000-000000000123",
     "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000124",
     "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
     "Relations": [
       {
         "Scope": "component",
@@ -18,19 +23,36 @@
         "Target": {
           "ComponentGUID": "019a0000-0000-7000-8000-000000000121",
           "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000122"
-        }
+        },
+        "Qualifier": null
       }
-    ]
+    ],
+    "InheritsFrom": null,
+    "Assignment": []
   },
   "Provenance": {
-    "Source": { "Kind": "document" },
+    "Initiator": null,
+    "Source": {
+      "Kind": "document"
+    },
     "Context": {
       "Path": "https://example.org/program/office-building-program.pdf",
-      "Document": { "Name": "office-building-program.pdf" }
+      "Document": {
+        "Name": "office-building-program.pdf"
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
     }
   },
   "Payload": {
-    "LocalContext": { "Kind": "page", "Reference": "2" },
+    "LocalContext": {
+      "Kind": "page",
+      "Reference": "2"
+    },
     "PositionReference": "x=40,y=60,w=200,h=80"
   }
 }

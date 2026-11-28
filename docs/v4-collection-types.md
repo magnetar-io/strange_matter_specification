@@ -28,7 +28,7 @@ These contracts may use arrays, objects, trees, or graphs. Do not force them int
 
 ## Provenance scope
 
-A collection component's `Provenance` always describes that **collection component**. Its type may also declare that selected source-resource or project context facts are shared with listed components; coverage alone does not make every provenance field inheritable. In particular, the collection's `Initiator` and `Source` describe the collection's own origin, not each member's. `Collection.Series` currently uses collection `Provenance.Context` for shared context, with any direct member provenance retained as a separately attributed source. Local page, cell, and position values belong in separate Locator components. The conflict rule for overlapping contexts remains open.
+A collection component's `Provenance` always describes that **collection component**. Its type may also declare that selected source-resource or project context facts are shared with listed components; coverage alone does not make every provenance field inheritable. In particular, the collection's `Initiator` and `Source` describe the collection's own origin, not each member's. `Collection.Series` currently uses collection `Provenance.Context` for shared context, with any direct member provenance retained as a separately attributed source. Local page, cell, and position values belong in separate Document.Source components. The conflict rule for overlapping contexts remains open.
 
 ## Open distinctions
 

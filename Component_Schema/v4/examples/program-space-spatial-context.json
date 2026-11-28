@@ -3,27 +3,54 @@
     "ComponentType": "StrangeMatter.Spatial.Context",
     "SchemaVersion": "2.0",
     "KomponentClassfication": {
+      "creator": null,
       "type": "spatial context",
-      "object": "program space"
+      "object": "program space",
+      "phase": null,
+      "measurement": null
     },
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000120",
     "ComponentGUID": "019a0000-0000-7000-8000-000000000125",
     "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000126",
     "PayloadDataType": "none",
+    "Date": null,
+    "ForeignIDs": {},
     "Relations": [
       {
         "Scope": "entity",
         "Kind": "spatial_context",
-        "Target": { "EntityGUID": "019a0000-0000-7000-8000-000000000100" },
-        "Qualifier": { "PathIndex": 0, "Depth": 0, "ContextType": "building program" }
+        "Target": {
+          "EntityGUID": "019a0000-0000-7000-8000-000000000100"
+        },
+        "Qualifier": {
+          "PathIndex": 0,
+          "Depth": 0,
+          "ContextType": "building program",
+          "Attributes": {}
+        }
       },
       {
         "Scope": "entity",
         "Kind": "spatial_context",
-        "Target": { "EntityGUID": "019a0000-0000-7000-8000-000000000110" },
-        "Qualifier": { "PathIndex": 0, "Depth": 1, "ContextType": "program area" }
+        "Target": {
+          "EntityGUID": "019a0000-0000-7000-8000-000000000110"
+        },
+        "Qualifier": {
+          "PathIndex": 0,
+          "Depth": 1,
+          "ContextType": "program area",
+          "Attributes": {}
+        }
       }
-    ]
-  }
+    ],
+    "InheritsFrom": null,
+    "Assignment": []
+  },
+  "Provenance": {
+    "Initiator": null,
+    "Source": null,
+    "Context": null
+  },
+  "Payload": null
 }

@@ -47,7 +47,10 @@
           ]
         },
         "InheritsFrom": {
-          "type": "object",
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
             "ComponentType": {
               "const": "StrangeMatter.Recording.Video"

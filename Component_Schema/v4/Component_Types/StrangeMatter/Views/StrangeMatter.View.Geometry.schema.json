@@ -48,7 +48,10 @@
           ]
         },
         "InheritsFrom": {
-          "type": "object",
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
             "ComponentType": {
               "const": "StrangeMatter.View.Geometry"
@@ -58,7 +61,7 @@
       }
     },
     "Payload": {
-      "description": "Inline view-geometry values with their units and coordinate system. Version 1.0 supports the orthographic representation identified by Instance.KomponentClassfication.type. Source locations belong in a separate StrangeMatter.Source.Locator component targeting this geometry version or its entity; external view IDs belong in Instance.ForeignIDs. Descriptive view metadata belongs in a separate component.",
+      "description": "Inline view-geometry values with their units and coordinate system. Version 1.0 supports the orthographic representation identified by Instance.KomponentClassfication.type. Source context belongs in a separate StrangeMatter.Document.Source component describing this geometry version or its entity; external view IDs belong in Instance.ForeignIDs. Descriptive view metadata belongs in a separate component.",
       "$ref": "#/$defs/OrthographicGeometryValues"
     }
   },

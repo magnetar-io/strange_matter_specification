@@ -3,14 +3,27 @@
     "ComponentType": "StrangeMatter.Recording.Session",
     "SchemaVersion": "1.0",
     "KomponentClassfication": {
+      "creator": null,
       "type": "meeting recording session",
-      "object": "meeting"
+      "object": "meeting",
+      "phase": null,
+      "measurement": null
     },
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000011",
     "ComponentGUID": "019a0000-0000-7000-8000-000000000014",
     "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000015",
-    "PayloadDataType": "application/json"
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": null,
+    "InheritsFrom": null,
+    "Assignment": []
+  },
+  "Provenance": {
+    "Initiator": null,
+    "Source": null,
+    "Context": null
   },
   "Payload": "https://example.org/recordings/team-meeting-2/session.json"
 }

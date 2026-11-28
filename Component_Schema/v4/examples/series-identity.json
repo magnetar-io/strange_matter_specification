@@ -3,16 +3,34 @@
     "ComponentType": "StrangeMatter.Entity.Identity",
     "SchemaVersion": "1.0",
     "KomponentClassfication": {
+      "creator": null,
       "type": "entity identity",
-      "object": "meeting series"
+      "object": "meeting series",
+      "phase": null,
+      "measurement": null
     },
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000001",
     "ComponentGUID": "019a0000-0000-7000-8000-000000000002",
     "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000003",
-    "PayloadDataType": "application/json"
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": null,
+    "InheritsFrom": null,
+    "Assignment": []
+  },
+  "Provenance": {
+    "Initiator": null,
+    "Source": null,
+    "Context": null
   },
   "Payload": {
-    "Name": "Team Meetings"
+    "Name": "Team Meetings",
+    "Number": null,
+    "DisplayName": null,
+    "Aliases": [],
+    "ForeignIDs": {},
+    "Attributes": {}
   }
 }
