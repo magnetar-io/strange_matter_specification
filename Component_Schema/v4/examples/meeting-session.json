@@ -1,0 +1,47 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Recording.Session",
+    "SchemaVersion": "1.2",
+    "ComponentClassification": "meeting recording session",
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000011",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000014",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000015",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": null,
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "AgentID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": null,
+      "ToolID": null,
+      "Authority": null,
+      "Version": null,
+      "RunID": null
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": "https://example.org/recordings/team-meeting-2/session.json"
+}

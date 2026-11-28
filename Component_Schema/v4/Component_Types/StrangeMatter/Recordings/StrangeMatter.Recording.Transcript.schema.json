@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Recording.Transcript",
+  "version": "1.2",
+  "description": "Transcript of recording audio. Classification distinguishes timed structured data from a readable rendering; PayloadDataType identifies JSON or Markdown. Payload structure belongs to the producing app.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    },
+    {
+      "if": {
+        "properties": {
+          "Instance": {
+            "properties": {
+              "ComponentClassification": {
+                "const": "timed structured transcript"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "Instance": {
+            "properties": {
+              "PayloadDataType": {
+                "const": "application/json"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "Instance": {
+            "properties": {
+              "PayloadDataType": {
+                "const": "text/markdown"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Recording.Transcript"
+        },
+        "SchemaVersion": {
+          "const": "1.2"
+        },
+        "PayloadDataType": {
+          "enum": [
+            "application/json",
+            "text/markdown"
+          ]
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Recording.Transcript"
+            }
+          }
+        },
+        "ComponentClassification": {
+          "enum": [
+            "timed structured transcript",
+            "readable transcript"
+          ]
+        }
+      }
+    }
+  }
+}

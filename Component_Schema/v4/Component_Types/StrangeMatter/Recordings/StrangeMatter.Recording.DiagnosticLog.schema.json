@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Recording.DiagnosticLog",
+  "version": "1.2",
+  "description": "Native capture diagnostics associated with a recording segment. Payload structure belongs to the producing app.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Recording.DiagnosticLog"
+        },
+        "SchemaVersion": {
+          "const": "1.2"
+        },
+        "PayloadDataType": {
+          "enum": [
+            "text/plain"
+          ]
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Recording.DiagnosticLog"
+            }
+          }
+        },
+        "ComponentClassification": {
+          "enum": [
+            "native capture diagnostic log"
+          ]
+        }
+      }
+    }
+  }
+}

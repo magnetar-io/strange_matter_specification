@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Collection.Hierarchy",
+  "version": "1.2",
+  "description": "An ordered parent-child collection. A building program is one use, identified by component classification. Each entry references an exact component version, optionally names a parent entry, and stores its order key in this collection payload rather than on the referenced component.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "Payload"
+  ],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Collection.Hierarchy"
+        },
+        "SchemaVersion": {
+          "const": "1.2"
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Collection.Hierarchy"
+            }
+          }
+        },
+        "ComponentClassification": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": [
+        "Entries"
+      ],
+      "properties": {
+        "Entries": {
+          "type": "array",
+          "description": "Hierarchy entries. FractionalIndex orders siblings under the same Parent; it does not order unrelated components globally. A resolver must check that parents are present, references exist, keys are unique among siblings, and the graph is acyclic.",
+          "items": {
+            "type": "object",
+            "required": [
+              "Member",
+              "FractionalIndex"
+            ],
+            "properties": {
+              "Member": {
+                "$ref": "#/$defs/ComponentVersionReference"
+              },
+              "Parent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ComponentVersionReference"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "FractionalIndex": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "ComponentVersionReference": {
+      "type": "object",
+      "required": [
+        "ComponentGUID",
+        "ComponentVersionGUID"
+      ],
+      "properties": {
+        "ComponentGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        },
+        "ComponentVersionGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

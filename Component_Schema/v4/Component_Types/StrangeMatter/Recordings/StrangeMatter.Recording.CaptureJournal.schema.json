@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Recording.CaptureJournal",
+  "version": "1.2",
+  "description": "Capture progress, segments, and recorder state. Payload structure belongs to the producing app.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Recording.CaptureJournal"
+        },
+        "SchemaVersion": {
+          "const": "1.2"
+        },
+        "PayloadDataType": {
+          "enum": [
+            "application/json"
+          ]
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Recording.CaptureJournal"
+            }
+          }
+        },
+        "ComponentClassification": {
+          "enum": [
+            "capture journal"
+          ]
+        }
+      }
+    }
+  }
+}

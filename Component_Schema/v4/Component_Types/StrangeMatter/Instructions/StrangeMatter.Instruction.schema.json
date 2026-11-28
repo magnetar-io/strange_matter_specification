@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Instruction",
+  "version": "1.1",
+  "description": "An independently versioned request for work on an entity or exact component version. Instance.Status describes this instruction component's data; Payload.Status tracks execution of the requested work. The payload carries the intended recipient's kind and identity context, distinct from Provenance.Initiator (who caused this component to be created) and Provenance.Source (the tool or resource that produced it). No recipient field is added to the universal header.",
+  "allOf": [
+    { "$ref": "../../../Header_Schema/component_v4.schema.json" }
+  ],
+  "type": "object",
+  "required": ["Payload"],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": { "const": "StrangeMatter.Instruction" },
+        "SchemaVersion": { "const": "1.1" },
+        "ComponentClassification": { "type": "string", "minLength": 1 },
+        "PayloadDataType": { "const": "application/json" },
+        "InheritsFrom": {
+          "type": ["object", "null"],
+          "properties": { "ComponentType": { "const": "StrangeMatter.Instruction" } }
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "description": "Work to perform, its owner and progress, and the returned outcome. Topics and issues are text labels or descriptions; links to issue entities or exact data versions belong in Instance.Relations.",
+      "required": ["Instruction", "AssignedTo", "Status"],
+      "properties": {
+        "Topics": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "Issues": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "Instruction": { "type": "string", "minLength": 1 },
+        "AssignedTo": {
+          "description": "The intended recipient, not the initiator or producing source. ID is an opaque identifier supplied by the producer's chosen authority; the schema does not prescribe its issuer. Person, agent, company, and tool recipients can be distinguished without opening another component.",
+          "type": "object",
+          "required": ["Kind", "ID"],
+          "properties": {
+            "Kind": { "enum": ["person", "agent", "company", "tool"] },
+            "ID": { "type": "string", "minLength": 1 },
+            "Authority": { "type": ["string", "null"], "minLength": 1 },
+            "DisplayName": { "type": ["string", "null"] },
+            "Organization": { "type": ["string", "null"], "description": "Optional organization or company affiliation of a person or agent; for a company recipient, the company name may be repeated here for display." }
+          },
+          "additionalProperties": false
+        },
+        "Status": { "enum": ["requested", "assigned", "in_progress", "blocked", "completed", "failed", "cancelled"] },
+        "Priority": { "enum": ["low", "normal", "high", "urgent", null] },
+        "DueAt": { "type": ["string", "null"], "format": "date-time" },
+        "CompletedAt": { "type": ["string", "null"], "format": "date-time" },
+        "Result": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

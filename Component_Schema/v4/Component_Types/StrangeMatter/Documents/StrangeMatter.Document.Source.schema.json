@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Document.Source",
+  "version": "1.2",
+  "description": "The document or other source resource from which information about an entity or one exact component version came. This component shares the subject's EntityGUID. With no extends relation it describes the entity; one component-scope extends relation may narrow it to an exact component version. Provenance.Context identifies the source Path, Document.Name, or DataSource, and Payload contains only local context or position within that source.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "Provenance",
+    "Payload"
+  ],
+  "properties": {
+    "Provenance": {
+      "type": "object",
+      "required": [
+        "Context"
+      ],
+      "properties": {
+        "Context": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "Path"
+              ],
+              "properties": {
+                "Path": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "required": [
+                "Document"
+              ],
+              "properties": {
+                "Document": {
+                  "type": "object"
+                }
+              }
+            },
+            {
+              "required": [
+                "DataSource"
+              ],
+              "properties": {
+                "DataSource": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Document.Source"
+        },
+        "SchemaVersion": {
+          "const": "1.2"
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
+        "Relations": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "contains": {
+            "type": "object",
+            "required": [
+              "Kind"
+            ],
+            "properties": {
+              "Kind": {
+                "const": "extends"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1,
+          "items": {
+            "not": {
+              "properties": {
+                "Kind": {
+                  "const": "locates"
+                }
+              },
+              "required": [
+                "Kind"
+              ]
+            },
+            "if": {
+              "properties": {
+                "Kind": {
+                  "const": "extends"
+                }
+              },
+              "required": [
+                "Kind"
+              ]
+            },
+            "then": {
+              "properties": {
+                "Scope": {
+                  "const": "component"
+                }
+              }
+            }
+          }
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Document.Source"
+            }
+          }
+        },
+        "ComponentClassification": {
+          "const": "document source"
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "minProperties": 1,
+      "anyOf": [
+        {
+          "required": [
+            "LocalContext"
+          ]
+        },
+        {
+          "required": [
+            "PositionReference"
+          ],
+          "properties": {
+            "PositionReference": {
+              "type": "string"
+            }
+          }
+        }
+      ],
+      "description": "Only the local context or position within the source identified by this component's Provenance.Context. Without an extends relation it describes the entity named by Instance.EntityGUID; with one component-scope extends relation it adds source context to that exact component version. A resolver checks that the component target belongs to this component's entity.",
+      "properties": {
+        "LocalContext": {
+          "type": "object",
+          "required": [
+            "Kind",
+            "Reference"
+          ],
+          "properties": {
+            "Kind": {
+              "enum": [
+                "document",
+                "page",
+                "sheet",
+                "cell",
+                "tab",
+                "layer",
+                "category"
+              ]
+            },
+            "Reference": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "PositionReference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

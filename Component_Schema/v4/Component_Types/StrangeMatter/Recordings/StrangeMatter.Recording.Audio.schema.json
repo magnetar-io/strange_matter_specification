@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Recording.Audio",
+  "version": "1.2",
+  "description": "An independently addressable recording audio track. Classification identifies microphone or system audio; PayloadDataType identifies the media format. Payload structure belongs to the producing app.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Recording.Audio"
+        },
+        "SchemaVersion": {
+          "const": "1.2"
+        },
+        "PayloadDataType": {
+          "enum": [
+            "audio/wav",
+            "audio/mp4"
+          ]
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Recording.Audio"
+            }
+          }
+        },
+        "ComponentClassification": {
+          "enum": [
+            "microphone audio",
+            "system audio"
+          ]
+        }
+      }
+    }
+  }
+}

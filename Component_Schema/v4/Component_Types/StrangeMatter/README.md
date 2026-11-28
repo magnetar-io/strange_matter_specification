@@ -1,0 +1,47 @@
+# Strange Matter V4 component types
+
+This library contains Strange Matter-published V4 type schemas. Other publishers can define their own types against the [V4 envelope](../../Header_Schema/component_v4.schema.json). Each type schema constrains the envelope's `Instance` fields, and constrains `Payload` only when Strange Matter owns that payload contract. A type's publisher-qualified `ComponentType` is its stable identity; directory names are for navigation.
+
+The `ComponentType` value combines publisher, reusable contract, and a final use segment. `StrangeMatter.Collection.Hierarchy` names a Strange Matter collection used as a hierarchy; `IFC.BRep.Instance` and `IFC.BRep.Typical` illustrate B-rep geometry components used as instances or reusable typicals across walls, doors, and other subjects. Each type schema requires its complete value. A building program can use the hierarchy type and identify its specific application through component classification. The type name itself creates no reference to another component.
+
+Create a type schema when a real workflow needs a reusable contract, then validate instances against that type schema. Choose a directory by the data contract, not by a file extension or one component classification.
+
+Every current Strange Matter type schema constrains `Instance.InheritsFrom.ComponentType` to its own `ComponentType` value. A future type family with compatible use variants can instead allow an explicit list of source types. For example, both `IFC.BRep.Instance` and `IFC.BRep.Typical` could allow either B-rep source type if they share a payload contract. A matching prefix alone does not grant compatibility. A consumer must also resolve the referenced `ComponentVersionGUID` and verify the target's actual type, identity, and acyclic inheritance chain. `InheritsFrom` is component-to-component value reuse; each `Relations` entry states its entity or component scope and its kind, including entity extension, supersession of either a whole entity or one component version, and `sub_entity_of` for a child entity's structural parent.
+
+| Directory | Scope |
+| --- | --- |
+| `Identity/` | First component for each new entity; human-facing identity and separate entity classification payloads. |
+| `Agents/` | Optional agent-facing explanations that extend an entity or exact component version. |
+| `Collections/` | Collection types with distinct membership and relationship payload contracts. |
+| `Spatial/` | Spatial containment and location context on an entity. |
+| `Documents/` | Document or source-resource context for whole entities or exact component versions. |
+| `Recordings/` | Capture sessions, media tracks, events, logs, transcripts, and transcript provenance. |
+| `Views/` | View-specific geometry and representations. |
+| `Drawings/` | Drawing and sheet compositions. |
+| `Issues/` | Issues and workflow data. |
+| `Instructions/` | Work requests, assignees, execution progress, and outcomes. |
+| `Meetings/` | Meeting-specific records distinct from recording media. |
+| `Geometry/2D/`, `Geometry/3D/` | Reusable geometry independent of a view. |
+| `Specifications/`, `Requirements/`, `Programs/` | Their respective domain data. |
+
+| Type schema | Current `Instance.ComponentClassification` values | Output or use |
+| --- | --- | --- |
+| [Entity.Identity](Identity/StrangeMatter.Entity.Identity.schema.json) | `entity identity` | Establishes a new entity with a name, number, or initial attributes in its payload |
+| [Entity.Classification](Identity/StrangeMatter.Entity.Classification.schema.json) | `entity classification` | Classifies the entity through a value and optional scheme in its payload; shares the Identity component's `EntityGUID` |
+| [Agent.Description](Agents/StrangeMatter.Agent.Description.schema.json) | `agent description` | Markdown explanation that explicitly extends an entity or exact component version |
+| [Instruction](Instructions/StrangeMatter.Instruction.schema.json) | Work-specific labels such as `Revit wall creation instruction` | Work request, person/agent/company/tool recipient, workflow status, and result in its payload |
+| [Collection.Series](Collections/StrangeMatter.Collection.Series.schema.json) | `meeting series` | An array of exact covered component-version references in `Payload` |
+| [Collection.Hierarchy](Collections/StrangeMatter.Collection.Hierarchy.schema.json) | `building program hierarchy` and other hierarchies | Parent-child entries and sibling `FractionalIndex` keys in `Payload` |
+| [Spatial.Context](Spatial/StrangeMatter.Spatial.Context.schema.json) | `spatial context` | Spatial entity links and ordered paths in its own `Instance.Relations` |
+| [Document.Source](Documents/StrangeMatter.Document.Source.schema.json) | `document source` | Source resource in Provenance, entity-wide subject from `EntityGUID` or exact component target from `extends`, local context in Payload |
+| [Recording.Session](Recordings/StrangeMatter.Recording.Session.schema.json) | `meeting recording session`, `narration recording session` | Session metadata |
+| [Recording.Video](Recordings/StrangeMatter.Recording.Video.schema.json) | `screen capture video`, `review video` | Screen and review video |
+| [Recording.Audio](Recordings/StrangeMatter.Recording.Audio.schema.json) | `microphone audio`, `system audio` | Audio tracks |
+| [Recording.EventStream](Recordings/StrangeMatter.Recording.EventStream.schema.json) | `recording event stream` | Recorder events |
+| [Recording.CaptureJournal](Recordings/StrangeMatter.Recording.CaptureJournal.schema.json) | `capture journal` | Capture state and segment record |
+| [Recording.DiagnosticLog](Recordings/StrangeMatter.Recording.DiagnosticLog.schema.json) | `native capture diagnostic log` | Capture diagnostics |
+| [Recording.Transcript](Recordings/StrangeMatter.Recording.Transcript.schema.json) | `timed structured transcript`, `readable transcript` | Transcript representations |
+| [Recording.TranscriptProvenance](Recordings/StrangeMatter.Recording.TranscriptProvenance.schema.json) | `transcript generation metadata` | Transcript generation details |
+| [View.Geometry](Views/StrangeMatter.View.Geometry.schema.json) | Full orthographic view names | View geometry values |
+
+Create an Identity component first for every new entity, including a collection entity. All later components reuse its `EntityGUID`. Publish Entity.Classification when the entity's kind matters; its payload owns that value, while each component's header classification describes only that component's use or representation. The recording type schemas leave `Payload` unconstrained because the recording app owns those structures. Their component classifications and media types remain in `Instance`, allowing selection without opening data. The view geometry type defines its own payload structure. `StrangeMatter.Collection.Series` requires a `Payload` array; `StrangeMatter.Collection.Hierarchy` requires an object of ordered entries. Each type value identifies the component's publisher, kind, and use. The covered components do not carry collection references, series labels, or hierarchy order keys. Except for collection membership payloads, put entity and component references in `Instance.Relations` or `InheritsFrom`, never in a component's payload. `Relations` do not substitute for exact collection member references. See the [collection-type design guide](../../../../docs/v4-collection-types.md) before adding another collection schema.

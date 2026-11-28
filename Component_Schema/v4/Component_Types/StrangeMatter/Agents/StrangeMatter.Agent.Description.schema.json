@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Agent.Description",
+  "version": "1.2",
+  "description": "Optional agent-facing explanation of one or more entities or exact component versions. This independent component explicitly extends its subjects; including or excluding it from a transfer does not change them. Its payload is Markdown text, not a reference list. If the targets span unrelated entities, first establish a separate description entity with Identity.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "Payload"
+  ],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "required": [
+        "Relations"
+      ],
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Agent.Description"
+        },
+        "SchemaVersion": {
+          "const": "1.2"
+        },
+        "PayloadDataType": {
+          "const": "text/markdown"
+        },
+        "Relations": {
+          "type": "array",
+          "contains": {
+            "type": "object",
+            "required": [
+              "Kind",
+              "Scope",
+              "Target"
+            ],
+            "properties": {
+              "Kind": {
+                "const": "extends"
+              }
+            }
+          },
+          "minContains": 1
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Agent.Description"
+            }
+          }
+        },
+        "ComponentClassification": {
+          "const": "agent description"
+        }
+      }
+    },
+    "Payload": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

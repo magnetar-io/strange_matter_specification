@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Spatial.Context",
+  "version": "1.2",
+  "description": "Spatial containment paths for an entity. Publish this component on the entity whose context is described. Instance.Relations contains spatial_context links to the context entities; each link's Qualifier identifies its path, depth, context type, and optional attributes. No entity IDs appear in Payload.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "Payload": {
+      "type": "null"
+    },
+    "Instance": {
+      "type": "object",
+      "required": [
+        "Relations"
+      ],
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Spatial.Context"
+        },
+        "SchemaVersion": {
+          "const": "1.2"
+        },
+        "PayloadDataType": {
+          "const": "none"
+        },
+        "Relations": {
+          "type": "array",
+          "contains": {
+            "type": "object",
+            "properties": {
+              "Kind": {
+                "const": "spatial_context"
+              }
+            },
+            "required": [
+              "Kind"
+            ]
+          },
+          "minContains": 1,
+          "items": {
+            "if": {
+              "properties": {
+                "Kind": {
+                  "const": "spatial_context"
+                }
+              },
+              "required": [
+                "Kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "Qualifier"
+              ],
+              "properties": {
+                "Qualifier": {
+                  "type": "object",
+                  "required": [
+                    "PathIndex",
+                    "Depth",
+                    "ContextType"
+                  ],
+                  "properties": {
+                    "PathIndex": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "Depth": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "ContextType": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "Attributes": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Spatial.Context"
+            }
+          }
+        },
+        "ComponentClassification": {
+          "const": "spatial context"
+        }
+      }
+    }
+  }
+}

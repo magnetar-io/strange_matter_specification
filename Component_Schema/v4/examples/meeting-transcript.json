@@ -1,0 +1,47 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Recording.Transcript",
+    "SchemaVersion": "1.2",
+    "ComponentClassification": "timed structured transcript",
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000011",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000016",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000017",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": null,
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": "agent",
+      "HumanID": null,
+      "AgentID": "meeting-transcriber-01",
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": "tool",
+      "ToolID": "speech-to-text",
+      "Authority": null,
+      "Version": "1.4.0",
+      "RunID": "run-002"
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": "https://example.org/recordings/team-meeting-2/transcript.json"
+}

@@ -1,0 +1,63 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Document.Source",
+    "SchemaVersion": "1.2",
+    "ComponentClassification": "document source",
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000120",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000123",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000124",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "extends",
+        "Target": {
+          "ComponentGUID": "019a0000-0000-7000-8000-000000000121",
+          "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000122"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "AgentID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": "document",
+      "ToolID": null,
+      "Authority": null,
+      "Version": null,
+      "RunID": null
+    },
+    "Context": {
+      "Path": "https://example.org/program/office-building-program.pdf",
+      "Document": {
+        "Name": "office-building-program.pdf"
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "LocalContext": {
+      "Kind": "page",
+      "Reference": "2"
+    },
+    "PositionReference": "x=40,y=60,w=200,h=80"
+  }
+}

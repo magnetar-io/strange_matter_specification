@@ -1,0 +1,86 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Instruction",
+    "SchemaVersion": "1.1",
+    "ComponentClassification": "Revit wall creation instruction",
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000200",
+    "ComponentGUID": "01a223be-3e00-7000-8000-000000000100",
+    "ComponentVersionGUID": "01a223c9-3a80-7000-8000-000000000102",
+    "PayloadDataType": "application/json",
+    "Date": "2026-11-28T15:12:00-05:00",
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "extends",
+        "Target": {
+          "ComponentGUID": "019a0000-0000-7000-8000-000000000201",
+          "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000202"
+        },
+        "Qualifier": null
+      },
+      {
+        "Scope": "component",
+        "Kind": "supersedes",
+        "Target": {
+          "ComponentGUID": "01a223be-3e00-7000-8000-000000000100",
+          "ComponentVersionGUID": "01a223be-3e00-7000-8000-000000000101"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": "agent",
+      "HumanID": null,
+      "AgentID": "revit-agent-01",
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": "tool",
+      "ToolID": "Revit",
+      "Authority": null,
+      "Version": null,
+      "RunID": "wall-run-001"
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "Topics": [
+      "wall creation"
+    ],
+    "Issues": [
+      "Requested wall has no realized Revit element"
+    ],
+    "Instruction": "Create wall W-101 in Revit from the requested wall data and return the result.",
+    "AssignedTo": {
+      "Kind": "agent",
+      "ID": "revit-agent-01",
+      "Authority": null,
+      "DisplayName": "Revit wall agent",
+      "Organization": null
+    },
+    "Status": "completed",
+    "Priority": "normal",
+    "DueAt": null,
+    "CompletedAt": "2026-11-28T15:12:00-05:00",
+    "Result": "Created wall W-101 in Revit. The realized wall data is recorded in a newer Identity version on this entity."
+  }
+}

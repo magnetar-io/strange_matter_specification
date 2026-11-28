@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Recording.Video",
+  "version": "1.2",
+  "description": "A recording video asset. Classification distinguishes the source screen capture from a review output; PayloadDataType identifies the media format. Payload structure belongs to the producing app.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Recording.Video"
+        },
+        "SchemaVersion": {
+          "const": "1.2"
+        },
+        "PayloadDataType": {
+          "enum": [
+            "video/mp4"
+          ]
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Recording.Video"
+            }
+          }
+        },
+        "ComponentClassification": {
+          "enum": [
+            "screen capture video",
+            "review video"
+          ]
+        }
+      }
+    }
+  }
+}
