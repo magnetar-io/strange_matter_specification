@@ -1,4 +1,4 @@
-# Strange Matter V4: three-part component envelope
+# Strange Matter V4 component model
 
 The [V4 schema](../Component_Schema/v4/Header_Schema/component_v4.schema.json) separates information by retrieval need while keeping the identifying header available without reading a payload.
 

@@ -5,7 +5,7 @@ description: Design and implement Strange Matter V4 components, type schemas, co
 
 # Strange Matter V4
 
-Read the [V4 envelope schema](../../../Component_Schema/v4/Header_Schema/component_v4.schema.json) and [design note](../../../docs/v4-three-part-refactor.md) before implementing a producer, consumer, type, example, or migration.
+Read the [V4 envelope schema](../../../Component_Schema/v4/Header_Schema/component_v4.schema.json) and [component model](../../../docs/v4-component-model.md) before implementing a producer, consumer, type, example, or migration.
 
 ## Choose the component boundary
 
