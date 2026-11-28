@@ -17,9 +17,11 @@
   "Provenance": {
     "Initiator": {
       "Kind": "agent",
+      "HumanID": null,
       "AgentID": "meeting-transcriber-01",
       "Authority": null,
       "DisplayName": null,
+      "Email": null,
       "Version": null
     },
     "Source": {
@@ -29,7 +31,18 @@
       "Version": "1.4.0",
       "RunID": "run-002"
     },
-    "Context": null
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
   },
   "Payload": "https://example.org/recordings/team-meeting-2/transcript.json"
 }

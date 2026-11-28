@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Strange Matter component envelope, V4",
-  "version": "4.1",
+  "version": "4.2",
   "date": "2026-11-28",
   "description": "Three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance separates the human or agent initiator, source kind and optional tool identity, source resource and project context, and Payload contains type-owned data. A separate StrangeMatter.Document.Source component describes where entity or component information came from and records local context within the source resource. A collection's Payload lists the exact component versions it covers; covered components do not carry collection-membership back-pointers. An entity may separately declare a structural sub_entity_of relation to a parent entity.",
   "type": "object",
@@ -143,7 +143,7 @@
     },
     "Provenance": {
       "type": "object",
-      "description": "Optional separately retrievable origin, source resource, and project context for this component. Initiator identifies the human or agent that caused its creation; Source identifies whether the source is a tool, document, data source, or URI and may identify a tool when applicable; Context identifies the source URI/path or document and project. A separate StrangeMatter.Document.Source component can describe the source and local context of an entity or exact component version. A collection type may explicitly share selected context facts with components listed in its Payload; coverage alone does not transfer its initiator or source identity to members.",
+      "description": "Optional separately retrievable origin, source resource, and project context for this component. Initiator identifies the human or agent that caused its creation; Source identifies whether the source is a tool, document, data source, or URI and may identify a tool when applicable; Context identifies the source URI/path or document and project. Full examples show every optional field with null when unknown or inapplicable. A separate StrangeMatter.Document.Source component can describe the source and local context of an entity or exact component version. A collection type may explicitly share selected context facts with components listed in its Payload; coverage alone does not transfer its initiator or source identity to members.",
       "properties": {
         "Initiator": { "anyOf": [{ "$ref": "#/$defs/Initiator" }, { "type": "null" }] },
         "Source": { "anyOf": [{ "$ref": "#/$defs/Source" }, { "type": "null" }] },
@@ -162,7 +162,9 @@
             "HumanID": { "type": "string", "minLength": 1 },
             "Authority": { "type": ["string", "null"], "minLength": 1 },
             "DisplayName": { "type": ["string", "null"] },
-            "Email": { "type": ["string", "null"], "format": "email" }
+            "Email": { "type": ["string", "null"], "format": "email" },
+            "AgentID": { "type": "null" },
+            "Version": { "type": "null" }
           },
           "additionalProperties": false
         },
@@ -174,14 +176,31 @@
             "AgentID": { "type": "string", "minLength": 1 },
             "Authority": { "type": ["string", "null"], "minLength": 1 },
             "DisplayName": { "type": ["string", "null"] },
-            "Version": { "type": ["string", "null"], "minLength": 1 }
+            "Version": { "type": ["string", "null"], "minLength": 1 },
+            "HumanID": { "type": "null" },
+            "Email": { "type": "null" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Complete-example placeholder when the initiator is unknown; every field is explicit but carries no actor claim.",
+          "required": ["Kind"],
+          "properties": {
+            "Kind": { "type": "null" },
+            "HumanID": { "type": "null" },
+            "AgentID": { "type": "null" },
+            "Authority": { "type": "null" },
+            "DisplayName": { "type": "null" },
+            "Email": { "type": "null" },
+            "Version": { "type": "null" }
           },
           "additionalProperties": false
         }
       ]
     },
     "Source": {
-      "description": "The kind of resource or process from which this component's data came. Kind is required; ToolID is optional and meaningful only for a tool source. A document, data source, or URI can be identified by Provenance.Context without inventing a tool ID.",
+      "description": "The kind of resource or process from which this component's data came. Kind is required and non-null when a source is known; ToolID is optional and meaningful only for a tool source. A document, data source, or URI can be identified by Provenance.Context without inventing a tool ID. A null-filled object makes unknown source fields visible in full examples without making a source claim.",
       "oneOf": [
         {
           "type": "object",
@@ -198,19 +217,26 @@
         {
           "type": "object",
           "required": ["Kind"],
-          "properties": { "Kind": { "const": "document" } },
+          "properties": { "Kind": { "const": "document" }, "ToolID": { "type": "null" }, "Authority": { "type": "null" }, "Version": { "type": "null" }, "RunID": { "type": "null" } },
           "additionalProperties": false
         },
         {
           "type": "object",
           "required": ["Kind"],
-          "properties": { "Kind": { "const": "data_source" } },
+          "properties": { "Kind": { "const": "data_source" }, "ToolID": { "type": "null" }, "Authority": { "type": "null" }, "Version": { "type": "null" }, "RunID": { "type": "null" } },
           "additionalProperties": false
         },
         {
           "type": "object",
           "required": ["Kind"],
-          "properties": { "Kind": { "const": "uri" } },
+          "properties": { "Kind": { "const": "uri" }, "ToolID": { "type": "null" }, "Authority": { "type": "null" }, "Version": { "type": "null" }, "RunID": { "type": "null" } },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Complete-example placeholder for an unknown source.",
+          "required": ["Kind"],
+          "properties": { "Kind": { "type": "null" }, "ToolID": { "type": "null" }, "Authority": { "type": "null" }, "Version": { "type": "null" }, "RunID": { "type": "null" } },
           "additionalProperties": false
         }
       ]
@@ -224,7 +250,7 @@
           "type": ["object", "null"],
           "required": ["Name"],
           "properties": {
-            "Name": { "type": "string", "minLength": 1 }
+            "Name": { "type": ["string", "null"], "minLength": 1 }
           },
           "additionalProperties": false
         },

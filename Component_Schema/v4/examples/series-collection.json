@@ -15,11 +15,27 @@
     "Assignment": []
   },
   "Provenance": {
-    "Initiator": null,
-    "Source": null,
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "AgentID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": null,
+      "ToolID": null,
+      "Authority": null,
+      "Version": null,
+      "RunID": null
+    },
     "Context": {
       "Path": null,
-      "Document": null,
+      "Document": {
+        "Name": null
+      },
       "DataSource": null,
       "ProjectName": "Example Project",
       "ProjectNumber": "EX-001",

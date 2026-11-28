@@ -25,9 +25,21 @@
     "Assignment": []
   },
   "Provenance": {
-    "Initiator": null,
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "AgentID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "Version": null
+    },
     "Source": {
-      "Kind": "document"
+      "Kind": "document",
+      "ToolID": null,
+      "Authority": null,
+      "Version": null,
+      "RunID": null
     },
     "Context": {
       "Path": "https://example.org/program/office-building-program.pdf",

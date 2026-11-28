@@ -15,9 +15,34 @@
     "Assignment": []
   },
   "Provenance": {
-    "Initiator": null,
-    "Source": null,
-    "Context": null
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "AgentID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": null,
+      "ToolID": null,
+      "Authority": null,
+      "Version": null,
+      "RunID": null
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
   },
   "Payload": {
     "Name": "Door D-101",

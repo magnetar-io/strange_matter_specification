@@ -18,7 +18,7 @@ For mappings from JSON data or JSON Schema, use the [JSON to Strange Matter V4 s
 | `Provenance` | Optional human/agent initiator, source kind and optional tool ID, source URI/document/data source, and project context, retrievable separately or partly supplied by a covering collection. |
 | `Payload` | Optional app- or type-owned data, inline JSON, a URI, or encoded content according to the type contract. |
 
-All repository examples show this full envelope and the same universal fields. They use `null` for optional values without example data, while each component type retains its own payload shape.
+All repository examples show this full envelope and the same universal fields. They expand every `Provenance.Initiator`, `Provenance.Source`, and `Provenance.Context` field, using `null` where the example has no value. `Kind: null` in an example makes unknown provenance explicit; it does not identify a human, agent, or source. Each component type retains its own payload shape.
 
 The [component type library](Component_Schema/v4/Component_Types/StrangeMatter/README.md) contains reusable Strange Matter type schemas. Define a type schema when a workflow needs it, then create instances that validate against that schema. `ComponentType` names the reusable contract; the single-string `Instance.ComponentClassification` names this component's specific use or representation; `Instance.PayloadDataType` identifies its format. An [Entity.Classification component](Component_Schema/v4/Component_Types/StrangeMatter/Identity/StrangeMatter.Entity.Classification.schema.json) separately classifies the entity, so its kind need not be repeated in every component header. See the [door classification example](Component_Schema/v4/examples/door-classification.json).
 
