@@ -1,0 +1,27 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Entity.Identity",
+    "SchemaVersion": "1.0",
+    "KomponentClassfication": {
+      "type": "entity identity",
+      "object": "door frame"
+    },
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000320",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000321",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000322",
+    "PayloadDataType": "application/json",
+    "Relations": [
+      {
+        "Scope": "entity",
+        "Kind": "sub_entity_of",
+        "Target": {
+          "EntityGUID": "019a0000-0000-7000-8000-000000000300"
+        }
+      }
+    ]
+  },
+  "Payload": {
+    "Name": "Door frame D-101-F"
+  }
+}
