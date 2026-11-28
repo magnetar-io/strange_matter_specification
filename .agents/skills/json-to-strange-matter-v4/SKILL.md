@@ -1,0 +1,24 @@
+---
+name: json-to-strange-matter-v4
+description: Map JSON data or JSON Schema documents into Strange Matter V4 entities, component types, and instances. Use for reviewed ECS decomposition, adapters, and migration examples.
+---
+
+# Map JSON to Strange Matter V4
+
+Read the [V4 component skill](../strange-matter-v4/SKILL.md), [component envelope](../../../Component_Schema/v4/Header_Schema/component_v4.draft.schema.json), and applicable type schemas before producing output. Inspect representative JSON documents and any governing JSON Schema. Their nesting and file boundaries provide source structure, not automatic Strange Matter entity or component boundaries.
+
+## Review the boundary
+
+Identify the subject, stable source identifiers, data that consumers need to discover from the header, and groups of values with independent authorship, versioning, reuse, or consumption. Keep coupled values together when splitting them would lose meaning or validation, such as the two endpoints that jointly define connectivity. One JSON object may yield several components, while several source objects may describe one entity. Create the entity's Identity component first; contributions on that entity share its `EntityGUID` and have their own component and version GUIDs.
+
+Name a component type for its reusable representation and use, not a source file path or one object's name. Use K classification to identify a more specific subject or interpretation without opening the payload. Define a V4 type schema before publishing instances. Distinguish a component whose payload **contains a JSON Schema definition** from one whose payload contains **values governed by that definition**; they are different contracts.
+
+## Preserve source meaning
+
+Audit requiredness, nullability, alternatives, units, coordinate frames, defaults, and cross-field constraints before splitting a document. Retain each source rule in component schemas or specify a cross-component validator; stop a projection when a rule would otherwise be lost. For schema-as-payload components, keep the original schema at a pinned revision, record source identifiers in provenance or foreign IDs, and describe a derived projection as such. Preserve license and attribution when distributing source material.
+
+JSON nesting and JSON Schema `$ref`, `allOf`, or property definitions do not create entity relationships by themselves. Define actual links explicitly: `Extends` augments an entity, `InheritsFrom` references a pinned compatible component version, and a collection payload names the components it covers. For a domain relationship, specify target identity, roles, cardinality, version selection, and missing-target behavior. A Typical type suffix signals intended reuse but creates no link on its own.
+
+## Check the mapping
+
+Map stable source identities to entity GUIDs, preserve component GUIDs across versions, and issue a new component-version GUID when one contribution changes. Keep source integration metadata distinct from domain values. Reassemble the source JSON shape at an adapter boundary only when a consumer needs it. Validate full documents against the V4 envelope and their type schemas; test representative nullable values, alternatives, cross-component rules, identity stability, and missing or conflicting contributions. Document any source fields or relationships the adapter cannot yet round-trip.
