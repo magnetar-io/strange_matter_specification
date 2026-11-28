@@ -1,8 +1,12 @@
 # Strange Matter V4
 
-Strange Matter represents a subject as an **entity** described by independently authored **components**. A component's type and K classification identify what it contains before a consumer opens its payload.
+Strange Matter represents a subject as an **entity** described by independently authored **components**. A component's type and component classification identify what it contains before a consumer opens its payload.
 
 This branch contains Strange Matter V4. The authoritative contract is the [three-part component envelope](Component_Schema/v4/Header_Schema/component_v4.schema.json). Agents creating components or type schemas should follow the [Strange Matter V4 skill](.agents/skills/strange-matter-v4/SKILL.md). The [design note](docs/v4-three-part-refactor.md) explains retrieval and collection coverage.
+
+The directories serve different roles: `Header_Schema/` defines fields shared by every component, `Component_Types/StrangeMatter/` defines reusable type constraints against that envelope, and `examples/` contains standalone component instances. Examples repeat the universal header shape so each JSON file can be read and validated on its own; they are not additional schema definitions. Distinct components on one entity share `EntityGUID`, while distinct versions of one component share `ComponentGUID`.
+
+The classification change is recorded as envelope version `4.1`. Existing Strange Matter type schemas and examples use schema version `1.1`; the new Entity.Classification type starts at `1.0`. Producers using the former `KomponentClassfication` object must emit the new string field and publish a separate entity classification component when the entity kind matters.
 
 For mappings from JSON data or JSON Schema, use the [JSON to Strange Matter V4 skill](.agents/skills/json-to-strange-matter-v4/SKILL.md) to review component boundaries and preserve source constraints.
 
@@ -10,13 +14,13 @@ For mappings from JSON data or JSON Schema, use the [JSON to Strange Matter V4 s
 
 | Part | Purpose |
 | --- | --- |
-| `Instance` | Required identity, type, `KomponentClassfication`, status, format, and component-specific facts needed to select the component. |
+| `Instance` | Required identity, type, `ComponentClassification`, status, format, and component-specific facts needed to select the component. |
 | `Provenance` | Optional human/agent initiator, source kind and optional tool ID, source URI/document/data source, and project context, retrievable separately or partly supplied by a covering collection. |
 | `Payload` | Optional app- or type-owned data, inline JSON, a URI, or encoded content according to the type contract. |
 
 All repository examples show this full envelope and the same universal fields. They use `null` for optional values without example data, while each component type retains its own payload shape.
 
-The [component type library](Component_Schema/v4/Component_Types/StrangeMatter/README.md) contains reusable Strange Matter type schemas. Define a type schema when a workflow needs it, then create instances that validate against that schema. `ComponentType` names the reusable contract; `Instance.KomponentClassfication` names the specific representation; `Instance.PayloadDataType` identifies its format.
+The [component type library](Component_Schema/v4/Component_Types/StrangeMatter/README.md) contains reusable Strange Matter type schemas. Define a type schema when a workflow needs it, then create instances that validate against that schema. `ComponentType` names the reusable contract; the single-string `Instance.ComponentClassification` names this component's specific use or representation; `Instance.PayloadDataType` identifies its format. An [Entity.Classification component](Component_Schema/v4/Component_Types/StrangeMatter/Identity/StrangeMatter.Entity.Classification.schema.json) separately classifies the entity, so its kind need not be repeated in every component header. See the [door classification example](Component_Schema/v4/examples/door-classification.json).
 
 An optional [Agent.Description component](Component_Schema/v4/Component_Types/StrangeMatter/Agents/StrangeMatter.Agent.Description.schema.json) carries agent-facing Markdown guidance. Its `extends` relation explicitly targets an entity or exact component version; a sender can share that component independently of the subject.
 
@@ -24,7 +28,7 @@ An optional [Agent.Description component](Component_Schema/v4/Component_Types/St
 
 ## Collections and sources
 
-A collection entity starts with an Identity component. A `StrangeMatter.Collection.*` component on the same entity defines the collection contract; there is no separate `UsedAsA` field. `StrangeMatter.Collection.Series` stores exact member-version references in a payload array. `StrangeMatter.Collection.Hierarchy` stores parent-child entries and `FractionalIndex` sibling order keys in its payload; a building program is one K-classified use. **The reference goes from collection to covered component. A covered component carries no collection-membership back-pointer.** A child entity may separately point to a structural parent with `sub_entity_of`, even when that parent also owns a collection; this does not enroll the child in a collection version. A service can index member references when storing a collection, so reverse lookups need not reopen every payload. For a series, an omitted payload was not returned; `Payload: []` is a loaded, empty collection. The [collection-type design guide](docs/v4-collection-types.md) explains the boundaries.
+A collection entity starts with an Identity component. A `StrangeMatter.Collection.*` component on the same entity defines the collection contract; there is no separate `UsedAsA` field. `StrangeMatter.Collection.Series` stores exact member-version references in a payload array. `StrangeMatter.Collection.Hierarchy` stores parent-child entries and `FractionalIndex` sibling order keys in its payload; a building program is one classified use. **The reference goes from collection to covered component. A covered component carries no collection-membership back-pointer.** A child entity may separately point to a structural parent with `sub_entity_of`, even when that parent also owns a collection; this does not enroll the child in a collection version. A service can index member references when storing a collection, so reverse lookups need not reopen every payload. For a series, an omitted payload was not returned; `Payload: []` is a loaded, empty collection. The [collection-type design guide](docs/v4-collection-types.md) explains the boundaries.
 
 The [building program example](Component_Schema/v4/examples/building-program-hierarchy.json) shows a hierarchy with two ordered spaces under a work area. Its members carry no fractional index or parent pointer.
 

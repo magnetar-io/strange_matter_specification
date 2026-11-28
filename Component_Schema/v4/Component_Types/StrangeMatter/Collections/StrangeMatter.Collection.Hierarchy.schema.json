@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Collection.Hierarchy",
-  "version": "1.0",
-  "description": "An ordered parent-child collection. A building program is one use, identified by K classification. Each entry references an exact component version, optionally names a parent entry, and stores its order key in this collection payload rather than on the referenced component.",
+  "version": "1.1",
+  "description": "An ordered parent-child collection. A building program is one use, identified by component classification. Each entry references an exact component version, optionally names a parent entry, and stores its order key in this collection payload rather than on the referenced component.",
   "allOf": [
     {
       "$ref": "../../../Header_Schema/component_v4.schema.json"
@@ -20,24 +20,7 @@
           "const": "StrangeMatter.Collection.Hierarchy"
         },
         "SchemaVersion": {
-          "const": "1.0"
-        },
-        "KomponentClassfication": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "minLength": 1
-            },
-            "object": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "required": [
-            "type",
-            "object"
-          ]
+          "const": "1.1"
         },
         "PayloadDataType": {
           "const": "application/json"
@@ -52,6 +35,10 @@
               "const": "StrangeMatter.Collection.Hierarchy"
             }
           }
+        },
+        "ComponentClassification": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },

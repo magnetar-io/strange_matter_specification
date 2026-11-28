@@ -1,14 +1,8 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Spatial.Context",
-    "SchemaVersion": "2.0",
-    "KomponentClassfication": {
-      "creator": null,
-      "type": "spatial context",
-      "object": "program space",
-      "phase": null,
-      "measurement": null
-    },
+    "SchemaVersion": "1.1",
+    "ComponentClassification": "spatial context",
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000120",
     "ComponentGUID": "019a0000-0000-7000-8000-000000000125",

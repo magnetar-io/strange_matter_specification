@@ -1,6 +1,6 @@
 # V4 collection type boundaries
 
-The publisher-qualified `ComponentType` names a reusable component contract and its use. `StrangeMatter.Collection.Hierarchy` describes a Strange Matter collection used as a hierarchy, in the same way that `IFC.BRep.Instance` describes reusable B-rep geometry used as an instance. A type schema requires the complete string. A K classification identifies a specific subject or application, such as a building program hierarchy, without changing the collection type. The use name describes the component itself; it does not point to another component.
+The publisher-qualified `ComponentType` names a reusable component contract and its use. `StrangeMatter.Collection.Hierarchy` describes a Strange Matter collection used as a hierarchy, in the same way that `IFC.BRep.Instance` describes reusable B-rep geometry used as an instance. A type schema requires the complete string. A component classification identifies the collection component's specific application, such as a building program hierarchy, without changing the collection type. A separate Entity.Classification component identifies the collection entity's kind. The use name describes the component itself; it does not point to another component.
 
 ## Every collection is an entity
 
@@ -22,9 +22,9 @@ Collection payloads point to the components they use; referenced components carr
 | `StrangeMatter.Collection.Group` | Members plus an assertion or trait that the group makes about them. If no assertion exists, assess whether another collection type already covers the use. |
 | `StrangeMatter.Collection.Deliverable` | A named, intentionally selected set of component versions with deliverable or publication semantics. |
 | `StrangeMatter.Collection.Scene` | Members plus scene or presentation traits used to bring them together. |
-| `StrangeMatter.Collection.Hierarchy` | Parent-child entries with exact member-version references and `FractionalIndex` sibling order keys. A building program is one K-classified use. Relative placement, if needed, belongs in a spatial or placement component. |
+| `StrangeMatter.Collection.Hierarchy` | Parent-child entries with exact member-version references and `FractionalIndex` sibling order keys. A building program is one classified use. Relative placement, if needed, belongs in a spatial or placement component. |
 
-These contracts may use arrays, objects, trees, or graphs. Do not force them into the Series array shape merely because they are collections. If two proposed types turn out to have the same payload contract and semantics, use one type with different K classifications. A hierarchy's order key belongs to its payload entry, because it expresses the position of a member within that particular hierarchy; referenced members have no order field or back-pointer.
+These contracts may use arrays, objects, trees, or graphs. Do not force them into the Series array shape merely because they are collections. If two proposed types turn out to have the same payload contract and semantics, use one type with different component classifications. A hierarchy's order key belongs to its payload entry, because it expresses the position of a member within that particular hierarchy; referenced members have no order field or back-pointer.
 
 ## Provenance scope
 

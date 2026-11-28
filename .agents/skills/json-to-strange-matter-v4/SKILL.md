@@ -11,7 +11,7 @@ Read the [V4 component skill](../strange-matter-v4/SKILL.md), [component envelop
 
 Identify the subject, stable source identifiers, data that consumers need to discover from the header, and groups of values with independent authorship, versioning, reuse, or consumption. Keep coupled values together when splitting them would lose meaning or validation, such as the two endpoints that jointly define connectivity. One JSON object may yield several components, while several source objects may describe one entity. Create the entity's Identity component first; contributions on that entity share its `EntityGUID` and have their own component and version GUIDs.
 
-Name a component type for its reusable representation and use, not a source file path or one object's name. Use K classification to identify a more specific subject or interpretation without opening the payload. Define a V4 type schema before publishing instances. Distinguish a component whose payload **contains a JSON Schema definition** from one whose payload contains **values governed by that definition**; they are different contracts.
+Name a component type for its reusable representation and use, not a source file path or one object's name. Use the single-string `Instance.ComponentClassification` to identify this component's specific use or representation without opening its payload. Put entity kind in a separate `StrangeMatter.Entity.Classification` component on the entity. Define a V4 type schema before publishing instances. Distinguish a component whose payload **contains a JSON Schema definition** from one whose payload contains **values governed by that definition**; they are different contracts.
 
 ## Preserve source meaning
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Collection.Series",
-  "version": "1.0",
+  "version": "1.1",
   "description": "A named series collection whose Payload is an array of exact component-version references. Its entity name belongs in a separate Identity component. Its Provenance.Context may state source-resource or project context shared with listed versions; Provenance.Initiator and Provenance.Source describe the series collection's own origin. Local page, cell, and position values belong in separate Document.Source components.",
   "allOf": [
     {
@@ -17,33 +17,7 @@
           "const": "StrangeMatter.Collection.Series"
         },
         "SchemaVersion": {
-          "const": "1.0"
-        },
-        "KomponentClassfication": {
-          "type": "object",
-          "description": "Classify the representation and subject in the header so consumers can select this component without reading Payload.",
-          "properties": {
-            "type": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Name the kind of series; use 'meeting series' for a meeting collection. Other series kinds may use this reusable type.",
-              "examples": [
-                "meeting series"
-              ]
-            },
-            "object": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Subject collected by the series; use 'meeting' for a meeting collection.",
-              "examples": [
-                "meeting"
-              ]
-            }
-          },
-          "required": [
-            "type",
-            "object"
-          ]
+          "const": "1.1"
         },
         "PayloadDataType": {
           "const": "application/json"
@@ -58,6 +32,14 @@
               "const": "StrangeMatter.Collection.Series"
             }
           }
+        },
+        "ComponentClassification": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name the kind of series; use 'meeting series' for a meeting collection. Other series kinds may use this reusable type.",
+          "examples": [
+            "meeting series"
+          ]
         }
       }
     },

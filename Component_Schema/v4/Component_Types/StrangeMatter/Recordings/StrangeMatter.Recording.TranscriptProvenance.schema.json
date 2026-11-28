@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Recording.TranscriptProvenance",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Generation details and corrections for a transcript. Payload structure belongs to the producing app.",
   "allOf": [
     {
@@ -17,28 +17,7 @@
           "const": "StrangeMatter.Recording.TranscriptProvenance"
         },
         "SchemaVersion": {
-          "const": "1.0"
-        },
-        "KomponentClassfication": {
-          "type": "object",
-          "description": "Classify the representation and subject in the header so consumers can select this component without reading Payload.",
-          "properties": {
-            "type": {
-              "enum": [
-                "transcript generation metadata"
-              ]
-            },
-            "object": {
-              "enum": [
-                "meeting",
-                "narration"
-              ]
-            }
-          },
-          "required": [
-            "type",
-            "object"
-          ]
+          "const": "1.1"
         },
         "PayloadDataType": {
           "enum": [
@@ -55,6 +34,11 @@
               "const": "StrangeMatter.Recording.TranscriptProvenance"
             }
           }
+        },
+        "ComponentClassification": {
+          "enum": [
+            "transcript generation metadata"
+          ]
         }
       }
     }

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Entity.Classification",
+  "version": "1.0",
+  "description": "Classifies an entity independently of its name and independently of how any one component's data is used. Publish on the entity established by an Identity component. Multiple classification components can express different systems or classifications without changing sibling components.",
+  "allOf": [
+    { "$ref": "../../../Header_Schema/component_v4.schema.json" }
+  ],
+  "type": "object",
+  "required": ["Payload"],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": { "const": "StrangeMatter.Entity.Classification" },
+        "SchemaVersion": { "const": "1.0" },
+        "ComponentClassification": { "const": "entity classification" },
+        "PayloadDataType": { "const": "application/json" },
+        "InheritsFrom": {
+          "type": ["object", "null"],
+          "properties": {
+            "ComponentType": { "const": "StrangeMatter.Entity.Classification" }
+          }
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": ["Value"],
+      "properties": {
+        "Scheme": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "Optional classification system or authority, such as IFC. Null when the value is a local label."
+        },
+        "Value": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Classification of the entity, such as door, room, or IfcWall."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

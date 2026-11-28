@@ -1,14 +1,8 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Entity.Identity",
-    "SchemaVersion": "1.0",
-    "KomponentClassfication": {
-      "creator": null,
-      "type": "entity identity",
-      "object": "door panel",
-      "phase": null,
-      "measurement": null
-    },
+    "SchemaVersion": "1.1",
+    "ComponentClassification": "entity identity",
     "Status": "active",
     "EntityGUID": "019a0000-0000-7000-8000-000000000310",
     "ComponentGUID": "019a0000-0000-7000-8000-000000000311",

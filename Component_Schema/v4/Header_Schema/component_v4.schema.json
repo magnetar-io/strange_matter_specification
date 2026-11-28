@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Strange Matter component envelope, V4",
-  "version": "4.0",
+  "version": "4.1",
   "date": "2026-11-28",
   "description": "Three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance separates the human or agent initiator, source kind and optional tool identity, source resource and project context, and Payload contains type-owned data. A separate StrangeMatter.Document.Source component describes where entity or component information came from and records local context within the source resource. A collection's Payload lists the exact component versions it covers; covered components do not carry collection-membership back-pointers. An entity may separately declare a structural sub_entity_of relation to a parent entity.",
   "type": "object",
@@ -25,7 +25,7 @@
       "required": [
         "ComponentType",
         "SchemaVersion",
-        "KomponentClassfication",
+        "ComponentClassification",
         "Status",
         "EntityGUID",
         "ComponentGUID",
@@ -36,7 +36,7 @@
         "ComponentType": {
           "type": "string",
           "minLength": 1,
-          "description": "Publisher-qualified reusable component contract and use. Name the data representation and append a use segment, rather than naming the kind of entity the component describes. StrangeMatter.Collection.Hierarchy is a collection used as a hierarchy. IFC.BRep.Instance and IFC.BRep.Typical share the IFC.BRep representation contract; their final segments distinguish an instance from a definition intended for repeated use, whether the geometry describes a wall, door, or another entity. A type schema fixes its complete ComponentType value with const. KomponentClassfication identifies a more specific subject or representation for header-first selection. The use segment states the component's intended role; an actual source-component link uses InheritsFrom.",
+          "description": "Publisher-qualified reusable component contract and use. Name the data representation and append a use segment, rather than naming the kind of entity the component describes. StrangeMatter.Collection.Hierarchy is a collection used as a hierarchy. IFC.BRep.Instance and IFC.BRep.Typical share the IFC.BRep representation contract; their final segments distinguish an instance from a definition intended for repeated use, whether the geometry describes a wall, door, or another entity. A type schema fixes its complete ComponentType value with const. ComponentClassification identifies this component's specific use or representation for header-first selection. The use segment states the component's intended role; an actual source-component link uses InheritsFrom.",
           "examples": [
             "StrangeMatter.Collection.Hierarchy",
             "IFC.BRep.Instance",
@@ -44,7 +44,7 @@
           ]
         },
         "SchemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
-        "KomponentClassfication": { "$ref": "#/$defs/KomponentClassfication" },
+        "ComponentClassification": { "$ref": "#/$defs/ComponentClassification" },
         "Status": {
           "description": "State of this component version's data. requested means data has been requested and awaits production or fulfillment. A newer version records supersession in its Relations; an older immutable version need not be rewritten. Status does not describe the schema's state.",
           "enum": ["requested", "draft", "active", "pending_review", "approved", "issued", "superseded", "expired", "archived", "deprecated"]
@@ -237,24 +237,10 @@
       },
       "additionalProperties": false
     },
-    "KomponentClassfication": {
-      "type": "object",
-      "minProperties": 1,
-      "properties": {
-        "creator": { "type": ["string", "null"], "minLength": 1 },
-        "type": { "type": ["string", "null"], "minLength": 1 },
-        "object": { "type": ["string", "null"], "minLength": 1 },
-        "phase": { "type": ["string", "null"], "minLength": 1 },
-        "measurement": { "type": ["string", "null"], "minLength": 1 }
-      },
-      "anyOf": [
-        { "required": ["creator"], "properties": { "creator": { "type": "string" } } },
-        { "required": ["type"], "properties": { "type": { "type": "string" } } },
-        { "required": ["object"], "properties": { "object": { "type": "string" } } },
-        { "required": ["phase"], "properties": { "phase": { "type": "string" } } },
-        { "required": ["measurement"], "properties": { "measurement": { "type": "string" } } }
-      ],
-      "additionalProperties": false
+    "ComponentClassification": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Specific use or representation of this component data, such as room boundary geometry or floor plan orthographic. This label is discoverable without reading Payload. Classify the entity with a separate StrangeMatter.Entity.Classification component on the same EntityGUID."
     },
     "Assignment": {
       "type": "array",

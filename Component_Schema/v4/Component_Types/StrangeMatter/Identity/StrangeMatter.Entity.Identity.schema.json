@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Entity.Identity",
-  "version": "1.0",
-  "description": "The first component created for a new entity. Its Instance establishes the entity and component identities; its Payload carries human-facing name, number, aliases, external IDs, and initial specialty attributes. Other components reuse the EntityGUID without repeating these values.",
+  "version": "1.1",
+  "description": "The first component created for a new entity. Its Instance establishes the entity and component identities; its Payload carries human-facing name, number, aliases, external IDs, and initial specialty attributes. A separate StrangeMatter.Entity.Classification component states the entity kind. Other components reuse the EntityGUID without repeating these values.",
   "allOf": [
     {
       "$ref": "../../../Header_Schema/component_v4.schema.json"
@@ -20,24 +20,7 @@
           "const": "StrangeMatter.Entity.Identity"
         },
         "SchemaVersion": {
-          "const": "1.0"
-        },
-        "KomponentClassfication": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "const": "entity identity"
-            },
-            "object": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Kind of entity being established, such as meeting, meeting series, view, or door."
-            }
-          },
-          "required": [
-            "type",
-            "object"
-          ]
+          "const": "1.1"
         },
         "PayloadDataType": {
           "const": "application/json"
@@ -52,6 +35,9 @@
               "const": "StrangeMatter.Entity.Identity"
             }
           }
+        },
+        "ComponentClassification": {
+          "const": "entity identity"
         }
       }
     },
@@ -60,12 +46,66 @@
       "minProperties": 1,
       "description": "Initial human-facing identity information. Specialty attributes can be added in Attributes without changing the universal component header.",
       "anyOf": [
-        { "required": ["Name"], "properties": { "Name": { "type": "string" } } },
-        { "required": ["Number"], "properties": { "Number": { "type": "string" } } },
-        { "required": ["DisplayName"], "properties": { "DisplayName": { "type": "string" } } },
-        { "required": ["Aliases"], "properties": { "Aliases": { "minItems": 1 } } },
-        { "required": ["ForeignIDs"], "properties": { "ForeignIDs": { "minProperties": 1 } } },
-        { "required": ["Attributes"], "properties": { "Attributes": { "minProperties": 1 } } }
+        {
+          "required": [
+            "Name"
+          ],
+          "properties": {
+            "Name": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "required": [
+            "Number"
+          ],
+          "properties": {
+            "Number": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "required": [
+            "DisplayName"
+          ],
+          "properties": {
+            "DisplayName": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "required": [
+            "Aliases"
+          ],
+          "properties": {
+            "Aliases": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "ForeignIDs"
+          ],
+          "properties": {
+            "ForeignIDs": {
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "Attributes"
+          ],
+          "properties": {
+            "Attributes": {
+              "minProperties": 1
+            }
+          }
+        }
       ],
       "properties": {
         "Name": {
