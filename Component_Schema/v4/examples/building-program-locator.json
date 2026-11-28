@@ -1,0 +1,21 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Source.Locator",
+    "SchemaVersion": "1.0",
+    "KomponentClassfication": {
+      "type": "source locator",
+      "object": "building program"
+    },
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000100",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000105",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000106",
+    "PayloadDataType": "application/json"
+  },
+  "Payload": {
+    "Scope": "entity",
+    "Target": { "EntityGUID": "019a0000-0000-7000-8000-000000000100" },
+    "Path": "https://example.org/program/office-building-program.pdf",
+    "Document": { "Name": "office-building-program.pdf" }
+  }
+}

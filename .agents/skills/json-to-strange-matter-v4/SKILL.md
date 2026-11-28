@@ -19,6 +19,8 @@ Audit requiredness, nullability, alternatives, units, coordinate frames, default
 
 JSON nesting and JSON Schema `$ref`, `allOf`, or property definitions do not create entity relationships by themselves. Define actual links explicitly: `Extends` augments an entity, `InheritsFrom` references a pinned compatible component version, and a collection payload names the components it covers. For a domain relationship, specify target identity, roles, cardinality, version selection, and missing-target behavior. A Typical type suffix signals intended reuse but creates no link on its own.
 
+When a source JSON document supplies a file, page, cell, or position for an extracted fact, publish a `StrangeMatter.Source.Locator` component. Set its payload scope and explicit target to either the whole entity or the exact component version extracted from that location. Keep the location out of the universal `Instance` header.
+
 ## Check the mapping
 
 Map stable source identities to entity GUIDs, preserve component GUIDs across versions, and issue a new component-version GUID when one contribution changes. Keep source integration metadata distinct from domain values. Reassemble the source JSON shape at an adapter boundary only when a consumer needs it. Validate full documents against the V4 envelope and their type schemas; test representative nullable values, alternatives, cross-component rules, identity stability, and missing or conflicting contributions. Document any source fields or relationships the adapter cannot yet round-trip.

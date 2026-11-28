@@ -13,6 +13,7 @@ Every current Strange Matter type schema constrains `Instance.InheritsFrom.Compo
 | `Identity/` | First component for each new entity; human-facing identity payload. |
 | `Collections/` | Collection types with distinct membership and relationship payload contracts. |
 | `Spatial/` | Spatial containment and location context on an entity. |
+| `Locators/` | Source locations for whole entities or exact component versions. |
 | `Recordings/` | Capture sessions, media tracks, events, logs, transcripts, and transcript provenance. |
 | `Views/` | View-specific geometry and representations. |
 | `Drawings/` | Drawing and sheet compositions. |
@@ -27,6 +28,7 @@ Every current Strange Matter type schema constrains `Instance.InheritsFrom.Compo
 | [Collection.Series](Collections/StrangeMatter.Collection.Series.schema.json) | `meeting series` | An array of exact covered component-version references in `Payload` |
 | [Collection.Hierarchy](Collections/StrangeMatter.Collection.Hierarchy.schema.json) | `building program hierarchy` and other hierarchies | Parent-child entries and sibling `FractionalIndex` keys in `Payload` |
 | [Spatial.Context](Spatial/StrangeMatter.Spatial.Context.schema.json) | `spatial context` | Spatial paths on the described entity, separate from other component headers |
+| [Source.Locator](Locators/StrangeMatter.Source.Locator.schema.json) | `source locator` | File, document, page, and position values targeting an entity or exact component version |
 | [Recording.Session](Recordings/StrangeMatter.Recording.Session.schema.json) | `meeting recording session`, `narration recording session` | Session metadata |
 | [Recording.Video](Recordings/StrangeMatter.Recording.Video.schema.json) | `screen capture video`, `review video` | Screen and review video |
 | [Recording.Audio](Recordings/StrangeMatter.Recording.Audio.schema.json) | `microphone audio`, `system audio` | Audio tracks |

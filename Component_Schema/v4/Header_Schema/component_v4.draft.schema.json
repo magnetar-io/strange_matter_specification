@@ -59,10 +59,6 @@
           "description": "External identifiers specific to this component or its representation. Entity-level external identifiers may also be recorded by the Identity component.",
           "additionalProperties": { "type": "array", "items": { "type": "string" } }
         },
-        "Locator": {
-          "$ref": "#/$defs/Locator",
-          "description": "Optional component-specific source location, such as a particular file, page, or position. Common project and source context belongs in Provenance or on a collection that covers this component."
-        },
         "Extends": {
           "type": "array",
           "items": { "$ref": "#/$defs/UUIDv7" },
@@ -137,31 +133,6 @@
         "Authority": { "type": "string", "minLength": 1 },
         "Version": { "type": "string", "minLength": 1 },
         "RunID": { "type": "string", "minLength": 1 }
-      },
-      "additionalProperties": false
-    },
-    "Locator": {
-      "type": "object",
-      "description": "Component-specific source location used for selection without fetching provenance.",
-      "properties": {
-        "Path": { "type": "string", "format": "uri-reference" },
-        "Document": {
-          "type": "object",
-          "properties": {
-            "Name": { "type": "string" },
-            "LocalContext": {
-              "type": "object",
-              "required": ["Kind", "Reference"],
-              "properties": {
-                "Kind": { "enum": ["page", "sheet", "cell", "tab", "layer", "category"] },
-                "Reference": { "type": "string" }
-              },
-              "additionalProperties": false
-            },
-            "PositionReference": { "type": "string" }
-          },
-          "additionalProperties": false
-        }
       },
       "additionalProperties": false
     },

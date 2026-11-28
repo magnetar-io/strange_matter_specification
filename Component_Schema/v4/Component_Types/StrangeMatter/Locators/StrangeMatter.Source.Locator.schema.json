@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Source.Locator",
+  "version": "1.0",
+  "description": "A source location for an entity or for one exact component version on that entity. The locator component shares the subject's EntityGUID. Its payload explicitly targets either the entity or a component version, then locates the source document or resource.",
+  "allOf": [
+    { "$ref": "../../../Header_Schema/component_v4.draft.schema.json" }
+  ],
+  "type": "object",
+  "required": ["Payload"],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": { "const": "StrangeMatter.Source.Locator" },
+        "SchemaVersion": { "const": "1.0" },
+        "KomponentClassfication": {
+          "type": "object",
+          "properties": {
+            "type": { "const": "source locator" },
+            "object": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Subject being located, such as program, program requirement, drawing, or view."
+            }
+          },
+          "required": ["type", "object"]
+        },
+        "PayloadDataType": { "const": "application/json" },
+        "InheritsFrom": {
+          "type": "object",
+          "properties": {
+            "ComponentType": { "const": "StrangeMatter.Source.Locator" }
+          }
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": ["Scope", "Target"],
+      "description": "Where to find the source for the explicitly targeted entity or component version. Path may identify a resource; Document narrows it to a document and a location within it. A resolver checks that the target exists and belongs to the locator's EntityGUID.",
+      "properties": {
+        "Scope": {
+          "enum": ["entity", "component"],
+          "description": "Choose whether the source describes the whole entity or one exact component version."
+        },
+        "Target": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["EntityGUID"],
+              "properties": {
+                "EntityGUID": { "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7" }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["ComponentGUID", "ComponentVersionGUID"],
+              "properties": {
+                "ComponentGUID": { "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7" },
+                "ComponentVersionGUID": { "$ref": "../../../Header_Schema/component_v4.draft.schema.json#/$defs/UUIDv7" }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "Path": { "type": "string", "format": "uri-reference" },
+        "Document": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "Name": { "type": "string" },
+            "LocalContext": {
+              "type": "object",
+              "required": ["Kind", "Reference"],
+              "properties": {
+                "Kind": { "enum": ["page", "sheet", "cell", "tab", "layer", "category"] },
+                "Reference": { "type": "string" }
+              },
+              "additionalProperties": false
+            },
+            "PositionReference": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "Scope": { "const": "component" } }, "required": ["Scope"] },
+          "then": { "properties": { "Target": { "required": ["ComponentGUID", "ComponentVersionGUID"] } } },
+          "else": { "properties": { "Target": { "required": ["EntityGUID"] } } }
+        },
+        {
+          "anyOf": [
+            { "required": ["Path"] },
+            { "required": ["Document"] }
+          ]
+        }
+      ]
+    }
+  }
+}
