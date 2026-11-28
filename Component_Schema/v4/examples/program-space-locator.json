@@ -13,6 +13,7 @@
     "PayloadDataType": "application/json"
   },
   "Provenance": {
+    "Source": { "Kind": "document" },
     "Context": {
       "Path": "https://example.org/program/office-building-program.pdf",
       "Document": { "Name": "office-building-program.pdf" }
