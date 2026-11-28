@@ -1,6 +1,6 @@
 # Strange Matter V4: three-part component draft
 
-This is the standalone draft on `codex/core-schema-three-part`. The [V4 draft schema](../Component_Schema/v4/Header_Schema/component_v4.draft.schema.json) separates information by retrieval need while keeping the identifying header available without reading a payload.
+This is the standalone draft on `codex/v4-schema`. The [V4 draft schema](../Component_Schema/v4/Header_Schema/component_v4.draft.schema.json) separates information by retrieval need while keeping the identifying header available without reading a payload.
 
 ## The three pieces
 
