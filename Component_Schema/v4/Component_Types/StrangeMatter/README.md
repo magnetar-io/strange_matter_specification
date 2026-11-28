@@ -28,7 +28,7 @@ Every current Strange Matter type schema constrains `Instance.InheritsFrom.Compo
 | [Collection.Series](Collections/StrangeMatter.Collection.Series.schema.json) | `meeting series` | An array of exact covered component-version references in `Payload` |
 | [Collection.Hierarchy](Collections/StrangeMatter.Collection.Hierarchy.schema.json) | `building program hierarchy` and other hierarchies | Parent-child entries and sibling `FractionalIndex` keys in `Payload` |
 | [Spatial.Context](Spatial/StrangeMatter.Spatial.Context.schema.json) | `spatial context` | Spatial paths on the described entity, separate from other component headers |
-| [Source.Locator](Locators/StrangeMatter.Source.Locator.schema.json) | `source locator` | File, document, page, and position values targeting an entity or exact component version |
+| [Source.Locator](Locators/StrangeMatter.Source.Locator.schema.json) | `source locator` | Source resource in Provenance; target entity or exact component version and local page/cell/position in Payload |
 | [Recording.Session](Recordings/StrangeMatter.Recording.Session.schema.json) | `meeting recording session`, `narration recording session` | Session metadata |
 | [Recording.Video](Recordings/StrangeMatter.Recording.Video.schema.json) | `screen capture video`, `review video` | Screen and review video |
 | [Recording.Audio](Recordings/StrangeMatter.Recording.Audio.schema.json) | `microphone audio`, `system audio` | Audio tracks |

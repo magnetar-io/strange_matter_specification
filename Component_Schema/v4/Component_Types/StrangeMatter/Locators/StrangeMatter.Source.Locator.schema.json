@@ -2,13 +2,27 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Source.Locator",
   "version": "1.0",
-  "description": "A source location for an entity or for one exact component version on that entity. The locator component shares the subject's EntityGUID. Its payload explicitly targets either the entity or a component version, then locates the source document or resource.",
+  "description": "A local position within a source resource for an entity or one exact component version on that entity. The locator component shares the subject's EntityGUID. Its Provenance.Context identifies the source Path, Document.Name, or DataSource; its Payload targets the subject and states local context or position within that source.",
   "allOf": [
     { "$ref": "../../../Header_Schema/component_v4.draft.schema.json" }
   ],
   "type": "object",
-  "required": ["Payload"],
+  "required": ["Provenance", "Payload"],
   "properties": {
+    "Provenance": {
+      "type": "object",
+      "required": ["Context"],
+      "properties": {
+        "Context": {
+          "type": "object",
+          "anyOf": [
+            { "required": ["Path"] },
+            { "required": ["Document"] },
+            { "required": ["DataSource"] }
+          ]
+        }
+      }
+    },
     "Instance": {
       "type": "object",
       "properties": {
@@ -38,7 +52,7 @@
     "Payload": {
       "type": "object",
       "required": ["Scope", "Target"],
-      "description": "Where to find the source for the explicitly targeted entity or component version. Path may identify a resource; Document narrows it to a document and a location within it. A resolver checks that the target exists and belongs to the locator's EntityGUID.",
+      "description": "The exact entity or component version being located, and its local context or position within the source identified by this Locator's Provenance.Context. A resolver checks that the target exists and belongs to the locator's EntityGUID. A target without local context refers to the source resource as a whole.",
       "properties": {
         "Scope": {
           "enum": ["entity", "component"],
@@ -65,25 +79,16 @@
             }
           ]
         },
-        "Path": { "type": "string", "format": "uri-reference" },
-        "Document": {
+        "LocalContext": {
           "type": "object",
-          "minProperties": 1,
+          "required": ["Kind", "Reference"],
           "properties": {
-            "Name": { "type": "string" },
-            "LocalContext": {
-              "type": "object",
-              "required": ["Kind", "Reference"],
-              "properties": {
-                "Kind": { "enum": ["page", "sheet", "cell", "tab", "layer", "category"] },
-                "Reference": { "type": "string" }
-              },
-              "additionalProperties": false
-            },
-            "PositionReference": { "type": "string" }
+            "Kind": { "enum": ["page", "sheet", "cell", "tab", "layer", "category"] },
+            "Reference": { "type": "string" }
           },
           "additionalProperties": false
-        }
+        },
+        "PositionReference": { "type": "string" }
       },
       "additionalProperties": false,
       "allOf": [
@@ -91,12 +96,6 @@
           "if": { "properties": { "Scope": { "const": "component" } }, "required": ["Scope"] },
           "then": { "properties": { "Target": { "required": ["ComponentGUID", "ComponentVersionGUID"] } } },
           "else": { "properties": { "Target": { "required": ["EntityGUID"] } } }
-        },
-        {
-          "anyOf": [
-            { "required": ["Path"] },
-            { "required": ["Document"] }
-          ]
         }
       ]
     }

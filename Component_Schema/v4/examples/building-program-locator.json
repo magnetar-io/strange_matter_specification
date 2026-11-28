@@ -12,10 +12,14 @@
     "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000106",
     "PayloadDataType": "application/json"
   },
+  "Provenance": {
+    "Context": {
+      "Path": "https://example.org/program/office-building-program.pdf",
+      "Document": { "Name": "office-building-program.pdf" }
+    }
+  },
   "Payload": {
     "Scope": "entity",
-    "Target": { "EntityGUID": "019a0000-0000-7000-8000-000000000100" },
-    "Path": "https://example.org/program/office-building-program.pdf",
-    "Document": { "Name": "office-building-program.pdf" }
+    "Target": { "EntityGUID": "019a0000-0000-7000-8000-000000000100" }
   }
 }

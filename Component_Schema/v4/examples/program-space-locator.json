@@ -12,17 +12,19 @@
     "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000124",
     "PayloadDataType": "application/json"
   },
+  "Provenance": {
+    "Context": {
+      "Path": "https://example.org/program/office-building-program.pdf",
+      "Document": { "Name": "office-building-program.pdf" }
+    }
+  },
   "Payload": {
     "Scope": "component",
     "Target": {
       "ComponentGUID": "019a0000-0000-7000-8000-000000000121",
       "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000122"
     },
-    "Path": "https://example.org/program/office-building-program.pdf",
-    "Document": {
-      "Name": "office-building-program.pdf",
-      "LocalContext": { "Kind": "page", "Reference": "2" },
-      "PositionReference": "x=40,y=60,w=200,h=80"
-    }
+    "LocalContext": { "Kind": "page", "Reference": "2" },
+    "PositionReference": "x=40,y=60,w=200,h=80"
   }
 }

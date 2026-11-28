@@ -11,7 +11,7 @@ For mappings from JSON data or JSON Schema, use the [JSON to Strange Matter V4 s
 | Part | Purpose |
 | --- | --- |
 | `Instance` | Required identity, type, `KomponentClassfication`, status, format, and component-specific facts needed to select the component. |
-| `Provenance` | Optional initiator, producing tool, and project context, retrievable separately or partly supplied by a covering collection. |
+| `Provenance` | Optional initiator, producing tool, source URI/document/data source, and project context, retrievable separately or partly supplied by a covering collection. |
 | `Payload` | Optional app- or type-owned data, inline JSON, a URI, or encoded content according to the type contract. |
 
 The [component type library](Component_Schema/v4/Component_Types/StrangeMatter/README.md) contains reusable Strange Matter type schemas. Define a type schema when a workflow needs it, then create instances that validate against that schema. `ComponentType` names the reusable contract; `Instance.KomponentClassfication` names the specific representation; `Instance.PayloadDataType` identifies its format.
@@ -26,7 +26,7 @@ The [building program example](Component_Schema/v4/examples/building-program-hie
 
 Spatial context is an optional [Spatial.Context component](Component_Schema/v4/Component_Types/StrangeMatter/Spatial/StrangeMatter.Spatial.Context.schema.json) on the entity it describes. Its payload carries spatial paths; the other components on that entity do not repeat them in their headers.
 
-Source location is an optional [Source.Locator component](Component_Schema/v4/Component_Types/StrangeMatter/Locators/StrangeMatter.Source.Locator.schema.json). Its payload explicitly targets either a whole entity or one exact component version, then records the file, document, page, or position. The [program locator](Component_Schema/v4/examples/building-program-locator.json) and [program-space locator](Component_Schema/v4/examples/program-space-locator.json) show both scopes.
+Source resource identity stays in `Provenance.Context` as `Path`, `Document.Name`, or `DataSource`. A separate [Source.Locator component](Component_Schema/v4/Component_Types/StrangeMatter/Locators/StrangeMatter.Source.Locator.schema.json) identifies the source in its own Provenance and explicitly targets either a whole entity or one exact component version in its payload. Only local page, sheet, cell, or position values go in that payload. The [program locator](Component_Schema/v4/examples/building-program-locator.json) and [program-space locator](Component_Schema/v4/examples/program-space-locator.json) show both scopes.
 
 The [series Identity](Component_Schema/v4/examples/series-identity.json) establishes the collection entity. The [meeting Identity](Component_Schema/v4/examples/meeting-identity.json) establishes the meeting entity. The [meeting collection example](Component_Schema/v4/examples/series-collection-with-provenance.json) covers the meeting Identity, [recording session](Component_Schema/v4/examples/meeting-session-compact.json), and [transcript](Component_Schema/v4/examples/meeting-transcript-compact.json). These three covered components share one meeting `EntityGUID`, have separate component identities, and contain no series or collection pointer.
 
