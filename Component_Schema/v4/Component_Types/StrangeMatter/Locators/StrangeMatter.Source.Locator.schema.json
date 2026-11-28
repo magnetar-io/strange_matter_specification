@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Source.Locator",
-  "version": "2.0",
-  "description": "A local position within a source resource for an entity or one exact component version on that entity. The locator component shares the subject's EntityGUID. Its Instance.Relations contains one locates link to the subject, Provenance.Context identifies the source Path, Document.Name, or DataSource, and Payload contains only local context or position within that source.",
+  "version": "3.0",
+  "description": "A local position within a source resource for an entity or one exact component version on that entity. The locator shares the subject's EntityGUID. With no extends relation it describes that entity; one component-scope extends relation may narrow it to an exact component version. Its type already establishes that it is a locator. Provenance.Context identifies the source Path, Document.Name, or DataSource, and Payload contains only local context or position within that source.",
   "allOf": [
     { "$ref": "../../../Header_Schema/component_v4.draft.schema.json" }
   ],
@@ -27,7 +27,7 @@
       "type": "object",
       "properties": {
         "ComponentType": { "const": "StrangeMatter.Source.Locator" },
-        "SchemaVersion": { "const": "2.0" },
+        "SchemaVersion": { "const": "3.0" },
         "KomponentClassfication": {
           "type": "object",
           "properties": {
@@ -45,11 +45,16 @@
           "type": "array",
           "contains": {
             "type": "object",
-            "required": ["Scope", "Kind", "Target"],
-            "properties": { "Kind": { "const": "locates" } }
+            "required": ["Kind"],
+            "properties": { "Kind": { "const": "extends" } }
           },
-          "minContains": 1,
-          "maxContains": 1
+          "minContains": 0,
+          "maxContains": 1,
+          "items": {
+            "not": { "properties": { "Kind": { "const": "locates" } }, "required": ["Kind"] },
+            "if": { "properties": { "Kind": { "const": "extends" } }, "required": ["Kind"] },
+            "then": { "properties": { "Scope": { "const": "component" } } }
+          }
         },
         "InheritsFrom": {
           "type": "object",
@@ -57,13 +62,12 @@
             "ComponentType": { "const": "StrangeMatter.Source.Locator" }
           }
         }
-      },
-      "required": ["Relations"]
+      }
     },
     "Payload": {
       "type": "object",
       "minProperties": 1,
-      "description": "Only the local position within the source identified by this Locator's Provenance.Context. Instance.Relations contains the locates target. A resolver checks that the target exists and belongs to the locator's EntityGUID.",
+      "description": "Only the local position within the source identified by this Locator's Provenance.Context. Without an extends relation it describes the entity named by Instance.EntityGUID; with one component-scope extends relation it adds local context to that exact component version. A resolver checks that the component target belongs to the locator's entity.",
       "properties": {
         "LocalContext": {
           "type": "object",

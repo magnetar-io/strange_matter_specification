@@ -1,7 +1,7 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Source.Locator",
-    "SchemaVersion": "2.0",
+    "SchemaVersion": "3.0",
     "KomponentClassfication": {
       "type": "source locator",
       "object": "program space"
@@ -14,7 +14,7 @@
     "Relations": [
       {
         "Scope": "component",
-        "Kind": "locates",
+        "Kind": "extends",
         "Target": {
           "ComponentGUID": "019a0000-0000-7000-8000-000000000121",
           "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000122"

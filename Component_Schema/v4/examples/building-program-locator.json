@@ -1,7 +1,7 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Source.Locator",
-    "SchemaVersion": "2.0",
+    "SchemaVersion": "3.0",
     "KomponentClassfication": {
       "type": "source locator",
       "object": "building program"
@@ -10,14 +10,7 @@
     "EntityGUID": "019a0000-0000-7000-8000-000000000100",
     "ComponentGUID": "019a0000-0000-7000-8000-000000000105",
     "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000106",
-    "PayloadDataType": "application/json",
-    "Relations": [
-      {
-        "Scope": "entity",
-        "Kind": "locates",
-        "Target": { "EntityGUID": "019a0000-0000-7000-8000-000000000100" }
-      }
-    ]
+    "PayloadDataType": "application/json"
   },
   "Provenance": {
     "Source": { "Kind": "document" },
