@@ -9,6 +9,9 @@
     }
   ],
   "type": "object",
+  "required": [
+    "Payload"
+  ],
   "properties": {
     "Instance": {
       "type": "object",
@@ -69,8 +72,5 @@
         "additionalProperties": false
       }
     }
-  },
-  "required": [
-    "Payload"
-  ]
+  }
 }

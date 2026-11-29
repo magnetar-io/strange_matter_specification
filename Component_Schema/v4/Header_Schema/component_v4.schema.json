@@ -1,14 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Strange Matter component envelope, V4",
-  "version": "4.3",
-  "date": "2026-11-28",
-  "description": "Three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance separates the human or agent initiator, source kind and optional tool identity, source resource and project context, and Payload contains type-owned data. A separate StrangeMatter.Document.Source component describes where entity or component information came from and records local context within the source resource. A collection's Payload lists the exact component versions it covers; covered components do not carry collection-membership back-pointers. An entity may separately declare a structural sub_entity_of relation to a parent entity.",
+  "version": "4.4",
+  "date": "2026-11-29",
+  "description": "Three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance separates the human or agent initiator, source kind and optional tool identity, source resource and project context, and Payload contains type-owned data. A separate StrangeMatter.Document.Source component describes where entity or component information came from and records local context within the source resource. A collection's Payload lists the exact component versions it covers; covered components do not carry collection-membership back-pointers. An entity may separately declare a structural sub_entity_of relation to a parent entity. Instance.HeaderSchemaVersion identifies this shared envelope version; Instance.SchemaVersion identifies the component type contract version.",
   "type": "object",
-  "required": ["Instance"],
+  "required": [
+    "Instance"
+  ],
   "properties": {
-    "Instance": { "$ref": "#/$defs/Instance" },
-    "Provenance": { "$ref": "#/$defs/Provenance" },
+    "Instance": {
+      "$ref": "#/$defs/Instance"
+    },
+    "Provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
     "Payload": {
       "description": "The component type or producing app defines the value, URI, or encoded binary representation. Except for collection membership payloads, entity and component references belong in Instance.Relations or InheritsFrom, not here. Omit this member when the API returns only the component's identifying information."
     }
@@ -24,6 +30,7 @@
       "description": "Universal component identity, type, classification, lifecycle, format, and structural references. This object is sufficient to select the component without opening Payload or fetching Provenance. Human-facing entity values such as name and number belong in the entity's first StrangeMatter.Entity.Identity component Payload.",
       "required": [
         "ComponentType",
+        "HeaderSchemaVersion",
         "SchemaVersion",
         "ComponentClassification",
         "Status",
@@ -43,39 +50,106 @@
             "IFC.BRep.Typical"
           ]
         },
-        "SchemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
-        "ComponentClassification": { "$ref": "#/$defs/ComponentClassification" },
+        "SchemaVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$",
+          "description": "Version of the ComponentType schema, separate from the shared envelope version."
+        },
+        "ComponentClassification": {
+          "$ref": "#/$defs/ComponentClassification"
+        },
         "Status": {
           "description": "State of this component version's data. requested means data has been requested and awaits production or fulfillment. A newer version records supersession in its Relations; an older immutable version need not be rewritten. Status does not describe the schema's state.",
-          "enum": ["requested", "draft", "active", "pending_review", "approved", "issued", "superseded", "expired", "archived", "deprecated"]
+          "enum": [
+            "requested",
+            "draft",
+            "active",
+            "pending_review",
+            "approved",
+            "issued",
+            "superseded",
+            "expired",
+            "archived",
+            "deprecated"
+          ]
         },
-        "EntityGUID": { "$ref": "#/$defs/UUIDv7" },
-        "ComponentGUID": { "$ref": "#/$defs/UUIDv7" },
-        "ComponentVersionGUID": { "$ref": "#/$defs/UUIDv7" },
-        "PayloadDataType": { "type": "string", "minLength": 1 },
-        "Date": { "type": ["string", "null"], "format": "date-time" },
+        "EntityGUID": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "ComponentGUID": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "ComponentVersionGUID": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "PayloadDataType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
         "ForeignIDs": {
           "type": "object",
           "description": "External identifiers specific to this component or its representation. Entity-level external identifiers may also be recorded by the Identity component.",
-          "additionalProperties": { "type": "array", "items": { "type": "string" } }
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         },
-        "Relations": { "anyOf": [{ "$ref": "#/$defs/Relations" }, { "type": "null" }] },
-        "InheritsFrom": { "anyOf": [{ "$ref": "#/$defs/InheritsFrom" }, { "type": "null" }] }
+        "Relations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Relations"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "InheritsFrom": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InheritsFrom"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4",
+          "description": "Version of the shared Strange Matter header schema used to assemble and validate this instance. Resolve it to the published V4.4 header schema before applying the component type schema."
+        }
       },
       "additionalProperties": false
     },
     "InheritsFrom": {
       "type": "object",
       "description": "A version-pinned component-to-component source. The inheriting type schema declares which source ComponentType values share a compatible payload contract. It may allow the exact type or compatible use variants, such as IFC.BRep.Instance and IFC.BRep.Typical; a shared prefix alone does not establish compatibility. A resolver verifies the target's actual type and version and rejects self-reference or cycles. The component type defines how inherited values combine with this component's Payload.",
-      "required": ["ComponentType", "ComponentGUID", "ComponentVersionGUID"],
+      "required": [
+        "ComponentType",
+        "ComponentGUID",
+        "ComponentVersionGUID"
+      ],
       "properties": {
         "ComponentType": {
           "type": "string",
           "minLength": 1,
           "description": "Complete type name declared by the referenced source component. The inheriting type schema constrains this to its compatible source types; the resolver checks the actual target."
         },
-        "ComponentGUID": { "$ref": "#/$defs/UUIDv7" },
-        "ComponentVersionGUID": { "$ref": "#/$defs/UUIDv7" }
+        "ComponentGUID": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "ComponentVersionGUID": {
+          "$ref": "#/$defs/UUIDv7"
+        }
       },
       "additionalProperties": false
     },
@@ -86,55 +160,139 @@
       "description": "Typed links from this component to an entity or exact component version. Scope selects the target identity level; Kind states the relation. extends adds information to another entity or exact component version; supersedes replaces an entity or component version; sub_entity_of links a child entity to its parent; spatial_context identifies a spatial context entity. A type schema may constrain optional Qualifier data for a relation. A component on an entity already describes that entity through its own EntityGUID, so it does not need a self-extends link. Publishers may define further kinds, but consumers must not infer behavior from an unknown kind. Relations do not define payload inheritance or collection membership.",
       "items": {
         "type": "object",
-        "required": ["Scope", "Kind", "Target"],
+        "required": [
+          "Scope",
+          "Kind",
+          "Target"
+        ],
         "properties": {
           "Scope": {
-            "enum": ["entity", "component"],
+            "enum": [
+              "entity",
+              "component"
+            ],
             "description": "Choose whether Target identifies a whole entity or one exact component version."
           },
           "Kind": {
             "type": "string",
             "minLength": 1,
             "description": "Relation meaning. V4 currently defines extends, supersedes, sub_entity_of, and spatial_context. Other values require an explicit published meaning; consumers preserve but do not execute unknown kinds.",
-            "examples": ["extends", "supersedes", "sub_entity_of", "spatial_context"]
+            "examples": [
+              "extends",
+              "supersedes",
+              "sub_entity_of",
+              "spatial_context"
+            ]
           },
           "Target": {
             "oneOf": [
               {
                 "type": "object",
-                "required": ["EntityGUID"],
-                "properties": { "EntityGUID": { "$ref": "#/$defs/UUIDv7" } },
+                "required": [
+                  "EntityGUID"
+                ],
+                "properties": {
+                  "EntityGUID": {
+                    "$ref": "#/$defs/UUIDv7"
+                  }
+                },
                 "additionalProperties": false
               },
               {
                 "type": "object",
-                "required": ["ComponentGUID", "ComponentVersionGUID"],
+                "required": [
+                  "ComponentGUID",
+                  "ComponentVersionGUID"
+                ],
                 "properties": {
-                  "ComponentGUID": { "$ref": "#/$defs/UUIDv7" },
-                  "ComponentVersionGUID": { "$ref": "#/$defs/UUIDv7" }
+                  "ComponentGUID": {
+                    "$ref": "#/$defs/UUIDv7"
+                  },
+                  "ComponentVersionGUID": {
+                    "$ref": "#/$defs/UUIDv7"
+                  }
                 },
                 "additionalProperties": false
               }
             ]
           },
           "Qualifier": {
-            "type": ["object", "null"],
+            "type": [
+              "object",
+              "null"
+            ],
             "description": "Optional type-defined facts about this relation, such as spatial path and order. The owning type schema constrains its shape; do not repeat target IDs here."
           }
         },
         "allOf": [
           {
-            "if": { "properties": { "Scope": { "const": "entity" } }, "required": ["Scope"] },
-            "then": { "properties": { "Target": { "required": ["EntityGUID"] } } },
-            "else": { "properties": { "Target": { "required": ["ComponentGUID", "ComponentVersionGUID"] } } }
+            "if": {
+              "properties": {
+                "Scope": {
+                  "const": "entity"
+                }
+              },
+              "required": [
+                "Scope"
+              ]
+            },
+            "then": {
+              "properties": {
+                "Target": {
+                  "required": [
+                    "EntityGUID"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "Target": {
+                  "required": [
+                    "ComponentGUID",
+                    "ComponentVersionGUID"
+                  ]
+                }
+              }
+            }
           },
           {
-            "if": { "properties": { "Kind": { "const": "sub_entity_of" } }, "required": ["Kind"] },
-            "then": { "properties": { "Scope": { "const": "entity" } } }
+            "if": {
+              "properties": {
+                "Kind": {
+                  "const": "sub_entity_of"
+                }
+              },
+              "required": [
+                "Kind"
+              ]
+            },
+            "then": {
+              "properties": {
+                "Scope": {
+                  "const": "entity"
+                }
+              }
+            }
           },
           {
-            "if": { "properties": { "Kind": { "const": "spatial_context" } }, "required": ["Kind"] },
-            "then": { "properties": { "Scope": { "const": "entity" } } }
+            "if": {
+              "properties": {
+                "Kind": {
+                  "const": "spatial_context"
+                }
+              },
+              "required": [
+                "Kind"
+              ]
+            },
+            "then": {
+              "properties": {
+                "Scope": {
+                  "const": "entity"
+                }
+              }
+            }
           }
         ],
         "additionalProperties": false
@@ -144,9 +302,36 @@
       "type": "object",
       "description": "Optional separately retrievable origin, source resource, and project context for this component. Initiator identifies the human or agent that caused its creation; Source identifies whether the source is a tool, document, data source, or URI and may identify a tool when applicable; Context identifies the source URI/path or document and project. Full examples show every optional field with null when unknown or inapplicable. A separate StrangeMatter.Document.Source component can describe the source and local context of an entity or exact component version. A collection type may explicitly share selected context facts with components listed in its Payload; coverage alone does not transfer its initiator or source identity to members.",
       "properties": {
-        "Initiator": { "anyOf": [{ "$ref": "#/$defs/Initiator" }, { "type": "null" }] },
-        "Source": { "anyOf": [{ "$ref": "#/$defs/Source" }, { "type": "null" }] },
-        "Context": { "anyOf": [{ "$ref": "#/$defs/Context" }, { "type": "null" }] }
+        "Initiator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Initiator"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "Source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "Context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Context"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
       },
       "additionalProperties": false
     },
@@ -155,44 +340,118 @@
       "oneOf": [
         {
           "type": "object",
-          "required": ["Kind", "HumanID"],
+          "required": [
+            "Kind",
+            "HumanID"
+          ],
           "properties": {
-            "Kind": { "const": "human" },
-            "HumanID": { "type": "string", "minLength": 1 },
-            "Authority": { "type": ["string", "null"], "minLength": 1 },
-            "DisplayName": { "type": ["string", "null"] },
-            "Email": { "type": ["string", "null"], "format": "email" },
-            "AgentID": { "type": "null" },
-            "Version": { "type": "null" }
+            "Kind": {
+              "const": "human"
+            },
+            "HumanID": {
+              "type": "string",
+              "minLength": 1
+            },
+            "Authority": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "DisplayName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "Email": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "email"
+            },
+            "AgentID": {
+              "type": "null"
+            },
+            "Version": {
+              "type": "null"
+            }
           },
           "additionalProperties": false
         },
         {
           "type": "object",
-          "required": ["Kind", "AgentID"],
+          "required": [
+            "Kind",
+            "AgentID"
+          ],
           "properties": {
-            "Kind": { "const": "agent" },
-            "AgentID": { "type": "string", "minLength": 1 },
-            "Authority": { "type": ["string", "null"], "minLength": 1 },
-            "DisplayName": { "type": ["string", "null"] },
-            "Version": { "type": ["string", "null"], "minLength": 1 },
-            "HumanID": { "type": "null" },
-            "Email": { "type": "null" }
+            "Kind": {
+              "const": "agent"
+            },
+            "AgentID": {
+              "type": "string",
+              "minLength": 1
+            },
+            "Authority": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "DisplayName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "Version": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "HumanID": {
+              "type": "null"
+            },
+            "Email": {
+              "type": "null"
+            }
           },
           "additionalProperties": false
         },
         {
           "type": "object",
           "description": "Complete-example placeholder when the initiator is unknown; every field is explicit but carries no actor claim.",
-          "required": ["Kind"],
+          "required": [
+            "Kind"
+          ],
           "properties": {
-            "Kind": { "type": "null" },
-            "HumanID": { "type": "null" },
-            "AgentID": { "type": "null" },
-            "Authority": { "type": "null" },
-            "DisplayName": { "type": "null" },
-            "Email": { "type": "null" },
-            "Version": { "type": "null" }
+            "Kind": {
+              "type": "null"
+            },
+            "HumanID": {
+              "type": "null"
+            },
+            "AgentID": {
+              "type": "null"
+            },
+            "Authority": {
+              "type": "null"
+            },
+            "DisplayName": {
+              "type": "null"
+            },
+            "Email": {
+              "type": "null"
+            },
+            "Version": {
+              "type": "null"
+            }
           },
           "additionalProperties": false
         }
@@ -203,39 +462,139 @@
       "oneOf": [
         {
           "type": "object",
-          "required": ["Kind"],
+          "required": [
+            "Kind"
+          ],
           "properties": {
-            "Kind": { "const": "tool" },
-            "ToolID": { "type": ["string", "null"], "minLength": 1 },
-            "Authority": { "type": ["string", "null"], "minLength": 1 },
-            "Version": { "type": ["string", "null"], "minLength": 1 },
-            "RunID": { "type": ["string", "null"], "minLength": 1 }
+            "Kind": {
+              "const": "tool"
+            },
+            "ToolID": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "Authority": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "Version": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "RunID": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
           },
           "additionalProperties": false
         },
         {
           "type": "object",
-          "required": ["Kind"],
-          "properties": { "Kind": { "const": "document" }, "ToolID": { "type": "null" }, "Authority": { "type": "null" }, "Version": { "type": "null" }, "RunID": { "type": "null" } },
+          "required": [
+            "Kind"
+          ],
+          "properties": {
+            "Kind": {
+              "const": "document"
+            },
+            "ToolID": {
+              "type": "null"
+            },
+            "Authority": {
+              "type": "null"
+            },
+            "Version": {
+              "type": "null"
+            },
+            "RunID": {
+              "type": "null"
+            }
+          },
           "additionalProperties": false
         },
         {
           "type": "object",
-          "required": ["Kind"],
-          "properties": { "Kind": { "const": "data_source" }, "ToolID": { "type": "null" }, "Authority": { "type": "null" }, "Version": { "type": "null" }, "RunID": { "type": "null" } },
+          "required": [
+            "Kind"
+          ],
+          "properties": {
+            "Kind": {
+              "const": "data_source"
+            },
+            "ToolID": {
+              "type": "null"
+            },
+            "Authority": {
+              "type": "null"
+            },
+            "Version": {
+              "type": "null"
+            },
+            "RunID": {
+              "type": "null"
+            }
+          },
           "additionalProperties": false
         },
         {
           "type": "object",
-          "required": ["Kind"],
-          "properties": { "Kind": { "const": "uri" }, "ToolID": { "type": "null" }, "Authority": { "type": "null" }, "Version": { "type": "null" }, "RunID": { "type": "null" } },
+          "required": [
+            "Kind"
+          ],
+          "properties": {
+            "Kind": {
+              "const": "uri"
+            },
+            "ToolID": {
+              "type": "null"
+            },
+            "Authority": {
+              "type": "null"
+            },
+            "Version": {
+              "type": "null"
+            },
+            "RunID": {
+              "type": "null"
+            }
+          },
           "additionalProperties": false
         },
         {
           "type": "object",
           "description": "Complete-example placeholder for an unknown source.",
-          "required": ["Kind"],
-          "properties": { "Kind": { "type": "null" }, "ToolID": { "type": "null" }, "Authority": { "type": "null" }, "Version": { "type": "null" }, "RunID": { "type": "null" } },
+          "required": [
+            "Kind"
+          ],
+          "properties": {
+            "Kind": {
+              "type": "null"
+            },
+            "ToolID": {
+              "type": "null"
+            },
+            "Authority": {
+              "type": "null"
+            },
+            "Version": {
+              "type": "null"
+            },
+            "RunID": {
+              "type": "null"
+            }
+          },
           "additionalProperties": false
         }
       ]
@@ -244,21 +603,69 @@
       "type": "object",
       "description": "Source resource and project context retrievable directly for a component or through a collection that covers it. Path, Document.Name, or DataSource identifies the source resource; local page, cell, region, and position can be described by a separate StrangeMatter.Document.Source component.",
       "properties": {
-        "Path": { "type": ["string", "null"], "format": "uri-reference" },
+        "Path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri-reference"
+        },
         "Document": {
-          "type": ["object", "null"],
-          "required": ["Name"],
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "Name"
+          ],
           "properties": {
-            "Name": { "type": ["string", "null"], "minLength": 1 }
+            "Name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
           },
           "additionalProperties": false
         },
-        "DataSource": { "type": ["string", "null"], "minLength": 1 },
-        "ProjectName": { "type": ["string", "null"] },
-        "ProjectNumber": { "type": ["string", "null"] },
-        "Alias1": { "type": ["string", "null"] },
-        "Alias2": { "type": ["string", "null"] },
-        "Alias3": { "type": ["string", "null"] }
+        "DataSource": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "ProjectName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ProjectNumber": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "Alias1": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "Alias2": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "Alias3": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       },
       "additionalProperties": false
     },

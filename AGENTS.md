@@ -4,4 +4,4 @@ For Strange Matter work in this repository, read `.agents/skills/strange-matter-
 
 For JSON-to-ECS mappings or migrations, also read `.agents/skills/json-to-strange-matter-v4/SKILL.md`.
 
-After changing any V4 type schema or the V4 envelope, run `python scripts/build_component_library.py` and commit both generated library files. Run `python scripts/build_component_library.py --check` before finishing; CI enforces this rule. Do not edit generated library files directly.
+Edit compact V4 type contracts in `Component_Schema/v4/Component_Types/StrangeMatter/component-type-library.jsonl`, then run `python scripts/build_component_library.py` and commit generated standalone schemas and the bundle. Edit compact example values in `Component_Schema/v4/examples/example-library.jsonl`, then run `python scripts/build_component_examples.py` and commit expanded samples. Run both build scripts with `--check` before finishing; CI enforces these rules. Do not edit generated schemas or examples directly.

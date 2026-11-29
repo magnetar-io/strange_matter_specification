@@ -14,49 +14,6 @@
     "Payload"
   ],
   "properties": {
-    "Provenance": {
-      "type": "object",
-      "required": [
-        "Context"
-      ],
-      "properties": {
-        "Context": {
-          "type": "object",
-          "anyOf": [
-            {
-              "required": [
-                "Path"
-              ],
-              "properties": {
-                "Path": {
-                  "type": "string"
-                }
-              }
-            },
-            {
-              "required": [
-                "Document"
-              ],
-              "properties": {
-                "Document": {
-                  "type": "object"
-                }
-              }
-            },
-            {
-              "required": [
-                "DataSource"
-              ],
-              "properties": {
-                "DataSource": {
-                  "type": "string"
-                }
-              }
-            }
-          ]
-        }
-      }
-    },
     "Instance": {
       "type": "object",
       "properties": {
@@ -130,6 +87,49 @@
         },
         "ComponentClassification": {
           "const": "document source"
+        }
+      }
+    },
+    "Provenance": {
+      "type": "object",
+      "required": [
+        "Context"
+      ],
+      "properties": {
+        "Context": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "Path"
+              ],
+              "properties": {
+                "Path": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "required": [
+                "Document"
+              ],
+              "properties": {
+                "Document": {
+                  "type": "object"
+                }
+              }
+            },
+            {
+              "required": [
+                "DataSource"
+              ],
+              "properties": {
+                "DataSource": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
         }
       }
     },

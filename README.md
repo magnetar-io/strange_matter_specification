@@ -10,13 +10,14 @@ Strange Matter is a format, vendor, and tool agnostic way to describe a shared *
 
 ## Current specification
 
-This repository defines **Strange Matter V4**. The authoritative [component envelope schema](Component_Schema/v4/Header_Schema/component_v4.schema.json) has version `4.3`. The [Strange Matter component type library](Component_Schema/v4/Component_Types/StrangeMatter/README.md) contains the types published here; other publishers can define their own types against the same envelope. The [component model](docs/v4-component-model.md) explains field placement and relationships, and the [collection guide](docs/v4-collection-types.md) explains collection contracts.
+This repository defines **Strange Matter V4**. The authoritative [component envelope schema](Component_Schema/v4/Header_Schema/component_v4.schema.json) has version `4.4`. The [Strange Matter component type library](Component_Schema/v4/Component_Types/StrangeMatter/README.md) contains the types published here; other publishers can define their own types against the same envelope. The [component model](docs/v4-component-model.md) explains field placement and relationships, and the [collection guide](docs/v4-collection-types.md) explains collection contracts.
 
 | Where to start | Use it for |
 | --- | --- |
 | [V4 envelope schema](Component_Schema/v4/Header_Schema/component_v4.schema.json) | Exact shared field names, requiredness, and validation rules. |
 | [Component type library](Component_Schema/v4/Component_Types/StrangeMatter/README.md) | Type-specific schemas and the categories available today. |
-| [Combined schema library](Component_Schema/v4/Component_Types/StrangeMatter/component-type-library.schema.json) and [JSONL library](Component_Schema/v4/Component_Types/StrangeMatter/component-type-library.jsonl) | Generated single-file views of all published type schemas. |
+| [Compact JSONL type library](Component_Schema/v4/Component_Types/StrangeMatter/component-type-library.jsonl) | Editable type-specific header and payload contracts, one per line. |
+| [Combined schema library](Component_Schema/v4/Component_Types/StrangeMatter/component-type-library.schema.json) | Generated self-contained validator for all published types. |
 | [Example components](Component_Schema/v4/examples/) | Complete JSON instances, including explicit optional header and provenance fields. |
 | [Strange Matter V4 agent skill](.agents/skills/strange-matter-v4/SKILL.md) | Guidance for designing, producing, and consuming components. |
 | [JSON-to-Strange-Matter skill](.agents/skills/json-to-strange-matter-v4/SKILL.md) | Reviewing a JSON source and mapping it into entities and components. |
@@ -29,13 +30,13 @@ Each component uses the same three-part envelope:
 
 | Part | What it contains |
 | --- | --- |
-| `Instance` | Required component identity, `ComponentType`, `ComponentClassification`, data `Status`, `PayloadDataType`, and structural references. A consumer can select a component from this header. |
+| `Instance` | Required component identity, `HeaderSchemaVersion`, type `SchemaVersion`, `ComponentType`, `ComponentClassification`, data `Status`, `PayloadDataType`, and structural references. A consumer can select a component from this header. |
 | `Provenance` | Optional initiator, producing source, source resource, and project context. It can be retrieved separately from the component data. |
 | `Payload` | Values governed by the component type or producing app. It may be inline JSON, a URI, or encoded content whose meaning the type defines. |
 
 `ComponentType` is a publisher-qualified reusable contract, such as `StrangeMatter.View.GeometricScope` or `StrangeMatter.Collection.Hierarchy.Membership`. `ComponentClassification` is one string describing this component's specific use or representation, such as `floor plan orthographic` or `room boundary geometry`. This lets consumers find the right kind of data without opening `Payload`. The **entity's** kind is different: publish a separate [`StrangeMatter.Entity.Classification` component](Component_Schema/v4/Component_Types/StrangeMatter/Identity/StrangeMatter.Entity.Classification.schema.json) on the same `EntityGUID` when the entity needs classification.
 
-Define a type schema before creating a new kind of component. Its schema fixes the complete `ComponentType` and any type-specific header constraints; it defines the payload shape when the publisher owns that contract. See the [view geometric scope type](Component_Schema/v4/Component_Types/StrangeMatter/Views/StrangeMatter.View.GeometricScope.schema.json) and [door classification instance](Component_Schema/v4/examples/door-classification.json). The examples are standalone component records, while the envelope and type schemas define validation rules.
+Define a type contract before creating a new kind of component. The compact JSONL record fixes the complete `ComponentType` and type `SchemaVersion`, plus type-specific header constraints and the payload shape when the publisher owns it. The build combines that record with the shared `HeaderSchemaVersion` and emits standalone schemas and full examples. See the [view geometric scope type](Component_Schema/v4/Component_Types/StrangeMatter/Views/StrangeMatter.View.GeometricScope.schema.json) and [door classification instance](Component_Schema/v4/examples/door-classification.json). The examples are standalone component records, while the envelope and type schemas define validation rules.
 
 ## Relationships and collections
 

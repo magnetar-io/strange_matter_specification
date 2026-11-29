@@ -1,6 +1,7 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Collection.Hierarchy.Membership",
+    "HeaderSchemaVersion": "4.4",
     "SchemaVersion": "1.2",
     "ComponentClassification": "building program hierarchy",
     "Status": "active",
@@ -17,10 +18,10 @@
     "Initiator": {
       "Kind": null,
       "HumanID": null,
-      "AgentID": null,
       "Authority": null,
       "DisplayName": null,
       "Email": null,
+      "AgentID": null,
       "Version": null
     },
     "Source": {

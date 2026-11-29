@@ -12,5 +12,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check generated V4 libraries
+      - name: Check generated V4 type schemas
         run: python scripts/build_component_library.py --check
+      - name: Check expanded V4 examples
+        run: python scripts/build_component_examples.py --check
+      - name: Install schema validator
+        run: python -m pip install jsonschema==4.23.0
+      - name: Validate V4 examples
+        run: python scripts/validate_component_examples.py

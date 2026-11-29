@@ -4,17 +4,27 @@
   "version": "1.0",
   "description": "A tool-independent manifest of all component versions emitted for one source file under a declared export contract. The file collection entity starts with Identity; Provenance.Context identifies the source resource. Members do not point back to the file collection. Completeness means complete for the named export contract, not a byte-for-byte representation of the original file.",
   "allOf": [
-    { "$ref": "../../../Header_Schema/component_v4.schema.json" }
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
   ],
   "type": "object",
-  "required": ["Payload"],
+  "required": [
+    "Payload"
+  ],
   "properties": {
     "Instance": {
       "type": "object",
       "properties": {
-        "ComponentType": { "const": "StrangeMatter.Collection.File.Membership" },
-        "SchemaVersion": { "const": "1.0" },
-        "PayloadDataType": { "const": "application/json" },
+        "ComponentType": {
+          "const": "StrangeMatter.Collection.File.Membership"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
         "ComponentClassification": {
           "type": "string",
           "minLength": 1,
@@ -28,7 +38,10 @@
     },
     "Payload": {
       "type": "object",
-      "required": ["CoverageContract", "Members"],
+      "required": [
+        "CoverageContract",
+        "Members"
+      ],
       "description": "A complete manifest of component versions produced from the one file under CoverageContract. It excludes the wrapper file collection's own Identity and manifest components. A file may have no exportable members under a contract, represented by an empty Members array.",
       "properties": {
         "CoverageContract": {
@@ -39,7 +52,9 @@
         "Members": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/Member" }
+          "items": {
+            "$ref": "#/$defs/Member"
+          }
         }
       },
       "additionalProperties": false
@@ -48,11 +63,21 @@
   "$defs": {
     "Member": {
       "type": "object",
-      "required": ["EntityGUID", "ComponentGUID", "ComponentVersionGUID"],
+      "required": [
+        "EntityGUID",
+        "ComponentGUID",
+        "ComponentVersionGUID"
+      ],
       "properties": {
-        "EntityGUID": { "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7" },
-        "ComponentGUID": { "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7" },
-        "ComponentVersionGUID": { "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7" }
+        "EntityGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        },
+        "ComponentGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        },
+        "ComponentVersionGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        }
       },
       "additionalProperties": false
     }

@@ -1,6 +1,7 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Spatial.Context",
+    "HeaderSchemaVersion": "4.4",
     "SchemaVersion": "1.2",
     "ComponentClassification": "spatial context",
     "Status": "active",
@@ -44,10 +45,10 @@
     "Initiator": {
       "Kind": null,
       "HumanID": null,
-      "AgentID": null,
       "Authority": null,
       "DisplayName": null,
       "Email": null,
+      "AgentID": null,
       "Version": null
     },
     "Source": {

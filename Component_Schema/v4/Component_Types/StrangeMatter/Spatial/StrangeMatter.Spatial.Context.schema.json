@@ -10,9 +10,6 @@
   ],
   "type": "object",
   "properties": {
-    "Payload": {
-      "type": "null"
-    },
     "Instance": {
       "type": "object",
       "required": [
@@ -106,6 +103,9 @@
           "const": "spatial context"
         }
       }
+    },
+    "Payload": {
+      "type": "null"
     }
   }
 }

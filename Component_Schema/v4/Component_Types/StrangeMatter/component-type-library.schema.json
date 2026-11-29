@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Strange Matter V4 component type library",
-  "description": "Generated self-contained union of published Strange Matter component type schemas. Validate an instance against this library or address one type under #/$defs/Types. Edit the standalone type schemas and regenerate this file.",
+  "description": "Generated self-contained validator union of published and deprecated Strange Matter V4 component types. Edit component-type-library.jsonl and regenerate.",
   "oneOf": [
     {
       "$ref": "#/$defs/Types/StrangeMatter.Agent.Description"
@@ -86,9 +86,9 @@
     "Envelope": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Strange Matter component envelope, V4",
-      "version": "4.3",
-      "date": "2026-11-28",
-      "description": "Three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance separates the human or agent initiator, source kind and optional tool identity, source resource and project context, and Payload contains type-owned data. A separate StrangeMatter.Document.Source component describes where entity or component information came from and records local context within the source resource. A collection's Payload lists the exact component versions it covers; covered components do not carry collection-membership back-pointers. An entity may separately declare a structural sub_entity_of relation to a parent entity.",
+      "version": "4.4",
+      "date": "2026-11-29",
+      "description": "Three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance separates the human or agent initiator, source kind and optional tool identity, source resource and project context, and Payload contains type-owned data. A separate StrangeMatter.Document.Source component describes where entity or component information came from and records local context within the source resource. A collection's Payload lists the exact component versions it covers; covered components do not carry collection-membership back-pointers. An entity may separately declare a structural sub_entity_of relation to a parent entity. Instance.HeaderSchemaVersion identifies this shared envelope version; Instance.SchemaVersion identifies the component type contract version.",
       "type": "object",
       "required": [
         "Instance"
@@ -115,6 +115,7 @@
           "description": "Universal component identity, type, classification, lifecycle, format, and structural references. This object is sufficient to select the component without opening Payload or fetching Provenance. Human-facing entity values such as name and number belong in the entity's first StrangeMatter.Entity.Identity component Payload.",
           "required": [
             "ComponentType",
+            "HeaderSchemaVersion",
             "SchemaVersion",
             "ComponentClassification",
             "Status",
@@ -136,7 +137,8 @@
             },
             "SchemaVersion": {
               "type": "string",
-              "pattern": "^[0-9]+\\.[0-9]+$"
+              "pattern": "^[0-9]+\\.[0-9]+$",
+              "description": "Version of the ComponentType schema, separate from the shared envelope version."
             },
             "ComponentClassification": {
               "$ref": "#/$defs/Envelope/$defs/ComponentClassification"
@@ -205,6 +207,10 @@
                   "type": "null"
                 }
               ]
+            },
+            "HeaderSchemaVersion": {
+              "const": "4.4",
+              "description": "Version of the shared Strange Matter header schema used to assemble and validate this instance. Resolve it to the published V4.4 header schema before applying the component type schema."
             }
           },
           "additionalProperties": false
@@ -1025,6 +1031,9 @@
           }
         ],
         "type": "object",
+        "required": [
+          "Payload"
+        ],
         "properties": {
           "Instance": {
             "type": "object",
@@ -1085,10 +1094,7 @@
               "additionalProperties": false
             }
           }
-        },
-        "required": [
-          "Payload"
-        ]
+        }
       },
       "StrangeMatter.Collection.Sheet.Membership": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1544,49 +1550,6 @@
           "Payload"
         ],
         "properties": {
-          "Provenance": {
-            "type": "object",
-            "required": [
-              "Context"
-            ],
-            "properties": {
-              "Context": {
-                "type": "object",
-                "anyOf": [
-                  {
-                    "required": [
-                      "Path"
-                    ],
-                    "properties": {
-                      "Path": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  {
-                    "required": [
-                      "Document"
-                    ],
-                    "properties": {
-                      "Document": {
-                        "type": "object"
-                      }
-                    }
-                  },
-                  {
-                    "required": [
-                      "DataSource"
-                    ],
-                    "properties": {
-                      "DataSource": {
-                        "type": "string"
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          },
           "Instance": {
             "type": "object",
             "properties": {
@@ -1660,6 +1623,49 @@
               },
               "ComponentClassification": {
                 "const": "document source"
+              }
+            }
+          },
+          "Provenance": {
+            "type": "object",
+            "required": [
+              "Context"
+            ],
+            "properties": {
+              "Context": {
+                "type": "object",
+                "anyOf": [
+                  {
+                    "required": [
+                      "Path"
+                    ],
+                    "properties": {
+                      "Path": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "required": [
+                      "Document"
+                    ],
+                    "properties": {
+                      "Document": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  {
+                    "required": [
+                      "DataSource"
+                    ],
+                    "properties": {
+                      "DataSource": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
               }
             }
           },
@@ -2757,9 +2763,6 @@
         ],
         "type": "object",
         "properties": {
-          "Payload": {
-            "type": "null"
-          },
           "Instance": {
             "type": "object",
             "required": [
@@ -2853,6 +2856,9 @@
                 "const": "spatial context"
               }
             }
+          },
+          "Payload": {
+            "type": "null"
           }
         }
       },
@@ -3311,6 +3317,9 @@
           }
         ],
         "type": "object",
+        "required": [
+          "Payload"
+        ],
         "properties": {
           "Instance": {
             "type": "object",
@@ -3353,9 +3362,6 @@
             "description": "Global 3D polygonal view footprint and viewing direction. No separate Geometry.Placement component is needed to locate this scope."
           }
         },
-        "required": [
-          "Payload"
-        ],
         "$defs": {
           "GlobalOrthographicScope": {
             "type": "object",
@@ -3466,31 +3472,31 @@
     }
   },
   "x-sourceSchemas": [
-    "Component_Schema/v4/Component_Types/StrangeMatter/Agents/StrangeMatter.Agent.Description.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.File.Membership.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Hierarchy.Membership.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Series.Membership.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Sheet.Membership.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.View.2D.Membership.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.View.3D.Membership.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Deprecated/StrangeMatter.Collection.View.Membership.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Documents/StrangeMatter.Document.Source.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Drawings/StrangeMatter.Sheet.PageGeometry.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Geometry/StrangeMatter.Geometry.Placement.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Identity/StrangeMatter.Entity.Classification.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Identity/StrangeMatter.Entity.Identity.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Instructions/StrangeMatter.Instruction.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.Audio.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.CaptureJournal.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.DiagnosticLog.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.EventStream.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.Session.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.Transcript.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.TranscriptProvenance.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.Video.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Spatial/StrangeMatter.Spatial.Context.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Views/StrangeMatter.View.2D.DisplaySettings.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Views/StrangeMatter.View.3D.DisplaySettings.schema.json",
-    "Component_Schema/v4/Component_Types/StrangeMatter/Views/StrangeMatter.View.GeometricScope.schema.json"
+    "Agents/StrangeMatter.Agent.Description.schema.json",
+    "Collections/StrangeMatter.Collection.File.Membership.schema.json",
+    "Collections/StrangeMatter.Collection.Hierarchy.Membership.schema.json",
+    "Collections/StrangeMatter.Collection.Series.Membership.schema.json",
+    "Collections/StrangeMatter.Collection.Sheet.Membership.schema.json",
+    "Collections/StrangeMatter.Collection.View.2D.Membership.schema.json",
+    "Collections/StrangeMatter.Collection.View.3D.Membership.schema.json",
+    "Deprecated/StrangeMatter.Collection.View.Membership.schema.json",
+    "Documents/StrangeMatter.Document.Source.schema.json",
+    "Drawings/StrangeMatter.Sheet.PageGeometry.schema.json",
+    "Geometry/StrangeMatter.Geometry.Placement.schema.json",
+    "Identity/StrangeMatter.Entity.Classification.schema.json",
+    "Identity/StrangeMatter.Entity.Identity.schema.json",
+    "Instructions/StrangeMatter.Instruction.schema.json",
+    "Recordings/StrangeMatter.Recording.Audio.schema.json",
+    "Recordings/StrangeMatter.Recording.CaptureJournal.schema.json",
+    "Recordings/StrangeMatter.Recording.DiagnosticLog.schema.json",
+    "Recordings/StrangeMatter.Recording.EventStream.schema.json",
+    "Recordings/StrangeMatter.Recording.Session.schema.json",
+    "Recordings/StrangeMatter.Recording.Transcript.schema.json",
+    "Recordings/StrangeMatter.Recording.TranscriptProvenance.schema.json",
+    "Recordings/StrangeMatter.Recording.Video.schema.json",
+    "Spatial/StrangeMatter.Spatial.Context.schema.json",
+    "Views/StrangeMatter.View.2D.DisplaySettings.schema.json",
+    "Views/StrangeMatter.View.3D.DisplaySettings.schema.json",
+    "Views/StrangeMatter.View.GeometricScope.schema.json"
   ]
 }

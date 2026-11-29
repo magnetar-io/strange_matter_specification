@@ -2,14 +2,13 @@
 
 ## Source and generated outputs
 
-Edit a component type in its domain directory under `Component_Schema/v4/Component_Types/StrangeMatter/`. Each standalone schema composes the V4 envelope and fixes one complete `Instance.ComponentType` and `Instance.SchemaVersion`. Keep domain directories for reviewable changes and stable links. The publisher-qualified type name, rather than a numeric component ID, identifies the contract.
+Edit `Component_Schema/v4/Component_Types/StrangeMatter/component-type-library.jsonl`. Each line is one compact type contract: `ComponentType`, type `SchemaVersion`, description, generated schema path, type-specific `Header`, `Payload` when defined, optional Provenance constraints, and local definitions. The shared header schema is referenced by the build and is not copied into each source record. The publisher-qualified type name, rather than a numeric component ID, identifies the contract.
 
-Run `python scripts/build_component_library.py` after editing a type or the envelope. It generates two deterministic outputs from the same sources:
+Run `python scripts/build_component_library.py` after editing a type or the shared header. It produces the standalone schemas in domain directories and one self-contained `component-type-library.schema.json` validator. Stable standalone paths support existing consumers, while the JSONL is the only editable type source. Run `python scripts/build_component_library.py --check` before committing; CI runs the same check.
 
-- `component-type-library.jsonl`: one self-contained schema record per line, with type name, version, source path, and source SHA-256. This is convenient for indexing and distributing a library of definitions.
-- `component-type-library.schema.json`: one self-contained JSON Schema with every published type under `$defs/Types` and a top-level `oneOf`. Ordinary JSON Schema validators can use this as one file.
+Edit `Component_Schema/v4/examples/example-library.jsonl` to change example-specific values. Run `python scripts/build_component_examples.py` to generate the full sample components. The build fills `Instance.HeaderSchemaVersion`, derives type `SchemaVersion` from the type library, and expands universal optional fields and provenance. Sample values such as entity GUIDs, component classifications, relations, and payloads stay in the compact records. Run `python scripts/build_component_examples.py --check` before committing; CI enforces it.
 
-Do not edit either generated output. Run `python scripts/build_component_library.py --check` before committing. CI runs the same check. A generated file changes only when its source schema or the shared envelope changes.
+`Instance.HeaderSchemaVersion` selects the shared header contract (currently `4.4`); `Instance.SchemaVersion` selects the named `ComponentType` contract. Changing only the shared header requires regenerating schemas and samples, not editing every compact type record. The prior `4.3` header is retained as `Header_Schema/component_v4.3.schema.json` for historical V4 instances.
 
 ## Type lifecycle
 
@@ -19,6 +18,6 @@ The generic `StrangeMatter.Collection.View.Membership` schema remains in `Deprec
 
 ## Review and publication
 
-For every schema change, check that the title, filename, `Instance.ComponentType` const, and `Instance.SchemaVersion` const agree; that all local references resolve; that the generated outputs are current; and that a real instance validates against the type schema. Review payload and reference compatibility against already published data. The repository publishes Strange Matter-owned types; another publisher owns and versions its own namespace. Downstream repositories may pin exact schema revisions and update them as a reviewed change.
+For every schema change, check that the type name, generated filename, `Instance.ComponentType` const, and type `Instance.SchemaVersion` const agree; that all local references resolve; that the generated outputs are current; and that a real instance validates against the type schema. Review payload and reference compatibility against already published data. The repository publishes Strange Matter-owned types; another publisher owns and versions its own namespace. Downstream repositories may pin exact schema revisions and update them as a reviewed change.
 
 This workflow borrows the source-schema/module distinction and compatibility discipline described in [Motif's contributing guide](https://github.com/motif-io/motif-proto/blob/main/CONTRIBUTING.md). Motif uses Protobuf packages, globally allocated numeric component IDs, and Buf breaking checks; Strange Matter uses publisher-qualified strings and JSON Schema, so those mechanisms are not copied literally.

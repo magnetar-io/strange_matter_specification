@@ -1,6 +1,7 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Instruction",
+    "HeaderSchemaVersion": "4.4",
     "SchemaVersion": "1.1",
     "ComponentClassification": "Revit wall creation instruction",
     "Status": "active",
@@ -27,10 +28,10 @@
     "Initiator": {
       "Kind": "agent",
       "HumanID": null,
-      "AgentID": "design-agent-01",
       "Authority": null,
       "DisplayName": null,
       "Email": null,
+      "AgentID": "design-agent-01",
       "Version": null
     },
     "Source": {

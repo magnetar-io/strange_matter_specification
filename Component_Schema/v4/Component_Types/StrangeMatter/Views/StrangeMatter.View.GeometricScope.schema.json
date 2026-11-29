@@ -9,6 +9,9 @@
     }
   ],
   "type": "object",
+  "required": [
+    "Payload"
+  ],
   "properties": {
     "Instance": {
       "type": "object",
@@ -51,9 +54,6 @@
       "description": "Global 3D polygonal view footprint and viewing direction. No separate Geometry.Placement component is needed to locate this scope."
     }
   },
-  "required": [
-    "Payload"
-  ],
   "$defs": {
     "GlobalOrthographicScope": {
       "type": "object",

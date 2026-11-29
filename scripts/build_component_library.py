@@ -1,16 +1,16 @@
-"""Build the self-contained Strange Matter V4 type library from standalone schemas."""
+"""Build V4 standalone schemas and the validator bundle from compact JSONL types."""
 
 import argparse
 import json
-import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "Component_Schema" / "v4"
 TYPES = BASE / "Component_Types" / "StrangeMatter"
-OUTPUT = TYPES / "component-type-library.schema.json"
-JSONL_OUTPUT = TYPES / "component-type-library.jsonl"
+SOURCE = TYPES / "component-type-library.jsonl"
+BUNDLE = TYPES / "component-type-library.schema.json"
 ENVELOPE = BASE / "Header_Schema" / "component_v4.schema.json"
+ENVELOPE_REF = "../../../Header_Schema/component_v4.schema.json"
 
 
 def rewrite_refs(value, prefix, source):
@@ -47,67 +47,106 @@ def check_local_refs(document):
                         raise ValueError(f"Nonlocal generated reference: {item}")
                     target = document
                     for segment in item[2:].split("/"):
-                        segment = segment.replace("~1", "/").replace("~0", "~")
-                        target = target[segment]
+                        target = target[segment.replace("~1", "/").replace("~0", "~")]
                 else:
                     visit(item)
     visit(document)
 
 
-def build():
-    files = sorted(TYPES.rglob("*.schema.json"))
-    files = [path for path in files if path != OUTPUT]
-    definitions = {}
+def load_records():
     records = []
+    names = set()
+    paths = set()
+    for line_number, line in enumerate(SOURCE.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            raise ValueError(f"Blank JSONL line {line_number}")
+        record = json.loads(line)
+        name = record["ComponentType"]
+        path = (TYPES / record["SchemaPath"]).resolve()
+        if path != (TYPES / record["SchemaPath"]).absolute() or not path.is_relative_to(TYPES.resolve()):
+            raise ValueError(f"Unsafe SchemaPath on line {line_number}")
+        if path.name != name + ".schema.json" or path == BUNDLE.resolve():
+            raise ValueError(f"SchemaPath/name mismatch on line {line_number}")
+        if name in names or path in paths:
+            raise ValueError(f"Duplicate component type or path on line {line_number}")
+        header = record["Header"]
+        props = header["properties"]
+        if props.get("ComponentType", {}).get("const") != name:
+            raise ValueError(f"ComponentType const mismatch on line {line_number}")
+        if props.get("SchemaVersion", {}).get("const") != record["SchemaVersion"]:
+            raise ValueError(f"SchemaVersion const mismatch on line {line_number}")
+        names.add(name)
+        paths.add(path)
+        records.append((record, path))
+    if not records:
+        raise ValueError("No component types in JSONL library")
+    return records
+
+
+def expand_type(record):
+    schema = {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": record["ComponentType"],
+        "version": record["SchemaVersion"],
+        "description": record["Description"],
+        "allOf": [{"$ref": ENVELOPE_REF}] + record.get("AdditionalConstraints", []),
+        "type": "object",
+    }
+    if "Required" in record:
+        schema["required"] = record["Required"]
+    schema["properties"] = {"Instance": record["Header"]}
+    for source, target in (("Provenance", "Provenance"), ("Payload", "Payload")):
+        if source in record:
+            schema["properties"][target] = record[source]
+    if "Definitions" in record:
+        schema["$defs"] = record["Definitions"]
+    if record.get("Deprecated"):
+        schema["deprecated"] = True
+    return schema
+
+
+def build():
+    outputs = {}
+    definitions = {}
+    records = load_records()
     envelope = rewrite_refs(json.loads(ENVELOPE.read_text(encoding="utf-8")), "#/$defs/Envelope", ENVELOPE)
-    for path in files:
-        schema = json.loads(path.read_text(encoding="utf-8"))
-        name = schema.get("title")
-        if not name or name in definitions or path.name != name + ".schema.json":
-            raise ValueError(f"Duplicate or mismatched component type: {path}")
-        instance = schema.get("properties", {}).get("Instance", {}).get("properties", {})
-        if instance.get("ComponentType", {}).get("const") != name:
-            raise ValueError(f"ComponentType mismatch: {path}")
-        if instance.get("SchemaVersion", {}).get("const") != schema.get("version"):
-            raise ValueError(f"SchemaVersion mismatch: {path}")
-        definitions[name] = rewrite_refs(schema, "#/$defs/Types/" + name, path)
-        standalone = rewrite_refs(schema, "#", path)
-        standalone.setdefault("$defs", {})["Envelope"] = envelope
-        check_local_refs(standalone)
-        records.append({
-            "ComponentType": name,
-            "SchemaVersion": schema["version"],
-            "SourcePath": str(path.relative_to(ROOT)).replace("\\", "/"),
-            "SourceSHA256": hashlib.sha256(path.read_bytes()).hexdigest(),
-            "Schema": standalone,
-        })
+    for record, path in records:
+        schema = expand_type(record)
+        outputs[path] = (json.dumps(schema, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        definitions[record["ComponentType"]] = rewrite_refs(schema, "#/$defs/Types/" + record["ComponentType"], path)
     library = {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "Strange Matter V4 component type library",
-        "description": "Generated self-contained union of published Strange Matter component type schemas. Validate an instance against this library or address one type under #/$defs/Types. Edit the standalone type schemas and regenerate this file.",
+        "description": "Generated self-contained validator union of published and deprecated Strange Matter V4 component types. Edit component-type-library.jsonl and regenerate.",
         "oneOf": [{"$ref": "#/$defs/Types/" + name} for name in sorted(definitions)],
         "$defs": {"Envelope": envelope, "Types": definitions},
-        "x-sourceSchemas": [str(path.relative_to(ROOT)).replace("\\", "/") for path in files],
+        "x-sourceSchemas": [record["SchemaPath"] for record, _ in records],
     }
     check_local_refs(library)
-    bundle = (json.dumps(library, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-    jsonl = ("\n".join(json.dumps(record, ensure_ascii=False, separators=(",", ":")) for record in records) + "\n").encode("utf-8")
-    return bundle, jsonl
+    outputs[BUNDLE] = (json.dumps(library, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    return outputs
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Fail if the library differs from the source schemas")
+    parser.add_argument("--check", action="store_true", help="Fail if any generated schema differs from the JSONL source")
     args = parser.parse_args()
-    bundle, jsonl = build()
+    outputs = build()
+    actual = set(TYPES.rglob("*.schema.json"))
     if args.check:
-        if not OUTPUT.is_file() or OUTPUT.read_bytes() != bundle or not JSONL_OUTPUT.is_file() or JSONL_OUTPUT.read_bytes() != jsonl:
-            raise SystemExit("Component type library is stale; regenerate it")
-        print("Component type library and JSONL are current")
+        stale = [path for path, expected in outputs.items() if not path.is_file() or path.read_bytes() != expected]
+        extras = actual - set(outputs)
+        if stale or extras:
+            raise SystemExit(f"Generated schemas are stale or unlisted: {len(stale)} stale, {len(extras)} unlisted. Run the build and review extra files.")
+        print(f"{len(outputs) - 1} standalone schemas and the bundle are current")
     else:
-        OUTPUT.write_bytes(bundle)
-        JSONL_OUTPUT.write_bytes(jsonl)
-        print(f"Wrote {OUTPUT.relative_to(ROOT)} and {JSONL_OUTPUT.relative_to(ROOT)}")
+        extras = actual - set(outputs)
+        if extras:
+            raise SystemExit(f"Unlisted schema files must be reviewed: {sorted(str(path) for path in extras)}")
+        for path, data in outputs.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        print(f"Generated {len(outputs) - 1} standalone schemas and {BUNDLE.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 {
   "Instance": {
     "ComponentType": "StrangeMatter.Recording.Transcript",
+    "HeaderSchemaVersion": "4.4",
     "SchemaVersion": "1.2",
     "ComponentClassification": "timed structured transcript",
     "Status": "active",
@@ -17,10 +18,10 @@
     "Initiator": {
       "Kind": "agent",
       "HumanID": null,
-      "AgentID": "meeting-transcriber-01",
       "Authority": null,
       "DisplayName": null,
       "Email": null,
+      "AgentID": "meeting-transcriber-01",
       "Version": null
     },
     "Source": {
