@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.View.3D.DisplaySettings",
+  "version": "1.0",
+  "description": "Generic 3D view display settings, separately versioned from membership on the same view entity. One component-scope extends relation pins the exact StrangeMatter.Collection.View.3D.Membership version whose direct member paths the rules address. Rule values affect presentation, not source geometry or membership. Later rules override earlier properties for matching targets.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "Payload"
+  ],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "required": [
+        "Relations"
+      ],
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.View.3D.DisplaySettings"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
+        "ComponentClassification": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Specific 3D view display use, such as floor plan color rules or 3D shaded presentation."
+        },
+        "Relations": {
+          "type": "array",
+          "contains": {
+            "type": "object",
+            "required": [
+              "Scope",
+              "Kind"
+            ],
+            "properties": {
+              "Scope": {
+                "const": "component"
+              },
+              "Kind": {
+                "const": "extends"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1,
+          "description": "Exactly one component-scope extends relation pins the StrangeMatter.Collection.View.3D.Membership version used to resolve rule selectors. A consumer verifies the target type and shared view EntityGUID."
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.View.3D.DisplaySettings"
+            }
+          }
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": [
+        "Rules"
+      ],
+      "description": "Presentation rules for the exact pinned membership version. Empty Rules means the renderer uses its own defaults. Rules apply in array order, with later matching property values taking precedence.",
+      "properties": {
+        "Rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "Target",
+              "Style"
+            ],
+            "properties": {
+              "Target": {
+                "$ref": "#/$defs/Selector"
+              },
+              "Style": {
+                "$ref": "#/$defs/Style"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "Camera": {
+          "type": "object",
+          "required": [
+            "Projection",
+            "Position",
+            "Direction",
+            "Up"
+          ],
+          "description": "Optional camera in the global 3D data frame. A view with no Camera can use an external or consumer-selected camera; camera pose does not change membership.",
+          "properties": {
+            "Projection": {
+              "enum": [
+                "orthographic",
+                "perspective"
+              ]
+            },
+            "Position": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            },
+            "Direction": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            },
+            "Up": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            },
+            "VerticalFieldOfViewDegrees": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 180,
+              "description": "Used for perspective projection when supplied."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "Selector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "All"
+          ],
+          "properties": {
+            "All": {
+              "const": true
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "LayerKey"
+          ],
+          "properties": {
+            "LayerKey": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "LayerKey",
+            "MemberIndex"
+          ],
+          "properties": {
+            "LayerKey": {
+              "type": "string",
+              "minLength": 1
+            },
+            "MemberIndex": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "UnlayeredIndex"
+          ],
+          "properties": {
+            "UnlayeredIndex": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "description": "Selects all direct members, a whole display layer, one index within a layer array, or one index in UnlayeredMembers of the pinned membership version. No component IDs are duplicated in this payload."
+    },
+    "Style": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "Visible": {
+          "type": "boolean",
+          "description": "Whether matching view members are drawn."
+        },
+        "ColorRGB": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "description": "Linear RGB override in normalized 0-to-1 channels."
+        },
+        "Opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 is fully transparent and 1 is fully opaque."
+        },
+        "SurfaceMode": {
+          "enum": [
+            "solid",
+            "wireframe",
+            "points"
+          ],
+          "description": "Generic 3D rendering mode."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

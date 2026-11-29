@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Collection.View.2D.Membership",
+  "version": "1.0",
+  "description": "A tool-independent 2D view collection that saves the exact component versions displayed together. It can include direct representations, nested view collections, or other collection components. Its own Identity, display rules, scope, camera, and tool settings are separate components on the view entity. Referenced members carry no back-pointer.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "Payload"
+  ],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Collection.View.2D.Membership"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
+        "ComponentClassification": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Specific 2D view use and projection, such as floor plan orthographic, section orthographic, or drawing view. Dimension is fixed by ComponentType; classification gives the representation.",
+          "examples": [
+            "floor plan orthographic",
+            "ceiling plan orthographic",
+            "section orthographic",
+            "2D drawing view"
+          ]
+        },
+        "InheritsFrom": {
+          "const": null,
+          "description": "This collection defines no membership inheritance or merge semantics."
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": [
+        "Layers",
+        "UnlayeredMembers"
+      ],
+      "description": "Exact component versions displayed by this 2D view, grouped by collection-local display layers or held in UnlayeredMembers. The view entity’s own sibling components are not automatic members.",
+      "properties": {
+        "Layers": {
+          "type": "object",
+          "description": "Map from a FractionalIndex key to members at that display depth. Sort keys by ordinal lexicographic order: earlier keys are behind later keys. Multiple members may share a key; no order is implied among them.",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/Member"
+            }
+          }
+        },
+        "UnlayeredMembers": {
+          "type": "array",
+          "description": "Members without an authored display layer, such as 3D content whose visibility is resolved by depth. No stacking order is implied for this group.",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Member"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "Member": {
+      "type": "object",
+      "required": [
+        "EntityGUID",
+        "ComponentGUID",
+        "ComponentVersionGUID"
+      ],
+      "properties": {
+        "EntityGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        },
+        "ComponentGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        },
+        "ComponentVersionGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        },
+        "Role": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional meaning of this exact component within this view, such as projected geometry or linked collection."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

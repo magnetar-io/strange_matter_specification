@@ -1,0 +1,3496 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Strange Matter V4 component type library",
+  "description": "Generated self-contained union of published Strange Matter component type schemas. Validate an instance against this library or address one type under #/$defs/Types. Edit the standalone type schemas and regenerate this file.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Agent.Description"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Collection.File.Membership"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Collection.Hierarchy.Membership"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Collection.Series.Membership"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Collection.Sheet.Membership"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Collection.View.2D.Membership"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Collection.View.3D.Membership"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Collection.View.Membership"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Document.Source"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Entity.Classification"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Entity.Identity"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Geometry.Placement"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Instruction"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Recording.Audio"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Recording.CaptureJournal"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Recording.DiagnosticLog"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Recording.EventStream"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Recording.Session"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Recording.Transcript"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Recording.TranscriptProvenance"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Recording.Video"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Sheet.PageGeometry"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Spatial.Context"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.View.2D.DisplaySettings"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.View.3D.DisplaySettings"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.View.GeometricScope"
+    }
+  ],
+  "$defs": {
+    "Envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Strange Matter component envelope, V4",
+      "version": "4.3",
+      "date": "2026-11-28",
+      "description": "Three-part component envelope. Instance contains the facts needed to identify and select a component, Provenance separates the human or agent initiator, source kind and optional tool identity, source resource and project context, and Payload contains type-owned data. A separate StrangeMatter.Document.Source component describes where entity or component information came from and records local context within the source resource. A collection's Payload lists the exact component versions it covers; covered components do not carry collection-membership back-pointers. An entity may separately declare a structural sub_entity_of relation to a parent entity.",
+      "type": "object",
+      "required": [
+        "Instance"
+      ],
+      "properties": {
+        "Instance": {
+          "$ref": "#/$defs/Envelope/$defs/Instance"
+        },
+        "Provenance": {
+          "$ref": "#/$defs/Envelope/$defs/Provenance"
+        },
+        "Payload": {
+          "description": "The component type or producing app defines the value, URI, or encoded binary representation. Except for collection membership payloads, entity and component references belong in Instance.Relations or InheritsFrom, not here. Omit this member when the API returns only the component's identifying information."
+        }
+      },
+      "additionalProperties": false,
+      "$defs": {
+        "UUIDv7": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "Instance": {
+          "type": "object",
+          "description": "Universal component identity, type, classification, lifecycle, format, and structural references. This object is sufficient to select the component without opening Payload or fetching Provenance. Human-facing entity values such as name and number belong in the entity's first StrangeMatter.Entity.Identity component Payload.",
+          "required": [
+            "ComponentType",
+            "SchemaVersion",
+            "ComponentClassification",
+            "Status",
+            "EntityGUID",
+            "ComponentGUID",
+            "ComponentVersionGUID",
+            "PayloadDataType"
+          ],
+          "properties": {
+            "ComponentType": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Publisher-qualified reusable component contract and use. Name the data representation and append a use segment, rather than naming the kind of entity the component describes. StrangeMatter.Collection.Hierarchy.Membership is a collection used as a hierarchy. IFC.BRep.Instance and IFC.BRep.Typical share the IFC.BRep representation contract; their final segments distinguish an instance from a definition intended for repeated use, whether the geometry describes a wall, door, or another entity. A type schema fixes its complete ComponentType value with const. ComponentClassification identifies this component's specific use or representation for header-first selection. The use segment states the component's intended role; an actual source-component link uses InheritsFrom.",
+              "examples": [
+                "StrangeMatter.Collection.Hierarchy.Membership",
+                "IFC.BRep.Instance",
+                "IFC.BRep.Typical"
+              ]
+            },
+            "SchemaVersion": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+$"
+            },
+            "ComponentClassification": {
+              "$ref": "#/$defs/Envelope/$defs/ComponentClassification"
+            },
+            "Status": {
+              "description": "State of this component version's data. requested means data has been requested and awaits production or fulfillment. A newer version records supersession in its Relations; an older immutable version need not be rewritten. Status does not describe the schema's state.",
+              "enum": [
+                "requested",
+                "draft",
+                "active",
+                "pending_review",
+                "approved",
+                "issued",
+                "superseded",
+                "expired",
+                "archived",
+                "deprecated"
+              ]
+            },
+            "EntityGUID": {
+              "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+            },
+            "ComponentGUID": {
+              "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+            },
+            "ComponentVersionGUID": {
+              "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+            },
+            "PayloadDataType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "Date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "ForeignIDs": {
+              "type": "object",
+              "description": "External identifiers specific to this component or its representation. Entity-level external identifiers may also be recorded by the Identity component.",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "Relations": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Envelope/$defs/Relations"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "InheritsFrom": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Envelope/$defs/InheritsFrom"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "InheritsFrom": {
+          "type": "object",
+          "description": "A version-pinned component-to-component source. The inheriting type schema declares which source ComponentType values share a compatible payload contract. It may allow the exact type or compatible use variants, such as IFC.BRep.Instance and IFC.BRep.Typical; a shared prefix alone does not establish compatibility. A resolver verifies the target's actual type and version and rejects self-reference or cycles. The component type defines how inherited values combine with this component's Payload.",
+          "required": [
+            "ComponentType",
+            "ComponentGUID",
+            "ComponentVersionGUID"
+          ],
+          "properties": {
+            "ComponentType": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Complete type name declared by the referenced source component. The inheriting type schema constrains this to its compatible source types; the resolver checks the actual target."
+            },
+            "ComponentGUID": {
+              "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+            },
+            "ComponentVersionGUID": {
+              "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+            }
+          },
+          "additionalProperties": false
+        },
+        "Relations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Typed links from this component to an entity or exact component version. Scope selects the target identity level; Kind states the relation. extends adds information to another entity or exact component version; supersedes replaces an entity or component version; sub_entity_of links a child entity to its parent; spatial_context identifies a spatial context entity. A type schema may constrain optional Qualifier data for a relation. A component on an entity already describes that entity through its own EntityGUID, so it does not need a self-extends link. Publishers may define further kinds, but consumers must not infer behavior from an unknown kind. Relations do not define payload inheritance or collection membership.",
+          "items": {
+            "type": "object",
+            "required": [
+              "Scope",
+              "Kind",
+              "Target"
+            ],
+            "properties": {
+              "Scope": {
+                "enum": [
+                  "entity",
+                  "component"
+                ],
+                "description": "Choose whether Target identifies a whole entity or one exact component version."
+              },
+              "Kind": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Relation meaning. V4 currently defines extends, supersedes, sub_entity_of, and spatial_context. Other values require an explicit published meaning; consumers preserve but do not execute unknown kinds.",
+                "examples": [
+                  "extends",
+                  "supersedes",
+                  "sub_entity_of",
+                  "spatial_context"
+                ]
+              },
+              "Target": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "EntityGUID"
+                    ],
+                    "properties": {
+                      "EntityGUID": {
+                        "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "ComponentGUID",
+                      "ComponentVersionGUID"
+                    ],
+                    "properties": {
+                      "ComponentGUID": {
+                        "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+                      },
+                      "ComponentVersionGUID": {
+                        "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "Qualifier": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "Optional type-defined facts about this relation, such as spatial path and order. The owning type schema constrains its shape; do not repeat target IDs here."
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "Scope": {
+                      "const": "entity"
+                    }
+                  },
+                  "required": [
+                    "Scope"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "Target": {
+                      "required": [
+                        "EntityGUID"
+                      ]
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "Target": {
+                      "required": [
+                        "ComponentGUID",
+                        "ComponentVersionGUID"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "Kind": {
+                      "const": "sub_entity_of"
+                    }
+                  },
+                  "required": [
+                    "Kind"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "Scope": {
+                      "const": "entity"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "Kind": {
+                      "const": "spatial_context"
+                    }
+                  },
+                  "required": [
+                    "Kind"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "Scope": {
+                      "const": "entity"
+                    }
+                  }
+                }
+              }
+            ],
+            "additionalProperties": false
+          }
+        },
+        "Provenance": {
+          "type": "object",
+          "description": "Optional separately retrievable origin, source resource, and project context for this component. Initiator identifies the human or agent that caused its creation; Source identifies whether the source is a tool, document, data source, or URI and may identify a tool when applicable; Context identifies the source URI/path or document and project. Full examples show every optional field with null when unknown or inapplicable. A separate StrangeMatter.Document.Source component can describe the source and local context of an entity or exact component version. A collection type may explicitly share selected context facts with components listed in its Payload; coverage alone does not transfer its initiator or source identity to members.",
+          "properties": {
+            "Initiator": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Envelope/$defs/Initiator"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "Source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Envelope/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "Context": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Envelope/$defs/Context"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "Initiator": {
+          "description": "The human or agent that initiated creation of this component. HumanID and AgentID are opaque nonempty identifiers; this schema does not prescribe who assigns them. Authority, when present, scopes an identifier. A human email, when present, is contact information rather than the required identity.",
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "Kind",
+                "HumanID"
+              ],
+              "properties": {
+                "Kind": {
+                  "const": "human"
+                },
+                "HumanID": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "Authority": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "DisplayName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "email"
+                },
+                "AgentID": {
+                  "type": "null"
+                },
+                "Version": {
+                  "type": "null"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "Kind",
+                "AgentID"
+              ],
+              "properties": {
+                "Kind": {
+                  "const": "agent"
+                },
+                "AgentID": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "Authority": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "DisplayName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Version": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "HumanID": {
+                  "type": "null"
+                },
+                "Email": {
+                  "type": "null"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "description": "Complete-example placeholder when the initiator is unknown; every field is explicit but carries no actor claim.",
+              "required": [
+                "Kind"
+              ],
+              "properties": {
+                "Kind": {
+                  "type": "null"
+                },
+                "HumanID": {
+                  "type": "null"
+                },
+                "AgentID": {
+                  "type": "null"
+                },
+                "Authority": {
+                  "type": "null"
+                },
+                "DisplayName": {
+                  "type": "null"
+                },
+                "Email": {
+                  "type": "null"
+                },
+                "Version": {
+                  "type": "null"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "Source": {
+          "description": "The kind of resource or process from which this component's data came. Kind is required and non-null when a source is known; ToolID is optional and meaningful only for a tool source. A document, data source, or URI can be identified by Provenance.Context without inventing a tool ID. A null-filled object makes unknown source fields visible in full examples without making a source claim.",
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "Kind"
+              ],
+              "properties": {
+                "Kind": {
+                  "const": "tool"
+                },
+                "ToolID": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "Authority": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "Version": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "RunID": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "Kind"
+              ],
+              "properties": {
+                "Kind": {
+                  "const": "document"
+                },
+                "ToolID": {
+                  "type": "null"
+                },
+                "Authority": {
+                  "type": "null"
+                },
+                "Version": {
+                  "type": "null"
+                },
+                "RunID": {
+                  "type": "null"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "Kind"
+              ],
+              "properties": {
+                "Kind": {
+                  "const": "data_source"
+                },
+                "ToolID": {
+                  "type": "null"
+                },
+                "Authority": {
+                  "type": "null"
+                },
+                "Version": {
+                  "type": "null"
+                },
+                "RunID": {
+                  "type": "null"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "Kind"
+              ],
+              "properties": {
+                "Kind": {
+                  "const": "uri"
+                },
+                "ToolID": {
+                  "type": "null"
+                },
+                "Authority": {
+                  "type": "null"
+                },
+                "Version": {
+                  "type": "null"
+                },
+                "RunID": {
+                  "type": "null"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "description": "Complete-example placeholder for an unknown source.",
+              "required": [
+                "Kind"
+              ],
+              "properties": {
+                "Kind": {
+                  "type": "null"
+                },
+                "ToolID": {
+                  "type": "null"
+                },
+                "Authority": {
+                  "type": "null"
+                },
+                "Version": {
+                  "type": "null"
+                },
+                "RunID": {
+                  "type": "null"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "Context": {
+          "type": "object",
+          "description": "Source resource and project context retrievable directly for a component or through a collection that covers it. Path, Document.Name, or DataSource identifies the source resource; local page, cell, region, and position can be described by a separate StrangeMatter.Document.Source component.",
+          "properties": {
+            "Path": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri-reference"
+            },
+            "Document": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "Name"
+              ],
+              "properties": {
+                "Name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "DataSource": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "ProjectName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ProjectNumber": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "Alias1": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "Alias2": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "Alias3": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "ComponentClassification": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Specific use or representation of this component data, such as room boundary geometry or floor plan orthographic. This label is discoverable without reading Payload. Classify the entity with a separate StrangeMatter.Entity.Classification component on the same EntityGUID."
+        }
+      }
+    },
+    "Types": {
+      "StrangeMatter.Agent.Description": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Agent.Description",
+        "version": "1.2",
+        "description": "Optional agent-facing explanation of one or more entities or exact component versions. This independent component explicitly extends its subjects; including or excluding it from a transfer does not change them. Its payload is Markdown text, not a reference list. If the targets span unrelated entities, first establish a separate description entity with Identity.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "required": [
+              "Relations"
+            ],
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Agent.Description"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "const": "text/markdown"
+              },
+              "Relations": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "Kind",
+                    "Scope",
+                    "Target"
+                  ],
+                  "properties": {
+                    "Kind": {
+                      "const": "extends"
+                    }
+                  }
+                },
+                "minContains": 1
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Agent.Description"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "const": "agent description"
+              }
+            }
+          },
+          "Payload": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "StrangeMatter.Collection.File.Membership": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Collection.File.Membership",
+        "version": "1.0",
+        "description": "A tool-independent manifest of all component versions emitted for one source file under a declared export contract. The file collection entity starts with Identity; Provenance.Context identifies the source resource. Members do not point back to the file collection. Completeness means complete for the named export contract, not a byte-for-byte representation of the original file.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Collection.File.Membership"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Source file kind and exported use, such as Revit model file export or PDF document export."
+              },
+              "InheritsFrom": {
+                "const": null,
+                "description": "This manifest defines no membership inheritance or merge semantics."
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "CoverageContract",
+              "Members"
+            ],
+            "description": "A complete manifest of component versions produced from the one file under CoverageContract. It excludes the wrapper file collection's own Identity and manifest components. A file may have no exportable members under a contract, represented by an empty Members array.",
+            "properties": {
+              "CoverageContract": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Publisher-defined export contract and revision that state what source content must be represented for this manifest to be complete."
+              },
+              "Members": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/Types/StrangeMatter.Collection.File.Membership/$defs/Member"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "$defs": {
+          "Member": {
+            "type": "object",
+            "required": [
+              "EntityGUID",
+              "ComponentGUID",
+              "ComponentVersionGUID"
+            ],
+            "properties": {
+              "EntityGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "ComponentGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "ComponentVersionGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.Collection.Hierarchy.Membership": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Collection.Hierarchy.Membership",
+        "version": "1.2",
+        "description": "An ordered parent-child collection. A building program is one use, identified by component classification. Each entry references an exact component version, optionally names a parent entry, and stores its order key in this collection payload rather than on the referenced component.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Collection.Hierarchy.Membership"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Collection.Hierarchy.Membership"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "Entries"
+            ],
+            "properties": {
+              "Entries": {
+                "type": "array",
+                "description": "Hierarchy entries. FractionalIndex orders siblings under the same Parent; it does not order unrelated components globally. A resolver must check that parents are present, references exist, keys are unique among siblings, and the graph is acyclic.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "Member",
+                    "FractionalIndex"
+                  ],
+                  "properties": {
+                    "Member": {
+                      "$ref": "#/$defs/Types/StrangeMatter.Collection.Hierarchy.Membership/$defs/ComponentVersionReference"
+                    },
+                    "Parent": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/Types/StrangeMatter.Collection.Hierarchy.Membership/$defs/ComponentVersionReference"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "FractionalIndex": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "$defs": {
+          "ComponentVersionReference": {
+            "type": "object",
+            "required": [
+              "ComponentGUID",
+              "ComponentVersionGUID"
+            ],
+            "properties": {
+              "ComponentGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "ComponentVersionGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.Collection.Series.Membership": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Collection.Series.Membership",
+        "version": "1.2",
+        "description": "A named series collection whose Payload is an array of exact component-version references. Its entity name belongs in a separate Identity component. Its Provenance.Context may state source-resource or project context shared with listed versions; Provenance.Initiator and Provenance.Source describe the series collection's own origin. Local page, cell, and position values belong in separate Document.Source components.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Collection.Series.Membership"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Collection.Series.Membership"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Name the kind of series; use 'meeting series' for a meeting collection. Other series kinds may use this reusable type.",
+                "examples": [
+                  "meeting series"
+                ]
+              }
+            }
+          },
+          "Payload": {
+            "type": "array",
+            "description": "The collection's members. An empty array means the loaded collection currently covers no component versions; an omitted Payload means the membership was not included in this response. A loader may populate its in-memory list from persisted collection data.",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "required": [
+                "ComponentGUID",
+                "ComponentVersionGUID"
+              ],
+              "properties": {
+                "ComponentGUID": {
+                  "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+                },
+                "ComponentVersionGUID": {
+                  "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+                },
+                "MemberLabel": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Optional label for this member within the collection, such as Meeting 2."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "Payload"
+        ]
+      },
+      "StrangeMatter.Collection.Sheet.Membership": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Collection.Sheet.Membership",
+        "version": "1.1",
+        "description": "A tool-independent sheet composition. The sheet entity has its own Identity and PageGeometry components. This collection directly selects placed views, sheet annotations, and a title block, without flattening the contents of its view collections. Each direct member has a collection-local display layer. Referenced components do not point back to the sheet.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Collection.Sheet.Membership"
+              },
+              "SchemaVersion": {
+                "const": "1.1"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The sheet's specific use, such as architectural drawing sheet or presentation sheet."
+              },
+              "InheritsFrom": {
+                "const": null,
+                "description": "This collection defines no membership inheritance or merge semantics."
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "Layers"
+            ],
+            "description": "Sheet members grouped by collection-local display layer. An empty Layers object is a loaded sheet with no placed members. Page bounds and coordinate system belong in the sheet's PageGeometry component.",
+            "properties": {
+              "Layers": {
+                "type": "object",
+                "description": "Map from a FractionalIndex key to placed members. Sort keys by ordinal lexicographic order: earlier keys are behind later keys. Members at one key share a display depth; no order is implied among them.",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "additionalProperties": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/$defs/Types/StrangeMatter.Collection.Sheet.Membership/$defs/PlacedMember"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "$defs": {
+          "PlacedMember": {
+            "type": "object",
+            "required": [
+              "EntityGUID",
+              "ComponentGUID",
+              "ComponentVersionGUID",
+              "Role",
+              "Placement"
+            ],
+            "properties": {
+              "EntityGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "ComponentGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "ComponentVersionGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "Role": {
+                "enum": [
+                  "view",
+                  "sheet_annotation",
+                  "title_block"
+                ],
+                "description": "Direct sheet member role. A view selects an exact Collection.View.2D.Membership or Collection.View.3D.Membership version; the view’s contents remain nested, not direct Sheet members."
+              },
+              "Placement": {
+                "type": "object",
+                "required": [
+                  "Position"
+                ],
+                "description": "Placement in the sheet PageGeometry coordinate system and units. Position is the chosen anchor point for this member; the producer must document the anchor convention. Rotation is counterclockwise in degrees.",
+                "properties": {
+                  "Position": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "RotationDegrees": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.Collection.View.2D.Membership": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Collection.View.2D.Membership",
+        "version": "1.0",
+        "description": "A tool-independent 2D view collection that saves the exact component versions displayed together. It can include direct representations, nested view collections, or other collection components. Its own Identity, display rules, scope, camera, and tool settings are separate components on the view entity. Referenced members carry no back-pointer.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Collection.View.2D.Membership"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Specific 2D view use and projection, such as floor plan orthographic, section orthographic, or drawing view. Dimension is fixed by ComponentType; classification gives the representation.",
+                "examples": [
+                  "floor plan orthographic",
+                  "ceiling plan orthographic",
+                  "section orthographic",
+                  "2D drawing view"
+                ]
+              },
+              "InheritsFrom": {
+                "const": null,
+                "description": "This collection defines no membership inheritance or merge semantics."
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "Layers",
+              "UnlayeredMembers"
+            ],
+            "description": "Exact component versions displayed by this 2D view, grouped by collection-local display layers or held in UnlayeredMembers. The view entity’s own sibling components are not automatic members.",
+            "properties": {
+              "Layers": {
+                "type": "object",
+                "description": "Map from a FractionalIndex key to members at that display depth. Sort keys by ordinal lexicographic order: earlier keys are behind later keys. Multiple members may share a key; no order is implied among them.",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "additionalProperties": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/$defs/Types/StrangeMatter.Collection.View.2D.Membership/$defs/Member"
+                  }
+                }
+              },
+              "UnlayeredMembers": {
+                "type": "array",
+                "description": "Members without an authored display layer, such as 3D content whose visibility is resolved by depth. No stacking order is implied for this group.",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/Types/StrangeMatter.Collection.View.2D.Membership/$defs/Member"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "$defs": {
+          "Member": {
+            "type": "object",
+            "required": [
+              "EntityGUID",
+              "ComponentGUID",
+              "ComponentVersionGUID"
+            ],
+            "properties": {
+              "EntityGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "ComponentGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "ComponentVersionGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "Role": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Optional meaning of this exact component within this view, such as projected geometry or linked collection."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.Collection.View.3D.Membership": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Collection.View.3D.Membership",
+        "version": "1.0",
+        "description": "A tool-independent 3D view collection that saves the exact component versions displayed together. It can include direct representations, nested view collections, or other collection components. Its own Identity, display rules, scope, camera, and tool settings are separate components on the view entity. Referenced members carry no back-pointer.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Collection.View.3D.Membership"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Specific 3D view use and projection, such as 3D orthographic or 3D perspective camera. Dimension is fixed by ComponentType; classification gives the representation.",
+                "examples": [
+                  "3D orthographic",
+                  "3D perspective camera"
+                ]
+              },
+              "InheritsFrom": {
+                "const": null,
+                "description": "This collection defines no membership inheritance or merge semantics."
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "Layers",
+              "UnlayeredMembers"
+            ],
+            "description": "Exact component versions displayed by this 3D view, grouped by collection-local display layers or held in UnlayeredMembers. The view entity’s own sibling components are not automatic members.",
+            "properties": {
+              "Layers": {
+                "type": "object",
+                "description": "Map from a FractionalIndex key to members at that display depth. Sort keys by ordinal lexicographic order: earlier keys are behind later keys. Multiple members may share a key; no order is implied among them.",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "additionalProperties": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/$defs/Types/StrangeMatter.Collection.View.3D.Membership/$defs/Member"
+                  }
+                }
+              },
+              "UnlayeredMembers": {
+                "type": "array",
+                "description": "Members without an authored display layer, such as 3D content whose visibility is resolved by depth. No stacking order is implied for this group.",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/Types/StrangeMatter.Collection.View.3D.Membership/$defs/Member"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "$defs": {
+          "Member": {
+            "type": "object",
+            "required": [
+              "EntityGUID",
+              "ComponentGUID",
+              "ComponentVersionGUID"
+            ],
+            "properties": {
+              "EntityGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "ComponentGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "ComponentVersionGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "Role": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Optional meaning of this exact component within this view, such as projected geometry or linked collection."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.Collection.View.Membership": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Collection.View.Membership",
+        "version": "1.1",
+        "description": "Deprecated historical generic view membership type. New view producers must use StrangeMatter.Collection.View.2D.Membership or StrangeMatter.Collection.View.3D.Membership. Retained so stored V4 instances of this type remain readable and validatable. A tool-independent view collection. The view entity starts with StrangeMatter.Entity.Identity and can have geometry, settings, and output components of its own. This collection component lists exact versions of other components used by the view, including view-specific representations of model elements or another collection's membership component. Members do not point back to the view.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Collection.View.Membership"
+              },
+              "SchemaVersion": {
+                "const": "1.1"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Full view representation, including kind and projection, discoverable without opening Payload. The vocabulary is open to any producing tool.",
+                "examples": [
+                  "floor plan orthographic",
+                  "section orthographic",
+                  "3D orthographic",
+                  "3D perspective camera"
+                ]
+              },
+              "InheritsFrom": {
+                "const": null,
+                "description": "This collection defines no membership inheritance or merge semantics."
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "Layers",
+              "UnlayeredMembers"
+            ],
+            "description": "Exact component versions used by the view, grouped by collection-local display layer. An empty Layers object and empty UnlayeredMembers array mean a loaded view with no selected members. The view's own descriptive components are not automatic members.",
+            "properties": {
+              "Layers": {
+                "type": "object",
+                "description": "Map from a FractionalIndex key to members at that display depth. Sort keys by ordinal lexicographic order: earlier keys are behind later keys. Multiple members may share a key; no order is implied among them.",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "additionalProperties": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/$defs/Types/StrangeMatter.Collection.View.Membership/$defs/Member"
+                  }
+                }
+              },
+              "UnlayeredMembers": {
+                "type": "array",
+                "description": "Members without an authored display layer, such as 3D content whose visibility is resolved by depth. No stacking order is implied for this group.",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/Types/StrangeMatter.Collection.View.Membership/$defs/Member"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "$defs": {
+          "Member": {
+            "type": "object",
+            "required": [
+              "EntityGUID",
+              "ComponentGUID",
+              "ComponentVersionGUID"
+            ],
+            "properties": {
+              "EntityGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "ComponentGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "ComponentVersionGUID": {
+                "$ref": "#/$defs/Envelope/$defs/UUIDv7"
+              },
+              "Role": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Optional meaning of this exact component within this view, such as projected geometry or linked collection."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "deprecated": true
+      },
+      "StrangeMatter.Document.Source": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Document.Source",
+        "version": "1.2",
+        "description": "The document or other source resource from which information about an entity or one exact component version came. This component shares the subject's EntityGUID. With no extends relation it describes the entity; one component-scope extends relation may narrow it to an exact component version. Provenance.Context identifies the source Path, Document.Name, or DataSource, and Payload contains only local context or position within that source.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Provenance",
+          "Payload"
+        ],
+        "properties": {
+          "Provenance": {
+            "type": "object",
+            "required": [
+              "Context"
+            ],
+            "properties": {
+              "Context": {
+                "type": "object",
+                "anyOf": [
+                  {
+                    "required": [
+                      "Path"
+                    ],
+                    "properties": {
+                      "Path": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "required": [
+                      "Document"
+                    ],
+                    "properties": {
+                      "Document": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  {
+                    "required": [
+                      "DataSource"
+                    ],
+                    "properties": {
+                      "DataSource": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Document.Source"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "Relations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "Kind"
+                  ],
+                  "properties": {
+                    "Kind": {
+                      "const": "extends"
+                    }
+                  }
+                },
+                "minContains": 0,
+                "maxContains": 1,
+                "items": {
+                  "not": {
+                    "properties": {
+                      "Kind": {
+                        "const": "locates"
+                      }
+                    },
+                    "required": [
+                      "Kind"
+                    ]
+                  },
+                  "if": {
+                    "properties": {
+                      "Kind": {
+                        "const": "extends"
+                      }
+                    },
+                    "required": [
+                      "Kind"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "Scope": {
+                        "const": "component"
+                      }
+                    }
+                  }
+                }
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Document.Source"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "const": "document source"
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "minProperties": 1,
+            "anyOf": [
+              {
+                "required": [
+                  "LocalContext"
+                ]
+              },
+              {
+                "required": [
+                  "PositionReference"
+                ],
+                "properties": {
+                  "PositionReference": {
+                    "type": "string"
+                  }
+                }
+              }
+            ],
+            "description": "Only the local context or position within the source identified by this component's Provenance.Context. Without an extends relation it describes the entity named by Instance.EntityGUID; with one component-scope extends relation it adds source context to that exact component version. A resolver checks that the component target belongs to this component's entity.",
+            "properties": {
+              "LocalContext": {
+                "type": "object",
+                "required": [
+                  "Kind",
+                  "Reference"
+                ],
+                "properties": {
+                  "Kind": {
+                    "enum": [
+                      "document",
+                      "page",
+                      "sheet",
+                      "cell",
+                      "tab",
+                      "layer",
+                      "category"
+                    ]
+                  },
+                  "Reference": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "PositionReference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.Sheet.PageGeometry": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Sheet.PageGeometry",
+        "version": "1.0",
+        "description": "The page coordinate space and bounds of a sheet. It describes the sheet's canvas, not a view's geometric scope or the placement of an individual view on the sheet. Publish it on the sheet entity established by Identity.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Sheet.PageGeometry"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "ComponentClassification": {
+                "const": "sheet page geometry"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "InheritsFrom": {
+                "const": null,
+                "description": "This first page-geometry contract defines no inheritance merge."
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "PageBounds",
+              "CoordinateSystem",
+              "Units"
+            ],
+            "description": "Sheet page bounds and coordinate interpretation. Minimum and maximum coordinates must be ordered; a consumer checks that relationship because JSON Schema does not express it here.",
+            "properties": {
+              "PageBounds": {
+                "$ref": "#/$defs/Types/StrangeMatter.Sheet.PageGeometry/$defs/Bounds2D"
+              },
+              "PrintableBounds": {
+                "$ref": "#/$defs/Types/StrangeMatter.Sheet.PageGeometry/$defs/Bounds2D"
+              },
+              "CoordinateSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "Units": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "$defs": {
+          "Bounds2D": {
+            "type": "object",
+            "required": [
+              "Minimum",
+              "Maximum"
+            ],
+            "properties": {
+              "Minimum": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "Maximum": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.Geometry.Placement": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Geometry.Placement",
+        "version": "1.0",
+        "description": "A 3D placement of one exact reusable element-geometry representation component version. Globally positioned view scope is defined directly by View.GeometricScope instead. Geometry is authored in local coordinates around its origin; this separate component maps that local frame into a named 3D target coordinate system with a 4-by-4 homogeneous matrix. Use a component-scope extends relation to pin the representation being placed. Several placements of one representation can coexist without changing its geometry.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Geometry.Placement"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What reusable element geometry this places, such as 2D curve placement, projected graphics placement, or solid placement. The exact target version is in Relations."
+              },
+              "Relations": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "Scope",
+                    "Kind"
+                  ],
+                  "properties": {
+                    "Scope": {
+                      "const": "component"
+                    },
+                    "Kind": {
+                      "const": "extends"
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1,
+                "description": "Exactly one component-scope extends relation identifies the geometric representation version positioned by this matrix. Other relations, such as supersedes, may also occur."
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Geometry.Placement"
+                  }
+                },
+                "description": "An optional compatible placement source. The producer must define composition before executing inheritance."
+              }
+            },
+            "required": [
+              "Relations"
+            ]
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "Matrix",
+              "CoordinateSystem",
+              "Units"
+            ],
+            "description": "A row-major 4-by-4 affine matrix applied to column vectors [x,y,z,1] in the referenced geometry local frame. The last row is [0,0,0,1]. Translation is expressed in Units of the target CoordinateSystem. Scale, reflection, and shear may be represented even if a source tool cannot author them. A resolver checks invertibility and the coordinate/unit mapping.",
+            "properties": {
+              "Matrix": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "description": "Rows 0–2 contain the 3D linear transform and translation in column 3; row 3 is [0,0,0,1].",
+                "prefixItems": [
+                  {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "const": 0
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "const": 1
+                      }
+                    ],
+                    "minItems": 4,
+                    "maxItems": 4
+                  }
+                ]
+              },
+              "CoordinateSystem": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The 3D destination coordinate reference or frame."
+              },
+              "Units": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Units of destination coordinates and matrix translation."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.Entity.Classification": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Entity.Classification",
+        "version": "1.1",
+        "description": "Classifies an entity independently of its name and independently of how any one component's data is used. Publish on the entity established by an Identity component. Multiple classification components can express different systems or classifications without changing sibling components.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Entity.Classification"
+              },
+              "SchemaVersion": {
+                "const": "1.1"
+              },
+              "ComponentClassification": {
+                "const": "entity classification"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Entity.Classification"
+                  }
+                }
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "Value"
+            ],
+            "properties": {
+              "Scheme": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "description": "Optional classification system or authority, such as IFC. Null when the value is a local label."
+              },
+              "Value": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Classification of the entity, such as door, room, or IfcWall."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.Entity.Identity": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Entity.Identity",
+        "version": "1.2",
+        "description": "The first component created for a new entity. Its Instance establishes the entity and component identities; its Payload carries human-facing name, number, aliases, external IDs, and initial specialty attributes. A separate StrangeMatter.Entity.Classification component states the entity kind. Other components reuse the EntityGUID without repeating these values.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Entity.Identity"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Entity.Identity"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "const": "entity identity"
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "minProperties": 1,
+            "description": "Initial human-facing identity information. Specialty attributes can be added in Attributes without changing the universal component header.",
+            "anyOf": [
+              {
+                "required": [
+                  "Name"
+                ],
+                "properties": {
+                  "Name": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "Number"
+                ],
+                "properties": {
+                  "Number": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "DisplayName"
+                ],
+                "properties": {
+                  "DisplayName": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "Aliases"
+                ],
+                "properties": {
+                  "Aliases": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "required": [
+                  "ForeignIDs"
+                ],
+                "properties": {
+                  "ForeignIDs": {
+                    "minProperties": 1
+                  }
+                }
+              },
+              {
+                "required": [
+                  "Attributes"
+                ],
+                "properties": {
+                  "Attributes": {
+                    "minProperties": 1
+                  }
+                }
+              }
+            ],
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Number": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "DisplayName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "ForeignIDs": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "Attributes": {
+                "type": "object",
+                "description": "Open, type-specific starting values for this entity. Define a dedicated component type when these values become an independent reusable data contract."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.Instruction": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Instruction",
+        "version": "1.1",
+        "description": "An independently versioned request for work on an entity or exact component version. Instance.Status describes this instruction component's data; Payload.Status tracks execution of the requested work. The payload carries the intended recipient's kind and identity context, distinct from Provenance.Initiator (who caused this component to be created) and Provenance.Source (the tool or resource that produced it). No recipient field is added to the universal header.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Instruction"
+              },
+              "SchemaVersion": {
+                "const": "1.1"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Instruction"
+                  }
+                }
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "description": "Work to perform, its owner and progress, and the returned outcome. Topics and issues are text labels or descriptions; links to issue entities or exact data versions belong in Instance.Relations.",
+            "required": [
+              "Instruction",
+              "AssignedTo",
+              "Status"
+            ],
+            "properties": {
+              "Topics": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "Issues": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "Instruction": {
+                "type": "string",
+                "minLength": 1
+              },
+              "AssignedTo": {
+                "description": "The intended recipient, not the initiator or producing source. ID is an opaque identifier supplied by the producer's chosen authority; the schema does not prescribe its issuer. Person, agent, company, and tool recipients can be distinguished without opening another component.",
+                "type": "object",
+                "required": [
+                  "Kind",
+                  "ID"
+                ],
+                "properties": {
+                  "Kind": {
+                    "enum": [
+                      "person",
+                      "agent",
+                      "company",
+                      "tool"
+                    ]
+                  },
+                  "ID": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "Authority": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "DisplayName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "Organization": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Optional organization or company affiliation of a person or agent; for a company recipient, the company name may be repeated here for display."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "Status": {
+                "enum": [
+                  "requested",
+                  "assigned",
+                  "in_progress",
+                  "blocked",
+                  "completed",
+                  "failed",
+                  "cancelled"
+                ]
+              },
+              "Priority": {
+                "enum": [
+                  "low",
+                  "normal",
+                  "high",
+                  "urgent",
+                  null
+                ]
+              },
+              "DueAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "CompletedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "Result": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.Recording.Audio": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Recording.Audio",
+        "version": "1.2",
+        "description": "An independently addressable recording audio track. Classification identifies microphone or system audio; PayloadDataType identifies the media format. Payload structure belongs to the producing app.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Recording.Audio"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "enum": [
+                  "audio/wav",
+                  "audio/mp4"
+                ]
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Recording.Audio"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "enum": [
+                  "microphone audio",
+                  "system audio"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "StrangeMatter.Recording.CaptureJournal": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Recording.CaptureJournal",
+        "version": "1.2",
+        "description": "Capture progress, segments, and recorder state. Payload structure belongs to the producing app.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Recording.CaptureJournal"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "enum": [
+                  "application/json"
+                ]
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Recording.CaptureJournal"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "enum": [
+                  "capture journal"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "StrangeMatter.Recording.DiagnosticLog": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Recording.DiagnosticLog",
+        "version": "1.2",
+        "description": "Native capture diagnostics associated with a recording segment. Payload structure belongs to the producing app.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Recording.DiagnosticLog"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "enum": [
+                  "text/plain"
+                ]
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Recording.DiagnosticLog"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "enum": [
+                  "native capture diagnostic log"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "StrangeMatter.Recording.EventStream": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Recording.EventStream",
+        "version": "1.2",
+        "description": "Time-aligned recorder event stream, including capture and application events. Payload and individual event-record structures belong to the producing app.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Recording.EventStream"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "enum": [
+                  "application/x-ndjson"
+                ]
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Recording.EventStream"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "enum": [
+                  "recording event stream"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "StrangeMatter.Recording.Session": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Recording.Session",
+        "version": "1.2",
+        "description": "Capture-session metadata for a meeting or narration. The session component can act as the entity's series-order anchor. Payload structure belongs to the producing app.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Recording.Session"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "enum": [
+                  "application/json"
+                ]
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Recording.Session"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "enum": [
+                  "meeting recording session",
+                  "narration recording session"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "StrangeMatter.Recording.Transcript": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Recording.Transcript",
+        "version": "1.2",
+        "description": "Transcript of recording audio. Classification distinguishes timed structured data from a readable rendering; PayloadDataType identifies JSON or Markdown. Payload structure belongs to the producing app.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          },
+          {
+            "if": {
+              "properties": {
+                "Instance": {
+                  "properties": {
+                    "ComponentClassification": {
+                      "const": "timed structured transcript"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "Instance": {
+                  "properties": {
+                    "PayloadDataType": {
+                      "const": "application/json"
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "Instance": {
+                  "properties": {
+                    "PayloadDataType": {
+                      "const": "text/markdown"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Recording.Transcript"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "enum": [
+                  "application/json",
+                  "text/markdown"
+                ]
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Recording.Transcript"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "enum": [
+                  "timed structured transcript",
+                  "readable transcript"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "StrangeMatter.Recording.TranscriptProvenance": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Recording.TranscriptProvenance",
+        "version": "1.2",
+        "description": "Generation details and corrections for a transcript. Payload structure belongs to the producing app.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Recording.TranscriptProvenance"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "enum": [
+                  "application/json"
+                ]
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Recording.TranscriptProvenance"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "enum": [
+                  "transcript generation metadata"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "StrangeMatter.Recording.Video": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Recording.Video",
+        "version": "1.2",
+        "description": "A recording video asset. Classification distinguishes the source screen capture from a review output; PayloadDataType identifies the media format. Payload structure belongs to the producing app.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Recording.Video"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "enum": [
+                  "video/mp4"
+                ]
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Recording.Video"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "enum": [
+                  "screen capture video",
+                  "review video"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "StrangeMatter.Spatial.Context": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Spatial.Context",
+        "version": "1.2",
+        "description": "Spatial containment paths for an entity. Publish this component on the entity whose context is described. Instance.Relations contains spatial_context links to the context entities; each link's Qualifier identifies its path, depth, context type, and optional attributes. No entity IDs appear in Payload.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Payload": {
+            "type": "null"
+          },
+          "Instance": {
+            "type": "object",
+            "required": [
+              "Relations"
+            ],
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Spatial.Context"
+              },
+              "SchemaVersion": {
+                "const": "1.2"
+              },
+              "PayloadDataType": {
+                "const": "none"
+              },
+              "Relations": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "Kind": {
+                      "const": "spatial_context"
+                    }
+                  },
+                  "required": [
+                    "Kind"
+                  ]
+                },
+                "minContains": 1,
+                "items": {
+                  "if": {
+                    "properties": {
+                      "Kind": {
+                        "const": "spatial_context"
+                      }
+                    },
+                    "required": [
+                      "Kind"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "Qualifier"
+                    ],
+                    "properties": {
+                      "Qualifier": {
+                        "type": "object",
+                        "required": [
+                          "PathIndex",
+                          "Depth",
+                          "ContextType"
+                        ],
+                        "properties": {
+                          "PathIndex": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "Depth": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "ContextType": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "Attributes": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                }
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Spatial.Context"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "const": "spatial context"
+              }
+            }
+          }
+        }
+      },
+      "StrangeMatter.View.2D.DisplaySettings": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.View.2D.DisplaySettings",
+        "version": "1.0",
+        "description": "Generic 2D view display settings, separately versioned from membership on the same view entity. One component-scope extends relation pins the exact StrangeMatter.Collection.View.2D.Membership version whose direct member paths the rules address. Rule values affect presentation, not source geometry or membership. Later rules override earlier properties for matching targets.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "required": [
+              "Relations"
+            ],
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.View.2D.DisplaySettings"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Specific 2D view display use, such as floor plan color rules or 3D shaded presentation."
+              },
+              "Relations": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "Scope",
+                    "Kind"
+                  ],
+                  "properties": {
+                    "Scope": {
+                      "const": "component"
+                    },
+                    "Kind": {
+                      "const": "extends"
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1,
+                "description": "Exactly one component-scope extends relation pins the StrangeMatter.Collection.View.2D.Membership version used to resolve rule selectors. A consumer verifies the target type and shared view EntityGUID."
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.View.2D.DisplaySettings"
+                  }
+                }
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "Rules"
+            ],
+            "description": "Presentation rules for the exact pinned membership version. Empty Rules means the renderer uses its own defaults. Rules apply in array order, with later matching property values taking precedence.",
+            "properties": {
+              "Rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "Target",
+                    "Style"
+                  ],
+                  "properties": {
+                    "Target": {
+                      "$ref": "#/$defs/Types/StrangeMatter.View.2D.DisplaySettings/$defs/Selector"
+                    },
+                    "Style": {
+                      "$ref": "#/$defs/Types/StrangeMatter.View.2D.DisplaySettings/$defs/Style"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "$defs": {
+          "Selector": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "All"
+                ],
+                "properties": {
+                  "All": {
+                    "const": true
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "LayerKey"
+                ],
+                "properties": {
+                  "LayerKey": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "LayerKey",
+                  "MemberIndex"
+                ],
+                "properties": {
+                  "LayerKey": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "MemberIndex": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "UnlayeredIndex"
+                ],
+                "properties": {
+                  "UnlayeredIndex": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false
+              }
+            ],
+            "description": "Selects all direct members, a whole display layer, one index within a layer array, or one index in UnlayeredMembers of the pinned membership version. No component IDs are duplicated in this payload."
+          },
+          "Style": {
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "Visible": {
+                "type": "boolean",
+                "description": "Whether matching view members are drawn."
+              },
+              "ColorRGB": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "description": "Linear RGB override in normalized 0-to-1 channels."
+              },
+              "Opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "0 is fully transparent and 1 is fully opaque."
+              },
+              "StrokeWidth": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Nonnegative stroke width in the view display coordinate units."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.View.3D.DisplaySettings": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.View.3D.DisplaySettings",
+        "version": "1.0",
+        "description": "Generic 3D view display settings, separately versioned from membership on the same view entity. One component-scope extends relation pins the exact StrangeMatter.Collection.View.3D.Membership version whose direct member paths the rules address. Rule values affect presentation, not source geometry or membership. Later rules override earlier properties for matching targets.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "required": [
+              "Relations"
+            ],
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.View.3D.DisplaySettings"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Specific 3D view display use, such as floor plan color rules or 3D shaded presentation."
+              },
+              "Relations": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "Scope",
+                    "Kind"
+                  ],
+                  "properties": {
+                    "Scope": {
+                      "const": "component"
+                    },
+                    "Kind": {
+                      "const": "extends"
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1,
+                "description": "Exactly one component-scope extends relation pins the StrangeMatter.Collection.View.3D.Membership version used to resolve rule selectors. A consumer verifies the target type and shared view EntityGUID."
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.View.3D.DisplaySettings"
+                  }
+                }
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "Rules"
+            ],
+            "description": "Presentation rules for the exact pinned membership version. Empty Rules means the renderer uses its own defaults. Rules apply in array order, with later matching property values taking precedence.",
+            "properties": {
+              "Rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "Target",
+                    "Style"
+                  ],
+                  "properties": {
+                    "Target": {
+                      "$ref": "#/$defs/Types/StrangeMatter.View.3D.DisplaySettings/$defs/Selector"
+                    },
+                    "Style": {
+                      "$ref": "#/$defs/Types/StrangeMatter.View.3D.DisplaySettings/$defs/Style"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "Camera": {
+                "type": "object",
+                "required": [
+                  "Projection",
+                  "Position",
+                  "Direction",
+                  "Up"
+                ],
+                "description": "Optional camera in the global 3D data frame. A view with no Camera can use an external or consumer-selected camera; camera pose does not change membership.",
+                "properties": {
+                  "Projection": {
+                    "enum": [
+                      "orthographic",
+                      "perspective"
+                    ]
+                  },
+                  "Position": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "Direction": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "Up": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "VerticalFieldOfViewDegrees": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 180,
+                    "description": "Used for perspective projection when supplied."
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "$defs": {
+          "Selector": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "All"
+                ],
+                "properties": {
+                  "All": {
+                    "const": true
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "LayerKey"
+                ],
+                "properties": {
+                  "LayerKey": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "LayerKey",
+                  "MemberIndex"
+                ],
+                "properties": {
+                  "LayerKey": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "MemberIndex": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "UnlayeredIndex"
+                ],
+                "properties": {
+                  "UnlayeredIndex": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false
+              }
+            ],
+            "description": "Selects all direct members, a whole display layer, one index within a layer array, or one index in UnlayeredMembers of the pinned membership version. No component IDs are duplicated in this payload."
+          },
+          "Style": {
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "Visible": {
+                "type": "boolean",
+                "description": "Whether matching view members are drawn."
+              },
+              "ColorRGB": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "description": "Linear RGB override in normalized 0-to-1 channels."
+              },
+              "Opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "0 is fully transparent and 1 is fully opaque."
+              },
+              "SurfaceMode": {
+                "enum": [
+                  "solid",
+                  "wireframe",
+                  "points"
+                ],
+                "description": "Generic 3D rendering mode."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.View.GeometricScope": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.View.GeometricScope",
+        "version": "1.3",
+        "description": "Generic orthographic view scope expressed directly in the global 3D coordinate frame of the data it views. Polygonal footprint regions locate the view plane, including concave outlines, holes, and separate regions; ViewDirection states where it looks. A rectangle is one valid polygon, not a limit of the contract. Complex nonplanar clipping requires a separate reviewed contract.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.View.GeometricScope"
+              },
+              "SchemaVersion": {
+                "const": "1.3"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.View.GeometricScope"
+                  }
+                }
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^.+ orthographic$",
+                "description": "Full orthographic view representation, such as floor plan orthographic or structural ceiling plan orthographic. This scope component shares the view EntityGUID.",
+                "examples": [
+                  "floor plan orthographic",
+                  "ceiling plan orthographic",
+                  "structural floor plan orthographic"
+                ]
+              }
+            }
+          },
+          "Payload": {
+            "$ref": "#/$defs/Types/StrangeMatter.View.GeometricScope/$defs/GlobalOrthographicScope",
+            "description": "Global 3D polygonal view footprint and viewing direction. No separate Geometry.Placement component is needed to locate this scope."
+          }
+        },
+        "required": [
+          "Payload"
+        ],
+        "$defs": {
+          "GlobalOrthographicScope": {
+            "type": "object",
+            "required": [
+              "Footprint",
+              "ViewDirection",
+              "CoordinateSystem",
+              "Units"
+            ],
+            "description": "An orthographic view positioned in the same global 3D frame as its viewed data. Consumers check that polygon rings are nondegenerate, coplanar, non-self-intersecting, and consistently oriented; holes must lie within their outer ring. ViewDirection must be nonzero and perpendicular to the footprint plane.",
+            "properties": {
+              "Footprint": {
+                "$ref": "#/$defs/Types/StrangeMatter.View.GeometricScope/$defs/PolygonalFootprint"
+              },
+              "ViewDirection": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Nonzero global 3D direction from the view plane into the viewed data; consumers normalize it when needed."
+              },
+              "DepthRange": {
+                "type": "object",
+                "required": [
+                  "Near",
+                  "Far"
+                ],
+                "description": "Optional near and far distances from the footprint plane measured along ViewDirection in Units. Consumers verify Near is not greater than Far.",
+                "properties": {
+                  "Near": {
+                    "type": "number"
+                  },
+                  "Far": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "CoordinateSystem": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Global 3D frame shared with the viewed data."
+              },
+              "Units": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "Point3D": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "One point in the global 3D data frame."
+          },
+          "Ring3D": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Types/StrangeMatter.View.GeometricScope/$defs/Point3D"
+            },
+            "minItems": 3,
+            "description": "Open polygon ring: do not repeat the first vertex at the end. Three or more global 3D vertices in perimeter order. Concavity is allowed."
+          },
+          "PolygonalFootprint": {
+            "type": "object",
+            "required": [
+              "Polygons"
+            ],
+            "description": "One or more coplanar polygonal regions in the global 3D data frame. Separate polygons allow disconnected view regions; holes remove subregions.",
+            "properties": {
+              "Polygons": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Types/StrangeMatter.View.GeometricScope/$defs/Polygon3D"
+                },
+                "minItems": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "Polygon3D": {
+            "type": "object",
+            "required": [
+              "OuterRing"
+            ],
+            "properties": {
+              "OuterRing": {
+                "$ref": "#/$defs/Types/StrangeMatter.View.GeometricScope/$defs/Ring3D"
+              },
+              "Holes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Types/StrangeMatter.View.GeometricScope/$defs/Ring3D"
+                },
+                "description": "Optional inner rings excluded from this polygon."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "x-sourceSchemas": [
+    "Component_Schema/v4/Component_Types/StrangeMatter/Agents/StrangeMatter.Agent.Description.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.File.Membership.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Hierarchy.Membership.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Series.Membership.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Sheet.Membership.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.View.2D.Membership.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.View.3D.Membership.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Deprecated/StrangeMatter.Collection.View.Membership.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Documents/StrangeMatter.Document.Source.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Drawings/StrangeMatter.Sheet.PageGeometry.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Geometry/StrangeMatter.Geometry.Placement.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Identity/StrangeMatter.Entity.Classification.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Identity/StrangeMatter.Entity.Identity.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Instructions/StrangeMatter.Instruction.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.Audio.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.CaptureJournal.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.DiagnosticLog.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.EventStream.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.Session.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.Transcript.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.TranscriptProvenance.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Recordings/StrangeMatter.Recording.Video.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Spatial/StrangeMatter.Spatial.Context.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Views/StrangeMatter.View.2D.DisplaySettings.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Views/StrangeMatter.View.3D.DisplaySettings.schema.json",
+    "Component_Schema/v4/Component_Types/StrangeMatter/Views/StrangeMatter.View.GeometricScope.schema.json"
+  ]
+}

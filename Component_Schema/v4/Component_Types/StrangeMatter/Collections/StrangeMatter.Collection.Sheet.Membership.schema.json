@@ -1,20 +1,30 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Collection.Sheet.Membership",
-  "version": "1.0",
+  "version": "1.1",
   "description": "A tool-independent sheet composition. The sheet entity has its own Identity and PageGeometry components. This collection directly selects placed views, sheet annotations, and a title block, without flattening the contents of its view collections. Each direct member has a collection-local display layer. Referenced components do not point back to the sheet.",
   "allOf": [
-    { "$ref": "../../../Header_Schema/component_v4.schema.json" }
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
   ],
   "type": "object",
-  "required": ["Payload"],
+  "required": [
+    "Payload"
+  ],
   "properties": {
     "Instance": {
       "type": "object",
       "properties": {
-        "ComponentType": { "const": "StrangeMatter.Collection.Sheet.Membership" },
-        "SchemaVersion": { "const": "1.0" },
-        "PayloadDataType": { "const": "application/json" },
+        "ComponentType": {
+          "const": "StrangeMatter.Collection.Sheet.Membership"
+        },
+        "SchemaVersion": {
+          "const": "1.1"
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
         "ComponentClassification": {
           "type": "string",
           "minLength": 1,
@@ -28,17 +38,24 @@
     },
     "Payload": {
       "type": "object",
-      "required": ["Layers"],
+      "required": [
+        "Layers"
+      ],
       "description": "Sheet members grouped by collection-local display layer. An empty Layers object is a loaded sheet with no placed members. Page bounds and coordinate system belong in the sheet's PageGeometry component.",
       "properties": {
         "Layers": {
           "type": "object",
           "description": "Map from a FractionalIndex key to placed members. Sort keys by ordinal lexicographic order: earlier keys are behind later keys. Members at one key share a display depth; no order is implied among them.",
-          "propertyNames": { "type": "string", "minLength": 1 },
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1
+          },
           "additionalProperties": {
             "type": "array",
             "uniqueItems": true,
-            "items": { "$ref": "#/$defs/PlacedMember" }
+            "items": {
+              "$ref": "#/$defs/PlacedMember"
+            }
           }
         }
       },
@@ -48,27 +65,49 @@
   "$defs": {
     "PlacedMember": {
       "type": "object",
-      "required": ["EntityGUID", "ComponentGUID", "ComponentVersionGUID", "Role", "Placement"],
+      "required": [
+        "EntityGUID",
+        "ComponentGUID",
+        "ComponentVersionGUID",
+        "Role",
+        "Placement"
+      ],
       "properties": {
-        "EntityGUID": { "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7" },
-        "ComponentGUID": { "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7" },
-        "ComponentVersionGUID": { "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7" },
+        "EntityGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        },
+        "ComponentGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        },
+        "ComponentVersionGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        },
         "Role": {
-          "enum": ["view", "sheet_annotation", "title_block"],
-          "description": "Direct sheet member role. A view role selects an exact Collection.View.Membership component version; elements within that view remain members of the View collection, not direct Sheet members."
+          "enum": [
+            "view",
+            "sheet_annotation",
+            "title_block"
+          ],
+          "description": "Direct sheet member role. A view selects an exact Collection.View.2D.Membership or Collection.View.3D.Membership version; the view’s contents remain nested, not direct Sheet members."
         },
         "Placement": {
           "type": "object",
-          "required": ["Position"],
+          "required": [
+            "Position"
+          ],
           "description": "Placement in the sheet PageGeometry coordinate system and units. Position is the chosen anchor point for this member; the producer must document the anchor convention. Rotation is counterclockwise in degrees.",
           "properties": {
             "Position": {
               "type": "array",
-              "items": { "type": "number" },
+              "items": {
+                "type": "number"
+              },
               "minItems": 2,
               "maxItems": 2
             },
-            "RotationDegrees": { "type": "number" }
+            "RotationDegrees": {
+              "type": "number"
+            }
           },
           "additionalProperties": false
         }

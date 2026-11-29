@@ -2,19 +2,29 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Collection.View.Membership",
   "version": "1.1",
-  "description": "A tool-independent view collection. The view entity starts with StrangeMatter.Entity.Identity and can have geometry, settings, and output components of its own. This collection component lists exact versions of other components used by the view, including view-specific representations of model elements or another collection's membership component. Members do not point back to the view.",
+  "description": "Deprecated historical generic view membership type. New view producers must use StrangeMatter.Collection.View.2D.Membership or StrangeMatter.Collection.View.3D.Membership. Retained so stored V4 instances of this type remain readable and validatable. A tool-independent view collection. The view entity starts with StrangeMatter.Entity.Identity and can have geometry, settings, and output components of its own. This collection component lists exact versions of other components used by the view, including view-specific representations of model elements or another collection's membership component. Members do not point back to the view.",
   "allOf": [
-    { "$ref": "../../../Header_Schema/component_v4.schema.json" }
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
   ],
   "type": "object",
-  "required": ["Payload"],
+  "required": [
+    "Payload"
+  ],
   "properties": {
     "Instance": {
       "type": "object",
       "properties": {
-        "ComponentType": { "const": "StrangeMatter.Collection.View.Membership" },
-        "SchemaVersion": { "const": "1.1" },
-        "PayloadDataType": { "const": "application/json" },
+        "ComponentType": {
+          "const": "StrangeMatter.Collection.View.Membership"
+        },
+        "SchemaVersion": {
+          "const": "1.1"
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
         "ComponentClassification": {
           "type": "string",
           "minLength": 1,
@@ -34,24 +44,34 @@
     },
     "Payload": {
       "type": "object",
-      "required": ["Layers", "UnlayeredMembers"],
+      "required": [
+        "Layers",
+        "UnlayeredMembers"
+      ],
       "description": "Exact component versions used by the view, grouped by collection-local display layer. An empty Layers object and empty UnlayeredMembers array mean a loaded view with no selected members. The view's own descriptive components are not automatic members.",
       "properties": {
         "Layers": {
           "type": "object",
           "description": "Map from a FractionalIndex key to members at that display depth. Sort keys by ordinal lexicographic order: earlier keys are behind later keys. Multiple members may share a key; no order is implied among them.",
-          "propertyNames": { "type": "string", "minLength": 1 },
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1
+          },
           "additionalProperties": {
             "type": "array",
             "uniqueItems": true,
-            "items": { "$ref": "#/$defs/Member" }
+            "items": {
+              "$ref": "#/$defs/Member"
+            }
           }
         },
         "UnlayeredMembers": {
           "type": "array",
           "description": "Members without an authored display layer, such as 3D content whose visibility is resolved by depth. No stacking order is implied for this group.",
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/Member" }
+          "items": {
+            "$ref": "#/$defs/Member"
+          }
         }
       },
       "additionalProperties": false
@@ -60,11 +80,21 @@
   "$defs": {
     "Member": {
       "type": "object",
-      "required": ["EntityGUID", "ComponentGUID", "ComponentVersionGUID"],
+      "required": [
+        "EntityGUID",
+        "ComponentGUID",
+        "ComponentVersionGUID"
+      ],
       "properties": {
-        "EntityGUID": { "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7" },
-        "ComponentGUID": { "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7" },
-        "ComponentVersionGUID": { "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7" },
+        "EntityGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        },
+        "ComponentGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        },
+        "ComponentVersionGUID": {
+          "$ref": "../../../Header_Schema/component_v4.schema.json#/$defs/UUIDv7"
+        },
         "Role": {
           "type": "string",
           "minLength": 1,
@@ -73,5 +103,6 @@
       },
       "additionalProperties": false
     }
-  }
+  },
+  "deprecated": true
 }
