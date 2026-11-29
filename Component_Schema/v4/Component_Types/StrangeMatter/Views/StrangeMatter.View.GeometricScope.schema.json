@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.View.GeometricScope",
-  "version": "1.2",
-  "description": "Generic orthographic view scope expressed directly in the global 3D coordinate frame of the data it views. Four 3D footprint corners locate and orient the view plane; ViewDirection states where it looks. This is distinct from reusable element geometry and from sheet-page placement. Complex clipping requires a separate reviewed contract.",
+  "version": "1.3",
+  "description": "Generic orthographic view scope expressed directly in the global 3D coordinate frame of the data it views. Polygonal footprint regions locate the view plane, including concave outlines, holes, and separate regions; ViewDirection states where it looks. A rectangle is one valid polygon, not a limit of the contract. Complex nonplanar clipping requires a separate reviewed contract.",
   "allOf": [
     {
       "$ref": "../../../Header_Schema/component_v4.schema.json"
@@ -17,7 +17,7 @@
           "const": "StrangeMatter.View.GeometricScope"
         },
         "SchemaVersion": {
-          "const": "1.2"
+          "const": "1.3"
         },
         "PayloadDataType": {
           "const": "application/json"
@@ -48,7 +48,7 @@
     },
     "Payload": {
       "$ref": "#/$defs/GlobalOrthographicScope",
-      "description": "Global 3D view plane and viewing direction. No separate Geometry.Placement component is needed to locate this scope."
+      "description": "Global 3D polygonal view footprint and viewing direction. No separate Geometry.Placement component is needed to locate this scope."
     }
   },
   "required": [
@@ -63,21 +63,10 @@
         "CoordinateSystem",
         "Units"
       ],
-      "description": "An orthographic view positioned in the same global 3D frame as its viewed data. Consumers check that corners form a nondegenerate planar rectangle in perimeter order, and that ViewDirection is a nonzero vector perpendicular to the footprint.",
+      "description": "An orthographic view positioned in the same global 3D frame as its viewed data. Consumers check that polygon rings are nondegenerate, coplanar, non-self-intersecting, and consistently oriented; holes must lie within their outer ring. ViewDirection must be nonzero and perpendicular to the footprint plane.",
       "properties": {
         "Footprint": {
-          "type": "array",
-          "items": {
-            "type": "array",
-            "items": {
-              "type": "number"
-            },
-            "minItems": 3,
-            "maxItems": 3
-          },
-          "minItems": 4,
-          "maxItems": 4,
-          "description": "Four global 3D corners of the view rectangle in perimeter order. They are not local 2D coordinates."
+          "$ref": "#/$defs/PolygonalFootprint"
         },
         "ViewDirection": {
           "type": "array",
@@ -113,6 +102,59 @@
         "Units": {
           "type": "string",
           "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "Point3D": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "One point in the global 3D data frame."
+    },
+    "Ring3D": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Point3D"
+      },
+      "minItems": 3,
+      "description": "Open polygon ring: do not repeat the first vertex at the end. Three or more global 3D vertices in perimeter order. Concavity is allowed."
+    },
+    "PolygonalFootprint": {
+      "type": "object",
+      "required": [
+        "Polygons"
+      ],
+      "description": "One or more coplanar polygonal regions in the global 3D data frame. Separate polygons allow disconnected view regions; holes remove subregions.",
+      "properties": {
+        "Polygons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Polygon3D"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "Polygon3D": {
+      "type": "object",
+      "required": [
+        "OuterRing"
+      ],
+      "properties": {
+        "OuterRing": {
+          "$ref": "#/$defs/Ring3D"
+        },
+        "Holes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ring3D"
+          },
+          "description": "Optional inner rings excluded from this polygon."
         }
       },
       "additionalProperties": false
