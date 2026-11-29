@@ -1,6 +1,6 @@
 {
   "Instance": {
-    "ComponentType": "StrangeMatter.Collection.Hierarchy",
+    "ComponentType": "StrangeMatter.Collection.Hierarchy.Membership",
     "SchemaVersion": "1.2",
     "ComponentClassification": "building program hierarchy",
     "Status": "active",

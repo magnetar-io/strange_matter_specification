@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "StrangeMatter.Collection.Series",
+  "title": "StrangeMatter.Collection.Series.Membership",
   "version": "1.2",
   "description": "A named series collection whose Payload is an array of exact component-version references. Its entity name belongs in a separate Identity component. Its Provenance.Context may state source-resource or project context shared with listed versions; Provenance.Initiator and Provenance.Source describe the series collection's own origin. Local page, cell, and position values belong in separate Document.Source components.",
   "allOf": [
@@ -14,7 +14,7 @@
       "type": "object",
       "properties": {
         "ComponentType": {
-          "const": "StrangeMatter.Collection.Series"
+          "const": "StrangeMatter.Collection.Series.Membership"
         },
         "SchemaVersion": {
           "const": "1.2"
@@ -29,7 +29,7 @@
           ],
           "properties": {
             "ComponentType": {
-              "const": "StrangeMatter.Collection.Series"
+              "const": "StrangeMatter.Collection.Series.Membership"
             }
           }
         },

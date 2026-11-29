@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Sheet.PageGeometry",
+  "version": "1.0",
+  "description": "The page coordinate space and bounds of a sheet. It describes the sheet's canvas, not a view's geometric scope or the placement of an individual view on the sheet. Publish it on the sheet entity established by Identity.",
+  "allOf": [
+    { "$ref": "../../../Header_Schema/component_v4.schema.json" }
+  ],
+  "type": "object",
+  "required": ["Payload"],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": { "const": "StrangeMatter.Sheet.PageGeometry" },
+        "SchemaVersion": { "const": "1.0" },
+        "ComponentClassification": { "const": "sheet page geometry" },
+        "PayloadDataType": { "const": "application/json" },
+        "InheritsFrom": {
+          "const": null,
+          "description": "This first page-geometry contract defines no inheritance merge."
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": ["PageBounds", "CoordinateSystem", "Units"],
+      "description": "Sheet page bounds and coordinate interpretation. Minimum and maximum coordinates must be ordered; a consumer checks that relationship because JSON Schema does not express it here.",
+      "properties": {
+        "PageBounds": { "$ref": "#/$defs/Bounds2D" },
+        "PrintableBounds": { "$ref": "#/$defs/Bounds2D" },
+        "CoordinateSystem": { "type": "string", "minLength": 1 },
+        "Units": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "Bounds2D": {
+      "type": "object",
+      "required": ["Minimum", "Maximum"],
+      "properties": {
+        "Minimum": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "Maximum": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

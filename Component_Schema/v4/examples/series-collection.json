@@ -1,6 +1,6 @@
 {
   "Instance": {
-    "ComponentType": "StrangeMatter.Collection.Series",
+    "ComponentType": "StrangeMatter.Collection.Series.Membership",
     "SchemaVersion": "1.2",
     "ComponentClassification": "meeting series",
     "Status": "active",

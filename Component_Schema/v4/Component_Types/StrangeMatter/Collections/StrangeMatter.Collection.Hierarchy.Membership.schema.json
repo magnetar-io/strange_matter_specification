@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "StrangeMatter.Collection.Hierarchy",
+  "title": "StrangeMatter.Collection.Hierarchy.Membership",
   "version": "1.2",
   "description": "An ordered parent-child collection. A building program is one use, identified by component classification. Each entry references an exact component version, optionally names a parent entry, and stores its order key in this collection payload rather than on the referenced component.",
   "allOf": [
@@ -17,7 +17,7 @@
       "type": "object",
       "properties": {
         "ComponentType": {
-          "const": "StrangeMatter.Collection.Hierarchy"
+          "const": "StrangeMatter.Collection.Hierarchy.Membership"
         },
         "SchemaVersion": {
           "const": "1.2"
@@ -32,7 +32,7 @@
           ],
           "properties": {
             "ComponentType": {
-              "const": "StrangeMatter.Collection.Hierarchy"
+              "const": "StrangeMatter.Collection.Hierarchy.Membership"
             }
           }
         },

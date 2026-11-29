@@ -36,9 +36,9 @@
         "ComponentType": {
           "type": "string",
           "minLength": 1,
-          "description": "Publisher-qualified reusable component contract and use. Name the data representation and append a use segment, rather than naming the kind of entity the component describes. StrangeMatter.Collection.Hierarchy is a collection used as a hierarchy. IFC.BRep.Instance and IFC.BRep.Typical share the IFC.BRep representation contract; their final segments distinguish an instance from a definition intended for repeated use, whether the geometry describes a wall, door, or another entity. A type schema fixes its complete ComponentType value with const. ComponentClassification identifies this component's specific use or representation for header-first selection. The use segment states the component's intended role; an actual source-component link uses InheritsFrom.",
+          "description": "Publisher-qualified reusable component contract and use. Name the data representation and append a use segment, rather than naming the kind of entity the component describes. StrangeMatter.Collection.Hierarchy.Membership is a collection used as a hierarchy. IFC.BRep.Instance and IFC.BRep.Typical share the IFC.BRep representation contract; their final segments distinguish an instance from a definition intended for repeated use, whether the geometry describes a wall, door, or another entity. A type schema fixes its complete ComponentType value with const. ComponentClassification identifies this component's specific use or representation for header-first selection. The use segment states the component's intended role; an actual source-component link uses InheritsFrom.",
           "examples": [
-            "StrangeMatter.Collection.Hierarchy",
+            "StrangeMatter.Collection.Hierarchy.Membership",
             "IFC.BRep.Instance",
             "IFC.BRep.Typical"
           ]
