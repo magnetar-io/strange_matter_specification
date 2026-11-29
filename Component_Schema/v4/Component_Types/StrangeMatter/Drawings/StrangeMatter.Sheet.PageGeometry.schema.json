@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Sheet.PageGeometry",
   "version": "1.0",
+  "HeaderSchemaVersion": "4.4",
   "description": "The page coordinate space and bounds of a sheet. It describes the sheet's canvas, not a view's geometric scope or the placement of an individual view on the sheet. Publish it on the sheet entity established by Identity.",
   "allOf": [
     {
@@ -31,6 +32,9 @@
         "InheritsFrom": {
           "const": null,
           "description": "This first page-geometry contract defines no inheritance merge."
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
         }
       }
     },

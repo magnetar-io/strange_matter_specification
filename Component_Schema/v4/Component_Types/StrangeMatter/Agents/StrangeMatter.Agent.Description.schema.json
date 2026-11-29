@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Agent.Description",
   "version": "1.2",
+  "HeaderSchemaVersion": "4.4",
   "description": "Optional agent-facing explanation of one or more entities or exact component versions. This independent component explicitly extends its subjects; including or excluding it from a transfer does not change them. Its payload is Markdown text, not a reference list. If the targets span unrelated entities, first establish a separate description entity with Identity.",
   "allOf": [
     {
@@ -58,6 +59,9 @@
         },
         "ComponentClassification": {
           "const": "agent description"
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
         }
       }
     },

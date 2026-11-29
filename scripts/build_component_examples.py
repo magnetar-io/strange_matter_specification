@@ -46,7 +46,11 @@ def merge(base, changes):
 
 def build():
     header = json.loads(HEADER.read_text(encoding="utf-8"))
-    type_versions = {row["ComponentType"]: row["SchemaVersion"] for row in (json.loads(line) for line in TYPES.read_text(encoding="utf-8").splitlines())}
+    type_rows = [json.loads(line) for line in TYPES.read_text(encoding="utf-8").splitlines()]
+    for row in type_rows:
+        if row.get("HeaderSchemaVersion") != header["version"]:
+            raise ValueError(f"Type {row['ComponentType']} uses a different header version")
+    type_versions = {row["ComponentType"]: row["SchemaVersion"] for row in type_rows}
     instance_schema = header["$defs"]["Instance"]
     fields = instance_schema["properties"]
     required = set(instance_schema["required"])

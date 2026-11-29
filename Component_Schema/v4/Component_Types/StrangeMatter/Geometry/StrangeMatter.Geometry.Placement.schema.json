@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Geometry.Placement",
   "version": "1.0",
+  "HeaderSchemaVersion": "4.4",
   "description": "A 3D placement of one exact reusable element-geometry representation component version. Globally positioned view scope is defined directly by View.GeometricScope instead. Geometry is authored in local coordinates around its origin; this separate component maps that local frame into a named 3D target coordinate system with a 4-by-4 homogeneous matrix. Use a component-scope extends relation to pin the representation being placed. Several placements of one representation can coexist without changing its geometry.",
   "allOf": [
     {
@@ -62,6 +63,9 @@
             }
           },
           "description": "An optional compatible placement source. The producer must define composition before executing inheritance."
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
         }
       },
       "required": [

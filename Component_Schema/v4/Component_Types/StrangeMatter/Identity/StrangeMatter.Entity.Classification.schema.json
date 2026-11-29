@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Entity.Classification",
   "version": "1.1",
+  "HeaderSchemaVersion": "4.4",
   "description": "Classifies an entity independently of its name and independently of how any one component's data is used. Publish on the entity established by an Identity component. Multiple classification components can express different systems or classifications without changing sibling components.",
   "allOf": [
     {
@@ -38,6 +39,9 @@
               "const": "StrangeMatter.Entity.Classification"
             }
           }
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
         }
       }
     },

@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Collection.File.Membership",
   "version": "1.0",
+  "HeaderSchemaVersion": "4.4",
   "description": "A tool-independent manifest of all component versions emitted for one source file under a declared export contract. The file collection entity starts with Identity; Provenance.Context identifies the source resource. Members do not point back to the file collection. Completeness means complete for the named export contract, not a byte-for-byte representation of the original file.",
   "allOf": [
     {
@@ -33,6 +34,9 @@
         "InheritsFrom": {
           "const": null,
           "description": "This manifest defines no membership inheritance or merge semantics."
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
         }
       }
     },

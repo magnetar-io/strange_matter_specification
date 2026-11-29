@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Recording.DiagnosticLog",
   "version": "1.2",
+  "HeaderSchemaVersion": "4.4",
   "description": "Native capture diagnostics associated with a recording segment. Payload structure belongs to the producing app.",
   "allOf": [
     {
@@ -39,6 +40,9 @@
           "enum": [
             "native capture diagnostic log"
           ]
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
         }
       }
     }

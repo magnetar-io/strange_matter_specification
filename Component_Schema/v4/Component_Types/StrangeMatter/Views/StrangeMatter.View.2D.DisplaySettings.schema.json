@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.View.2D.DisplaySettings",
   "version": "1.0",
+  "HeaderSchemaVersion": "4.4",
   "description": "Generic 2D view display settings, separately versioned from membership on the same view entity. One component-scope extends relation pins the exact StrangeMatter.Collection.View.2D.Membership version whose direct member paths the rules address. Rule values affect presentation, not source geometry or membership. Later rules override earlier properties for matching targets.",
   "allOf": [
     {
@@ -64,6 +65,9 @@
               "const": "StrangeMatter.View.2D.DisplaySettings"
             }
           }
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
         }
       }
     },

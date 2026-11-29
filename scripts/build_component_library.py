@@ -1,6 +1,7 @@
 """Build V4 standalone schemas and the validator bundle from compact JSONL types."""
 
 import argparse
+import copy
 import json
 from pathlib import Path
 
@@ -53,14 +54,20 @@ def check_local_refs(document):
     visit(document)
 
 
-def load_records():
+def load_records(header_version, synchronize):
     records = []
     names = set()
     paths = set()
+    changed = False
     for line_number, line in enumerate(SOURCE.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             raise ValueError(f"Blank JSONL line {line_number}")
         record = json.loads(line)
+        if record.get("HeaderSchemaVersion") != header_version:
+            if not synchronize:
+                raise ValueError(f"HeaderSchemaVersion mismatch on line {line_number}: expected {header_version}")
+            record["HeaderSchemaVersion"] = header_version
+            changed = True
         name = record["ComponentType"]
         path = (TYPES / record["SchemaPath"]).resolve()
         if path != (TYPES / record["SchemaPath"]).absolute() or not path.is_relative_to(TYPES.resolve()):
@@ -80,6 +87,8 @@ def load_records():
         records.append((record, path))
     if not records:
         raise ValueError("No component types in JSONL library")
+    if changed:
+        SOURCE.write_text("\n".join(json.dumps(record, ensure_ascii=False, separators=(",", ":")) for record, _ in records) + "\n", encoding="utf-8")
     return records
 
 
@@ -88,13 +97,16 @@ def expand_type(record):
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": record["ComponentType"],
         "version": record["SchemaVersion"],
+        "HeaderSchemaVersion": record["HeaderSchemaVersion"],
         "description": record["Description"],
         "allOf": [{"$ref": ENVELOPE_REF}] + record.get("AdditionalConstraints", []),
         "type": "object",
     }
     if "Required" in record:
         schema["required"] = record["Required"]
-    schema["properties"] = {"Instance": record["Header"]}
+    type_header = copy.deepcopy(record["Header"])
+    type_header.setdefault("properties", {})["HeaderSchemaVersion"] = {"const": record["HeaderSchemaVersion"]}
+    schema["properties"] = {"Instance": type_header}
     for source, target in (("Provenance", "Provenance"), ("Payload", "Payload")):
         if source in record:
             schema["properties"][target] = record[source]
@@ -105,11 +117,12 @@ def expand_type(record):
     return schema
 
 
-def build():
+def build(synchronize=False):
     outputs = {}
     definitions = {}
-    records = load_records()
-    envelope = rewrite_refs(json.loads(ENVELOPE.read_text(encoding="utf-8")), "#/$defs/Envelope", ENVELOPE)
+    header = json.loads(ENVELOPE.read_text(encoding="utf-8"))
+    records = load_records(header["version"], synchronize)
+    envelope = rewrite_refs(header, "#/$defs/Envelope", ENVELOPE)
     for record, path in records:
         schema = expand_type(record)
         outputs[path] = (json.dumps(schema, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
@@ -117,6 +130,7 @@ def build():
     library = {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "Strange Matter V4 component type library",
+        "HeaderSchemaVersion": header["version"],
         "description": "Generated self-contained validator union of published and deprecated Strange Matter V4 component types. Edit component-type-library.jsonl and regenerate.",
         "oneOf": [{"$ref": "#/$defs/Types/" + name} for name in sorted(definitions)],
         "$defs": {"Envelope": envelope, "Types": definitions},
@@ -131,7 +145,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail if any generated schema differs from the JSONL source")
     args = parser.parse_args()
-    outputs = build()
+    outputs = build(synchronize=not args.check)
     actual = set(TYPES.rglob("*.schema.json"))
     if args.check:
         stale = [path for path, expected in outputs.items() if not path.is_file() or path.read_bytes() != expected]

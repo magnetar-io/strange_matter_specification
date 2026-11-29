@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Recording.TranscriptProvenance",
   "version": "1.2",
+  "HeaderSchemaVersion": "4.4",
   "description": "Generation details and corrections for a transcript. Payload structure belongs to the producing app.",
   "allOf": [
     {
@@ -39,6 +40,9 @@
           "enum": [
             "transcript generation metadata"
           ]
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
         }
       }
     }

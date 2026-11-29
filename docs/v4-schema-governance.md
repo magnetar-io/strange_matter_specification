@@ -2,13 +2,13 @@
 
 ## Source and generated outputs
 
-Edit `Component_Schema/v4/Component_Types/StrangeMatter/component-type-library.jsonl`. Each line is one compact type contract: `ComponentType`, type `SchemaVersion`, description, generated schema path, type-specific `Header`, `Payload` when defined, optional Provenance constraints, and local definitions. The shared header schema is referenced by the build and is not copied into each source record. The publisher-qualified type name, rather than a numeric component ID, identifies the contract.
+Edit `Component_Schema/v4/Component_Types/StrangeMatter/component-type-library.jsonl`. Each line is one compact type contract: explicit `HeaderSchemaVersion`, `ComponentType`, type `SchemaVersion`, description, generated schema path, type-specific `Header`, `Payload` when defined, optional Provenance constraints, and local definitions. The shared header schema is referenced by the build and is not copied into each source record. The one repeated version value is checked against the shared header; a normal build updates it on a shared version change. The publisher-qualified type name, rather than a numeric component ID, identifies the contract.
 
 Run `python scripts/build_component_library.py` after editing a type or the shared header. It produces the standalone schemas in domain directories and one self-contained `component-type-library.schema.json` validator. Stable standalone paths support existing consumers, while the JSONL is the only editable type source. Run `python scripts/build_component_library.py --check` before committing; CI runs the same check.
 
 Edit `Component_Schema/v4/examples/example-library.jsonl` to change example-specific values. Run `python scripts/build_component_examples.py` to generate the full sample components. The build fills `Instance.HeaderSchemaVersion`, derives type `SchemaVersion` from the type library, and expands universal optional fields and provenance. Sample values such as entity GUIDs, component classifications, relations, and payloads stay in the compact records. Run `python scripts/build_component_examples.py --check` before committing; CI enforces it.
 
-`Instance.HeaderSchemaVersion` selects the shared header contract (currently `4.4`); `Instance.SchemaVersion` selects the named `ComponentType` contract. Changing only the shared header requires regenerating schemas and samples, not editing every compact type record. The prior `4.3` header is retained as `Header_Schema/component_v4.3.schema.json` for historical V4 instances.
+`Instance.HeaderSchemaVersion` selects the shared header contract (currently `4.4`); `Instance.SchemaVersion` selects the named `ComponentType` contract. Changing the shared header version requires running the type build, which updates each JSONL record's `HeaderSchemaVersion` and regenerates schemas, followed by the example build. No manual per-type editing is needed. The prior `4.3` header is retained as `Header_Schema/component_v4.3.schema.json` for historical V4 instances.
 
 ## Type lifecycle
 

@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Instruction",
   "version": "1.1",
+  "HeaderSchemaVersion": "4.4",
   "description": "An independently versioned request for work on an entity or exact component version. Instance.Status describes this instruction component's data; Payload.Status tracks execution of the requested work. The payload carries the intended recipient's kind and identity context, distinct from Provenance.Initiator (who caused this component to be created) and Provenance.Source (the tool or resource that produced it). No recipient field is added to the universal header.",
   "allOf": [
     {
@@ -39,6 +40,9 @@
               "const": "StrangeMatter.Instruction"
             }
           }
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
         }
       }
     },

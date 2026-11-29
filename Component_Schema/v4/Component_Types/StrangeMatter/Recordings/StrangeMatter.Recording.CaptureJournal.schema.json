@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Recording.CaptureJournal",
   "version": "1.2",
+  "HeaderSchemaVersion": "4.4",
   "description": "Capture progress, segments, and recorder state. Payload structure belongs to the producing app.",
   "allOf": [
     {
@@ -39,6 +40,9 @@
           "enum": [
             "capture journal"
           ]
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
         }
       }
     }
