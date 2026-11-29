@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "StrangeMatter.View.Geometry",
-  "version": "1.2",
-  "description": "Reusable Strange Matter component type for view geometry, separate from view metadata. This type defines orthographic geometry values; other projection value shapes can be added in later type-schema versions without renaming the component type. ComponentClassification names the full view representation, such as floor plan orthographic or structural ceiling plan orthographic, so consumers can select it without reading Payload.",
+  "title": "StrangeMatter.View.GeometricScope",
+  "version": "1.0",
+  "description": "Generic geometric scope that constrains a view, separate from geometry or graphics of the objects visible in it and separate from tool-specific view settings. This first contract stores orthographic extents; other projection and clipping contracts require their own reviewed schema versions.",
   "allOf": [
     {
       "$ref": "../../../Header_Schema/component_v4.schema.json"
@@ -14,13 +14,13 @@
       "type": "object",
       "properties": {
         "ComponentType": {
-          "const": "StrangeMatter.View.Geometry"
+          "const": "StrangeMatter.View.GeometricScope"
         },
         "SchemaVersion": {
-          "const": "1.2"
+          "const": "1.0"
         },
         "PayloadDataType": {
-          "const": "json"
+          "const": "application/json"
         },
         "InheritsFrom": {
           "type": [
@@ -29,7 +29,7 @@
           ],
           "properties": {
             "ComponentType": {
-              "const": "StrangeMatter.View.Geometry"
+              "const": "StrangeMatter.View.GeometricScope"
             }
           }
         },
@@ -37,7 +37,7 @@
           "type": "string",
           "minLength": 1,
           "pattern": "^.+ orthographic$",
-          "description": "Named view representation ending in orthographic, such as floor plan orthographic, ceiling plan orthographic, or structural floor plan orthographic. The prefix vocabulary remains open. A future perspective value shape could support names such as floor plan perspective after a type-schema revision.",
+          "description": "Full orthographic view representation, such as floor plan orthographic or structural ceiling plan orthographic. This scope component shares the view EntityGUID.",
           "examples": [
             "floor plan orthographic",
             "ceiling plan orthographic",
@@ -47,7 +47,7 @@
       }
     },
     "Payload": {
-      "description": "Inline view-geometry values with their units and coordinate system. This version supports the orthographic representation identified by Instance.ComponentClassification. Source context belongs in a separate StrangeMatter.Document.Source component describing this geometry version or its entity; external view IDs belong in Instance.ForeignIDs. Descriptive view metadata belongs in a separate component.",
+      "description": "Inline extent values, coordinate system, and units that constrain this orthographic view. This is scope geometry, not member-object geometry or rendered graphics. Source context belongs in Provenance or Document.Source; external view IDs belong in Instance.ForeignIDs.",
       "$ref": "#/$defs/OrthographicGeometryValues"
     }
   },

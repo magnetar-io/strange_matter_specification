@@ -12,11 +12,12 @@ Collection payloads point to the components they use; referenced components carr
 
 ## Type families
 
-[Collection.Series](../Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Series.schema.json) and [Collection.Hierarchy](../Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Hierarchy.schema.json) have published V4 type schemas. The other names below are design candidates; define their payloads with a real producer before creating schemas.
+[Collection.Series](../Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Series.schema.json), [Collection.Hierarchy](../Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.Hierarchy.schema.json), and [Collection.View](../Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.View.schema.json) have published V4 type schemas. The other names below are design candidates; define their payloads with a real producer before creating schemas.
 
 | Candidate `ComponentType` | Distinct payload contract to define |
 | --- | --- |
 | `StrangeMatter.Collection.Series` | Ordered or labeled entries in a named sequence; the current schema is an array of exact component-version references with optional member labels. |
+| `StrangeMatter.Collection.View` | A view's exact member component versions, independent of the tool that produced them. Each entry includes the member entity GUID as well as its component and version GUIDs. |
 | `StrangeMatter.Collection.Assembly` | Parts and their roles in an assembled thing. The assembly's placement and other properties can be separate components. |
 | `StrangeMatter.Collection.System` | Connected elements, connection meaning, and any meaningful flow or calculation order. An ordered list alone may not express the topology. |
 | `StrangeMatter.Collection.Group` | Members plus an assertion or trait that the group makes about them. If no assertion exists, assess whether another collection type already covers the use. |
@@ -25,6 +26,14 @@ Collection payloads point to the components they use; referenced components carr
 | `StrangeMatter.Collection.Hierarchy` | Parent-child entries with exact member-version references and `FractionalIndex` sibling order keys. A building program is one classified use. Relative placement, if needed, belongs in a spatial or placement component. |
 
 These contracts may use arrays, objects, trees, or graphs. Do not force them into the Series array shape merely because they are collections. If two proposed types turn out to have the same payload contract and semantics, use one type with different component classifications. A hierarchy's order key belongs to its payload entry, because it expresses the position of a member within that particular hierarchy; referenced members have no order field or back-pointer.
+
+## Views
+
+A view is a collection entity established by its first `StrangeMatter.Entity.Identity` component. Its `StrangeMatter.Collection.View` component owns the member list. Generic [geometric scope](../Component_Schema/v4/Component_Types/StrangeMatter/Views/StrangeMatter.View.GeometricScope.schema.json), descriptive information, settings from a producing tool, and rendered outputs are separate components on the view's `EntityGUID`; they do not need membership entries merely to describe the view. The collection header's `ComponentClassification` states the view representation, such as `floor plan orthographic` or `3D perspective camera`, without opening the payload.
+
+Each View member carries `{ EntityGUID, ComponentGUID, ComponentVersionGUID }` and an optional `Role`. The entity GUID identifies the subject; the component and version GUIDs select the exact representation used by the view. A 2D view can select a view-specific graphics component of a model entity rather than its generic 3D geometry. A linked model can be another collection entity; select the exact collection component version that the view uses. Resolve each member to confirm that its component belongs to the stated entity. Reject missing targets, self-membership, and cycles through nested collections. Referenced components carry no back-pointer to the view.
+
+Membership has its own component identity and provenance, separate from the view Identity. Another contributor may publish a new `Collection.View` component on the same view entity with a new `ComponentGUID`, leaving the original contribution immutable. A replacement may use a component-scope `supersedes` relation; alternatives may coexist. The payload is a complete selected set for that component version, because relations do not merge member arrays. Repository policy determines who may publish on an entity.
 
 ## Provenance scope
 
