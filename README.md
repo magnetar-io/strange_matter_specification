@@ -46,6 +46,12 @@ A collection is an entity with its own Identity component and a collection compo
 
 [`StrangeMatter.Collection.File.Membership`](Component_Schema/v4/Component_Types/StrangeMatter/Collections/StrangeMatter.Collection.File.Membership.schema.json) is a complete manifest of the component versions emitted from one source file under a declared export contract. It lets consumers find or filter a file's exported contents without putting file-membership back-pointers on every component. A linked file's view-specific subset can be a separate collection derived from that manifest.
 
+## Geometry and placement
+
+Author a geometric representation in its local coordinates around `(0, 0, 0)`. Publish a separate [`StrangeMatter.Geometry.Placement`](Component_Schema/v4/Component_Types/StrangeMatter/Geometry/StrangeMatter.Geometry.Placement.schema.json) component that points to the exact representation version through a component-scope `extends` relation. Its row-major 4-by-4 matrix maps local 3D coordinates into a named destination frame; the matrix can represent translation, rotation, scale, reflection, and shear. A 2D curve uses a local `z=0` plane and the same 3D placement contract. A view's local geometric scope likewise gets a placement that locates its cut in 3D. Geometry values stay separate from placement, so one representation can be reused at different positions.
+
+Sheet membership still records where a view, annotation, or title block is placed **on the page**. That sheet occurrence is a layout relationship, distinct from the 3D placement of the view's geometric scope.
+
 ## Provenance, sources, and work
 
 `Provenance.Initiator` identifies the human or agent who caused a component to be created. `Provenance.Source` identifies a tool, document, data source, or URI; `Provenance.Context` identifies its resource and project. A collection type may declare that selected context facts apply to components it covers; the collection's initiator and source still describe the collection itself. For page, sheet, cell, or position inside a source, use a separate [`StrangeMatter.Document.Source` component](Component_Schema/v4/Component_Types/StrangeMatter/Documents/StrangeMatter.Document.Source.schema.json). Optional [`StrangeMatter.Agent.Description`](Component_Schema/v4/Component_Types/StrangeMatter/Agents/StrangeMatter.Agent.Description.schema.json) components can provide agent-facing narration for an entity or exact component version.

@@ -60,6 +60,12 @@ The references establish which versions are covered. UUIDs alone do not authenti
 
 For the recording example, first create [Team Meetings Identity](../Component_Schema/v4/examples/series-identity.json), then its [collection component](../Component_Schema/v4/examples/series-collection.json). Separately create [Meeting 2 Identity](../Component_Schema/v4/examples/meeting-identity.json); its [recording](../Component_Schema/v4/examples/meeting-session.json) and [transcript](../Component_Schema/v4/examples/meeting-transcript.json) components share the meeting `EntityGUID` but contain no collection reference. The collection payload lists the meeting Identity, recording, and transcript versions. Meeting 3 would get another Identity component and entity GUID; a later collection version could cover its components too.
 
+## Geometric representation and placement
+
+A geometric component stores local-coordinate values centered on its chosen `(0, 0, 0)` anchor. It does not bake its position in a project or view into the representation. Publish a separate `StrangeMatter.Geometry.Placement` component on the same entity with one component-scope `extends` relation to the exact geometric component version. Its row-major 4-by-4 affine matrix maps local column vectors `[x, y, z, 1]` into a named 3D destination coordinate system; translation uses the declared destination units. This allows distinct placements of one geometry version and keeps reuse and relationship decisions independent of position. Verify the referenced version belongs to the same entity when the placement is entity-specific, and validate frame compatibility, matrix invertibility, and units when resolving.
+
+For a 2D representation, local points lie in `z=0`; the 4-by-4 placement locates the plane and its curves in 3D. A `StrangeMatter.View.GeometricScope` component similarly stores local orthographic extents, while a Geometry.Placement component locates the cut plane or volume in project space. Perspective camera geometry needs its own representation contract. Sheet-member page placement remains a relationship fact in the Sheet.Membership payload, distinct from the 3D placement of a view's geometric scope.
+
 ## Field placement
 
 | Information | V4 placement | Reason |

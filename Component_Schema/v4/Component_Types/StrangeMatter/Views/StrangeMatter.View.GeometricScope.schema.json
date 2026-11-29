@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.View.GeometricScope",
-  "version": "1.0",
-  "description": "Generic geometric scope that constrains a view, separate from geometry or graphics of the objects visible in it and separate from tool-specific view settings. This first contract stores orthographic extents; other projection and clipping contracts require their own reviewed schema versions.",
+  "version": "1.1",
+  "description": "Generic geometric scope that constrains a view, separate from geometry or graphics of the objects visible in it and separate from tool-specific view settings. This first contract stores orthographic extents; other projection and clipping contracts require their own reviewed schema versions. Its extents are authored in the view-local frame; publish StrangeMatter.Geometry.Placement on the same entity to locate the view cut in 3D.",
   "allOf": [
     {
       "$ref": "../../../Header_Schema/component_v4.schema.json"
@@ -17,7 +17,7 @@
           "const": "StrangeMatter.View.GeometricScope"
         },
         "SchemaVersion": {
-          "const": "1.0"
+          "const": "1.1"
         },
         "PayloadDataType": {
           "const": "application/json"
@@ -47,7 +47,7 @@
       }
     },
     "Payload": {
-      "description": "Inline extent values, coordinate system, and units that constrain this orthographic view. This is scope geometry, not member-object geometry or rendered graphics. Source context belongs in Provenance or Document.Source; external view IDs belong in Instance.ForeignIDs.",
+      "description": "Inline extent values, coordinate system, and units that constrain this orthographic view. This is scope geometry, not member-object geometry or rendered graphics. Source context belongs in Provenance or Document.Source; external view IDs belong in Instance.ForeignIDs. The extent coordinates are local; global view-cut position and orientation belong in a separate StrangeMatter.Geometry.Placement component.",
       "$ref": "#/$defs/OrthographicGeometryValues"
     }
   },
@@ -70,7 +70,7 @@
     },
     "Extents": {
       "type": "object",
-      "description": "Axis-aligned 2D or 3D bounds for the view. Minimum and maximum must use the same coordinate dimension; consumers should check that relationship and minimum-to-maximum order because this schema does not express them.",
+      "description": "Axis-aligned 2D or 3D bounds in the view-local frame. A 2D extent lies in the local z=0 plane. Minimum and maximum must use the same coordinate dimension; consumers check that relationship and minimum-to-maximum order.",
       "properties": {
         "minimum": {
           "type": "array",
@@ -90,7 +90,8 @@
         },
         "coordinateSystem": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "The local view coordinate frame; the separate placement matrix maps this frame into a named 3D destination frame."
         },
         "units": {
           "type": "string",

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Geometry.Placement",
+  "version": "1.0",
+  "description": "A 3D placement of one exact geometric representation component version. Geometry is authored in local coordinates around its origin; this separate component maps that local frame into a named 3D target coordinate system with a 4-by-4 homogeneous matrix. Use a component-scope extends relation to pin the representation being placed. Several placements of one representation can coexist without changing its geometry.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "Payload"
+  ],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Geometry.Placement"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
+        "ComponentClassification": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What this placement positions, such as view cut 3D placement, 2D curve placement, or solid placement. The exact target component version is in Relations."
+        },
+        "Relations": {
+          "type": "array",
+          "contains": {
+            "type": "object",
+            "required": [
+              "Scope",
+              "Kind"
+            ],
+            "properties": {
+              "Scope": {
+                "const": "component"
+              },
+              "Kind": {
+                "const": "extends"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1,
+          "description": "Exactly one component-scope extends relation identifies the geometric representation version positioned by this matrix. Other relations, such as supersedes, may also occur."
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Geometry.Placement"
+            }
+          },
+          "description": "An optional compatible placement source. The producer must define composition before executing inheritance."
+        }
+      },
+      "required": [
+        "Relations"
+      ]
+    },
+    "Payload": {
+      "type": "object",
+      "required": [
+        "Matrix",
+        "CoordinateSystem",
+        "Units"
+      ],
+      "description": "A row-major 4-by-4 affine matrix applied to column vectors [x,y,z,1] in the referenced geometry local frame. The last row is [0,0,0,1]. Translation is expressed in Units of the target CoordinateSystem. Scale, reflection, and shear may be represented even if a source tool cannot author them. A resolver checks invertibility and the coordinate/unit mapping.",
+      "properties": {
+        "Matrix": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Rows 0–2 contain the 3D linear transform and translation in column 3; row 3 is [0,0,0,1].",
+          "prefixItems": [
+            {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "const": 0
+                },
+                {
+                  "const": 0
+                },
+                {
+                  "const": 0
+                },
+                {
+                  "const": 1
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            }
+          ]
+        },
+        "CoordinateSystem": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The 3D destination coordinate reference or frame."
+        },
+        "Units": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Units of destination coordinates and matrix translation."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
