@@ -8,6 +8,14 @@
 
 Strange Matter is a format, vendor, and tool agnostic way to describe a shared **entity** through independently authored **components**. A door, room, view, meeting, or collection can have many components from different people and systems. Each component identifies what data it represents before a consumer reads its payload, and each version remains independently addressable.
 
+## Why the data is explicit
+
+Other systems also expose detailed design data as components. The [Autodesk AEC Data Model](https://aps.autodesk.com/en/docs/aecdatamodel/v1/developers_guide/overview/) makes granular model data available through its cloud API. [Motif](https://github.com/motif-io/motif-proto/blob/main/README.md) publishes versioned Protobuf component contracts for its platform. These are useful ways to work with structured data. Strange Matter puts the exchange contract in the component records themselves: each record identifies its type and version, the entity it describes, and its relationships; provenance and payload can be included or retrieved separately.
+
+That makes the format deliberately verbose. IDs, versions, and context may recur across records, while collections explicitly list the component versions they cover. The extra structure lets different owners publish, move, and combine their own pieces of an entity while preserving what each piece means and where it came from. A platform can still index the data, enforce permissions, and offer convenient APIs. The component records and their referenced context are designed to remain usable when they move between platforms, without requiring one platform to remain the authority for every relationship.
+
+The header also separates **finding and understanding data** from **retrieving the data itself**. Its typed `Instance` fields say what a component is, how it is classified, which schema version governs it, what format its payload uses, and how it relates to other records. A client can make a small discovery request for headers, choose the component versions it needs, and then fetch only those payloads. This matters when payloads are large or remote, and it lets an API offer useful search and selection without requiring clients to download and inspect every payload first.
+
 ## Current specification
 
 This repository defines **Strange Matter V4**. The authoritative [component envelope schema](Component_Schema/v4/Header_Schema/component_v4.schema.json) has version `4.4`. The [Strange Matter component type library](Component_Schema/v4/Component_Types/StrangeMatter/README.md) contains the types published here; other publishers can define their own types against the same envelope. The [component model](docs/v4-component-model.md) explains field placement and relationships, and the [collection guide](docs/v4-collection-types.md) explains collection contracts.
