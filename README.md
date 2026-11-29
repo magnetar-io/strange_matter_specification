@@ -48,9 +48,9 @@ A collection is an entity with its own Identity component and a collection compo
 
 ## Geometry and placement
 
-Author a geometric representation in its local coordinates around `(0, 0, 0)`. Publish a separate [`StrangeMatter.Geometry.Placement`](Component_Schema/v4/Component_Types/StrangeMatter/Geometry/StrangeMatter.Geometry.Placement.schema.json) component that points to the exact representation version through a component-scope `extends` relation. Its row-major 4-by-4 matrix maps local 3D coordinates into a named destination frame; the matrix can represent translation, rotation, scale, reflection, and shear. A 2D curve uses a local `z=0` plane and the same 3D placement contract. A view's local geometric scope likewise gets a placement that locates its cut in 3D. Geometry values stay separate from placement, so one representation can be reused at different positions.
+Author a geometric representation in its local coordinates around `(0, 0, 0)`. Publish a separate [`StrangeMatter.Geometry.Placement`](Component_Schema/v4/Component_Types/StrangeMatter/Geometry/StrangeMatter.Geometry.Placement.schema.json) component that points to the exact representation version through a component-scope `extends` relation. Its row-major 4-by-4 matrix maps local 3D coordinates into a named destination frame; the matrix can represent translation, rotation, scale, reflection, and shear. A 2D curve uses a local `z=0` plane and the same 3D placement contract. Reusable element geometry stays separate from placement, so one representation can be reused at different positions. A view is the exception: its `StrangeMatter.View.GeometricScope` directly records its rectangle and viewing direction in the global 3D frame of the data it views.
 
-Sheet membership still records where a view, annotation, or title block is placed **on the page**. That sheet occurrence is a layout relationship, distinct from the 3D placement of the view's geometric scope.
+Sheet membership records where a view, annotation, or title block is placed **on the page**. That sheet occurrence is a layout relationship, independent of the view's global 3D scope.
 
 ## Provenance, sources, and work
 

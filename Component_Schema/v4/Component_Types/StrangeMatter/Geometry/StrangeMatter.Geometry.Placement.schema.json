@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.Geometry.Placement",
   "version": "1.0",
-  "description": "A 3D placement of one exact geometric representation component version. Geometry is authored in local coordinates around its origin; this separate component maps that local frame into a named 3D target coordinate system with a 4-by-4 homogeneous matrix. Use a component-scope extends relation to pin the representation being placed. Several placements of one representation can coexist without changing its geometry.",
+  "description": "A 3D placement of one exact reusable element-geometry representation component version. Globally positioned view scope is defined directly by View.GeometricScope instead. Geometry is authored in local coordinates around its origin; this separate component maps that local frame into a named 3D target coordinate system with a 4-by-4 homogeneous matrix. Use a component-scope extends relation to pin the representation being placed. Several placements of one representation can coexist without changing its geometry.",
   "allOf": [
     {
       "$ref": "../../../Header_Schema/component_v4.schema.json"
@@ -28,7 +28,7 @@
         "ComponentClassification": {
           "type": "string",
           "minLength": 1,
-          "description": "What this placement positions, such as view cut 3D placement, 2D curve placement, or solid placement. The exact target component version is in Relations."
+          "description": "What reusable element geometry this places, such as 2D curve placement, projected graphics placement, or solid placement. The exact target version is in Relations."
         },
         "Relations": {
           "type": "array",

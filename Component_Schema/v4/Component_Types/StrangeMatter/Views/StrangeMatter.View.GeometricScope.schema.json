@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "StrangeMatter.View.GeometricScope",
-  "version": "1.1",
-  "description": "Generic geometric scope that constrains a view, separate from geometry or graphics of the objects visible in it and separate from tool-specific view settings. This first contract stores orthographic extents; other projection and clipping contracts require their own reviewed schema versions. Its extents are authored in the view-local frame; publish StrangeMatter.Geometry.Placement on the same entity to locate the view cut in 3D.",
+  "version": "1.2",
+  "description": "Generic orthographic view scope expressed directly in the global 3D coordinate frame of the data it views. Four 3D footprint corners locate and orient the view plane; ViewDirection states where it looks. This is distinct from reusable element geometry and from sheet-page placement. Complex clipping requires a separate reviewed contract.",
   "allOf": [
     {
       "$ref": "../../../Header_Schema/component_v4.schema.json"
@@ -17,7 +17,7 @@
           "const": "StrangeMatter.View.GeometricScope"
         },
         "SchemaVersion": {
-          "const": "1.1"
+          "const": "1.2"
         },
         "PayloadDataType": {
           "const": "application/json"
@@ -47,63 +47,74 @@
       }
     },
     "Payload": {
-      "description": "Inline extent values, coordinate system, and units that constrain this orthographic view. This is scope geometry, not member-object geometry or rendered graphics. Source context belongs in Provenance or Document.Source; external view IDs belong in Instance.ForeignIDs. The extent coordinates are local; global view-cut position and orientation belong in a separate StrangeMatter.Geometry.Placement component.",
-      "$ref": "#/$defs/OrthographicGeometryValues"
+      "$ref": "#/$defs/GlobalOrthographicScope",
+      "description": "Global 3D view plane and viewing direction. No separate Geometry.Placement component is needed to locate this scope."
     }
   },
   "required": [
     "Payload"
   ],
   "$defs": {
-    "OrthographicGeometryValues": {
+    "GlobalOrthographicScope": {
       "type": "object",
-      "description": "Geometric extent values for an orthographic view.",
-      "properties": {
-        "extents": {
-          "$ref": "#/$defs/Extents"
-        }
-      },
       "required": [
-        "extents"
+        "Footprint",
+        "ViewDirection",
+        "CoordinateSystem",
+        "Units"
       ],
-      "additionalProperties": false
-    },
-    "Extents": {
-      "type": "object",
-      "description": "Axis-aligned 2D or 3D bounds in the view-local frame. A 2D extent lies in the local z=0 plane. Minimum and maximum must use the same coordinate dimension; consumers check that relationship and minimum-to-maximum order.",
+      "description": "An orthographic view positioned in the same global 3D frame as its viewed data. Consumers check that corners form a nondegenerate planar rectangle in perimeter order, and that ViewDirection is a nonzero vector perpendicular to the footprint.",
       "properties": {
-        "minimum": {
+        "Footprint": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Four global 3D corners of the view rectangle in perimeter order. They are not local 2D coordinates."
+        },
+        "ViewDirection": {
           "type": "array",
           "items": {
             "type": "number"
           },
-          "minItems": 2,
-          "maxItems": 3
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Nonzero global 3D direction from the view plane into the viewed data; consumers normalize it when needed."
         },
-        "maximum": {
-          "type": "array",
-          "items": {
-            "type": "number"
+        "DepthRange": {
+          "type": "object",
+          "required": [
+            "Near",
+            "Far"
+          ],
+          "description": "Optional near and far distances from the footprint plane measured along ViewDirection in Units. Consumers verify Near is not greater than Far.",
+          "properties": {
+            "Near": {
+              "type": "number"
+            },
+            "Far": {
+              "type": "number"
+            }
           },
-          "minItems": 2,
-          "maxItems": 3
+          "additionalProperties": false
         },
-        "coordinateSystem": {
+        "CoordinateSystem": {
           "type": "string",
           "minLength": 1,
-          "description": "The local view coordinate frame; the separate placement matrix maps this frame into a named 3D destination frame."
+          "description": "Global 3D frame shared with the viewed data."
         },
-        "units": {
+        "Units": {
           "type": "string",
           "minLength": 1
         }
       },
-      "required": [
-        "minimum",
-        "maximum",
-        "coordinateSystem",
-        "units"
-      ],
       "additionalProperties": false
     }
   }
