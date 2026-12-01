@@ -60,6 +60,8 @@ A collection is an entity with its own Identity component and a collection compo
 
 Author a geometric representation in its local coordinates around `(0, 0, 0)`. Publish a separate [`StrangeMatter.Geometry.Placement`](Component_Schema/v4/Component_Types/StrangeMatter/Geometry/StrangeMatter.Geometry.Placement.schema.json) component that points to the exact representation version through a component-scope `extends` relation. Its row-major 4-by-4 matrix maps local 3D coordinates into a named destination frame; the matrix can represent translation, rotation, scale, reflection, and shear. A 2D curve uses a local `z=0` plane and the same 3D placement contract. Reusable element geometry stays separate from placement, so one representation can be reused at different positions. A view is the exception: its `StrangeMatter.View.GeometricScope` directly records its polygonal footprint and viewing direction in the global 3D frame of the data it views.
 
+Representation and encoding can define distinct component types: [OpenUSD mesh](Component_Schema/v4/Component_Types/StrangeMatter/Geometry/StrangeMatter.Geometry.Mesh.OpenUSD.Typical.schema.json) and [STEP B-rep](Component_Schema/v4/Component_Types/StrangeMatter/Geometry/StrangeMatter.Geometry.BRep.STEP.Typical.schema.json) each have reusable `Typical` and placed `Instance` variants. An instance can pin an exact compatible source through `InheritsFrom`; placement remains separate. The [OpenUSD mesh examples](Component_Schema/v4/examples/openusd-mesh-typical.json) show a reusable binary representation and an inherited instance.
+
 Sheet membership records where a view, annotation, or title block is placed **on the page**. That sheet occurrence is a layout relationship, independent of the view's global 3D scope.
 
 ## Provenance, sources, and work
@@ -79,7 +81,7 @@ Put JSON values directly under `Payload`; do not turn an object into an escaped 
 }
 ```
 
-A payload stored elsewhere can be a URI string. Binary content inside a JSON component must be encoded as JSON-safe text, such as Base64. The component type or payload profile defines whether a string is a URI, literal text, or encoded binary and how to interpret it. Component and entity references belong in `Instance.Relations` or `InheritsFrom`, except for collection membership, which belongs in the collection payload.
+A file-based payload can be a URI string. Any non-text payload can instead be stored as bytes outside the JSON envelope, such as a database BLOB column keyed by `ComponentVersionGUID`; its JSON `Payload` is omitted. `Instance.PayloadDataType` identifies the actual encoding in either storage form. The component type defines how to interpret the value and whether a `null` payload means exact reuse through `InheritsFrom`. Component and entity references belong in `Instance.Relations` or `InheritsFrom`, except for collection membership, which belongs in the collection payload. See [payload storage and reuse](docs/v4-component-model.md#payload-storage-and-reuse).
 
 <p align="center">
   <img src="What_Data_Craves.png" alt="Strange Matter: What Data Craves illustration" width="640" />

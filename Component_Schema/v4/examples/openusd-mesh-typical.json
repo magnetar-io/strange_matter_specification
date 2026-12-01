@@ -1,0 +1,47 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Geometry.Mesh.OpenUSD.Typical",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.0",
+    "ComponentClassification": "door panel mesh",
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000500",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000502",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000503",
+    "PayloadDataType": "application/octet-stream; format=usdc",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": null,
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": null,
+      "ToolID": null,
+      "Authority": null,
+      "Version": null,
+      "RunID": null
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  }
+}

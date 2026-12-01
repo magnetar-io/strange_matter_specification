@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Geometry.Mesh.OpenUSD.Typical",
+  "version": "1.0",
+  "HeaderSchemaVersion": "4.4",
+  "description": "Reusable Mesh geometry in OpenUSD, authored in local coordinates; typical use. Placement is a separate component. Binary bytes may be stored in a database BLOB column keyed by ComponentVersionGUID, with no JSON Payload value; a URI is another storage option. Null means inherited source bytes. A null payload requires a compatible InheritsFrom source at export and resolution time. Mesh.OpenUSD does not claim exact B-rep topology.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    },
+    {
+      "if": {
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Payload": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "required": [
+              "InheritsFrom"
+            ],
+            "properties": {
+              "InheritsFrom": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Geometry.Mesh.OpenUSD.Typical"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "ComponentClassification": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Specific representation use; Revit detail level belongs in a separate Revit classification component."
+        },
+        "PayloadDataType": {
+          "enum": [
+            "model/vnd.usda",
+            "model/vnd.usdz+zip",
+            "application/octet-stream; format=usdc"
+          ],
+          "description": "OpenUSD text USDA, packaged USDZ, or binary USDC. The USDC value is a Strange Matter convention because it has no registered specific media type."
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "enum": [
+                "StrangeMatter.Geometry.Mesh.OpenUSD.Typical",
+                "StrangeMatter.Geometry.Mesh.OpenUSD.Instance"
+              ]
+            }
+          },
+          "description": "Exact compatible geometry component version. Typical denotes intended reuse; Instance may point to a typical or another compatible instance."
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
+        }
+      }
+    },
+    "Payload": {
+      "description": "Optional JSON projection of the geometry bytes. In a database, the actual bytes may live in a BLOB column keyed by ComponentVersionGUID, and Payload is omitted from JSON. A URI can be used by an external asset store. Null is reserved for exact InheritsFrom reuse with no own bytes. The storage layer verifies that a non-inherited version has bytes or a resolvable URI.",
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

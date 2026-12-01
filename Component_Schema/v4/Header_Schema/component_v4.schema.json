@@ -16,7 +16,7 @@
       "$ref": "#/$defs/Provenance"
     },
     "Payload": {
-      "description": "The component type or producing app defines the value, URI, or encoded binary representation. Except for collection membership payloads, entity and component references belong in Instance.Relations or InheritsFrom, not here. Omit this member when the API returns only the component's identifying information."
+      "description": "The component type or producing app defines the JSON value or URI. Raw binary bytes are stored outside this JSON envelope, such as in a database BLOB column keyed by ComponentVersionGUID; omit Payload from the JSON representation when the bytes are stored there. A file-based representation uses a URI string in Payload. PayloadDataType identifies the actual encoding regardless of storage. Except for collection membership payloads, entity and component references belong in Instance.Relations or InheritsFrom, not here. An API may also omit Payload when returning only identifying information."
     }
   },
   "additionalProperties": false,
@@ -84,7 +84,8 @@
         },
         "PayloadDataType": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Format or media type of this component's values or bytes, independent of whether they are inline JSON, stored as binary in a separate column, inherited, or resolved from a URI."
         },
         "Date": {
           "type": [

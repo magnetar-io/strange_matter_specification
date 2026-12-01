@@ -1,0 +1,87 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Geometry.Placement",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.0",
+    "ComponentClassification": "solid placement",
+    "Status": "active",
+    "EntityGUID": "019a0000-0000-7000-8000-000000000510",
+    "ComponentGUID": "019a0000-0000-7000-8000-000000000515",
+    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000516",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "extends",
+        "Target": {
+          "ComponentGUID": "019a0000-0000-7000-8000-000000000512",
+          "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000513"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": null,
+      "ToolID": null,
+      "Authority": null,
+      "Version": null,
+      "RunID": null
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "Matrix": [
+      [
+        1,
+        0,
+        0,
+        12
+      ],
+      [
+        0,
+        1,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "CoordinateSystem": "Example project model frame",
+    "Units": "m"
+  }
+}
