@@ -16,6 +16,8 @@ That makes the format deliberately verbose. IDs, versions, and context may recur
 
 The header also separates **finding and understanding data** from **retrieving the data itself**. Its typed `Instance` fields say what a component is, how it is classified, which schema version governs it, what format its payload uses, and how it relates to other records. A client can make a small discovery request for headers, choose the component versions it needs, and then fetch only those payloads. This matters when payloads are large or remote, and it lets an API offer useful search and selection without requiring clients to download and inspect every payload first.
 
+Producers may [capture first and derive later](docs/v4-component-model.md#capture-first-derive-later): get source data and the metadata needed to interpret it into independently versioned components, then let other systems produce open formats, analyses, or other products as new components. This can keep extraction from a source application fast and thorough while allowing conversion work to happen later without repeatedly reopening the source.
+
 ## Current specification
 
 This repository defines **Strange Matter V4**. The authoritative [component envelope schema](Component_Schema/v4/Header_Schema/component_v4.schema.json) has version `4.4`. The [Strange Matter component type library](Component_Schema/v4/Component_Types/StrangeMatter/README.md) contains the types published here; other publishers can define their own types against the same envelope. The [component model](docs/v4-component-model.md) explains field placement and relationships, and the [collection guide](docs/v4-collection-types.md) explains collection contracts.
