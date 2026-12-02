@@ -10,7 +10,18 @@ This combined V4 demonstration follows two early design documents into a buildin
 - [Meeting series](meetings/README.md) contains two meeting entities, fictional transcripts, recordings, and follow-up instructions.
 - The PDF and CSV assets are independently versioned components. Each extracted requirement or program space points to the exact source asset version. Document.Source supplies a page or cell location for each extracted value.
 - The Building Program membership points to Public and Workplace department memberships. Each department membership points to exact Program.Space versions. Spaces never carry collection back-pointers.
-- Meeting 2's [room-requirement instruction](meetings/02-follow-up-3-room-requirement.json) points to the [Meeting Room program space](program/30-space-02-meeting-room-program.json). The [new requirement](program/31-meeting-room-new-requirement.json) on that space points back to the exact instruction version. A separate [control-point specification item](program/30-space-02-meeting-room-spec-controls.json) cites the new requirement and an extracted PDF requirement through its `Instance.Relations`.
+- Meeting 2's [room-requirement instruction](meetings/02-follow-up-3-room-requirement.json) points to the [Meeting Room program space](program/30-space-02-meeting-room-program.json). The [new requirement](program/31-meeting-room-new-requirement.json) on that space points back to the exact instruction version. A separate [control-point specification item](program/30-space-02-meeting-room-spec-controls.json) cites the new requirement through its `Instance.Relations`.
+
+The instruction has Meeting 2's `Instance.EntityGUID` (`019c0000-0000-7000-8000-000000001015`). The new requirement and control-point specification item have the Meeting Room space's `Instance.EntityGUID` (`019d0000-0000-7000-8000-0000000020dd`). The requirement therefore describes the space; its `result_of_instruction` relation records which meeting action produced it.
+
+| Diagram arrow | Source component | `Instance.Relations[].Scope` | `Instance.Relations[].Kind` | Exact `Target.ComponentGUID` / `Target.ComponentVersionGUID` |
+| --- | --- | --- | --- | --- |
+| R1 | Meeting 2 instruction | `component` | `requests_requirement_for` | `019d0000-0000-7000-8000-0000000020e2` / `019d0000-0000-7000-8000-0000000020e3` (Program.Space) |
+| R2 | New requirement | `component` | `result_of_instruction` | `019e0000-0000-7000-8000-000000000001` / `019e0000-0000-7000-8000-000000000002` (instruction) |
+| R3 | Control-point specification item | `component` | `extends` | `019d0000-0000-7000-8000-0000000020e2` / `019d0000-0000-7000-8000-0000000020e3` (Program.Space) |
+| R4 | Control-point specification item | `component` | `implements_requirement` | `019e0000-0000-7000-8000-000000000003` / `019e0000-0000-7000-8000-000000000004` (new requirement) |
+
+All four relation entries also have `Qualifier: null`. The exact target pair is part of the source component's `Instance` header, not its payload. The instruction's payload describes the work and assignee; the requirement and specification payloads hold their values.
 
 ## Classification choice
 
