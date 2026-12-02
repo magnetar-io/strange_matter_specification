@@ -1,0 +1,55 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Entity.Identity",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.2",
+    "ComponentClassification": "entity identity",
+    "Status": "active",
+    "EntityGUID": "019d0000-0000-7000-8000-0000000020f3",
+    "ComponentGUID": "019d0000-0000-7000-8000-0000000020f4",
+    "ComponentVersionGUID": "019d0000-0000-7000-8000-0000000020f5",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": null,
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": null,
+      "ToolID": null,
+      "Authority": null,
+      "Version": null,
+      "RunID": null
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "Name": "Focus Room",
+    "Number": "P-04",
+    "DisplayName": null,
+    "Aliases": [],
+    "ForeignIDs": {},
+    "Attributes": {}
+  }
+}

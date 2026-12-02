@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Requirement.Design",
+  "version": "1.0",
+  "HeaderSchemaVersion": "4.4",
+  "description": "One independently versioned design requirement extracted from a source or authored directly. Classification states its application, such as building-wide, area, or room requirement. Source document version references belong in Relations and the position within the document belongs in a Document.Source sibling component.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "Payload"
+  ],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Requirement.Design"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "ComponentClassification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Requirement.Design"
+            }
+          }
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": [
+        "Statement"
+      ],
+      "properties": {
+        "Statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "AcceptanceCriteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "Rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

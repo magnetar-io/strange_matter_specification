@@ -1,0 +1,63 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Program.Space",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.0",
+    "ComponentClassification": "program space",
+    "Status": "active",
+    "EntityGUID": "019d0000-0000-7000-8000-0000000020e8",
+    "ComponentGUID": "019d0000-0000-7000-8000-0000000020ed",
+    "ComponentVersionGUID": "019d0000-0000-7000-8000-0000000020ee",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "extracted_from",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-00000000200d",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-00000000200e"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": "tool",
+      "ToolID": "example-space-list-importer",
+      "Authority": null,
+      "Version": "1.0",
+      "RunID": "space-list-run-1"
+    },
+    "Context": {
+      "Path": "file:///example/project/program/typical-space-list.csv",
+      "Document": {
+        "Name": "typical-space-list.csv"
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "SpaceCount": 1,
+    "NetAreaPerSpace": 240.0,
+    "AreaUnit": "m2",
+    "TargetOccupancy": 40
+  }
+}

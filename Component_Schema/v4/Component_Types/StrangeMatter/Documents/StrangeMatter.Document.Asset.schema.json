@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Document.Asset",
+  "version": "1.0",
+  "HeaderSchemaVersion": "4.4",
+  "description": "A retrievable source document asset. Its Identity gives the document a human-readable name; ComponentClassification names its use and PayloadDataType its actual file format. Payload is a file URI or is omitted when the bytes are stored by ComponentVersionGUID in a binary store. Extraction products point to the exact asset version through Relations.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Document.Asset"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "ComponentClassification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "PayloadDataType": {
+          "enum": [
+            "application/pdf",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "text/csv"
+          ]
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Document.Asset"
+            }
+          }
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
+        }
+      }
+    },
+    "Payload": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 1,
+      "description": "URI to the complete source document. Omit Payload when the exact bytes are held in a binary store."
+    }
+  }
+}

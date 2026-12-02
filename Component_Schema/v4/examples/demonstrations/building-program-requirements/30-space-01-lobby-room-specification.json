@@ -1,0 +1,108 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Room.Specification",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.0",
+    "ComponentClassification": "room specification",
+    "Status": "active",
+    "EntityGUID": "019d0000-0000-7000-8000-0000000020d2",
+    "ComponentGUID": "019d0000-0000-7000-8000-0000000020db",
+    "ComponentVersionGUID": "019d0000-0000-7000-8000-0000000020dc",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "extends",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-0000000020d7",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-0000000020d8"
+        },
+        "Qualifier": null
+      },
+      {
+        "Scope": "component",
+        "Kind": "implements_requirement",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-00000000201d",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-00000000201e"
+        },
+        "Qualifier": {
+          "ItemKey": "wayfinding"
+        }
+      },
+      {
+        "Scope": "component",
+        "Kind": "implements_requirement",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-0000000020ad",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-0000000020ae"
+        },
+        "Qualifier": {
+          "ItemKey": "wayfinding"
+        }
+      },
+      {
+        "Scope": "component",
+        "Kind": "implements_requirement",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-000000002026",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-000000002027"
+        },
+        "Qualifier": {
+          "ItemKey": "seating"
+        }
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": "tool",
+      "ToolID": "example-room-specification-service",
+      "Authority": null,
+      "Version": "1.0",
+      "RunID": "room-spec-run-1"
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "Items": [
+      {
+        "Key": "wayfinding",
+        "Description": "Directional signs at main decision points",
+        "Quantity": 1,
+        "Unit": "set",
+        "Notes": null
+      },
+      {
+        "Key": "seating",
+        "Description": "Waiting seats",
+        "Quantity": 1,
+        "Unit": "set",
+        "Notes": null
+      }
+    ]
+  }
+}

@@ -39,6 +39,10 @@ Every current Strange Matter type schema constrains `Instance.InheritsFrom.Compo
 | [Collection.Sheet.Membership](Collections/StrangeMatter.Collection.Sheet.Membership.schema.json) | `architectural drawing sheet` and other sheet uses | Placed component versions grouped into display layers on a page |
 | [Collection.File.Membership](Collections/StrangeMatter.Collection.File.Membership.schema.json) | `Revit model file export`, `PDF document export`, and other source-file kinds | Complete component manifest for one source file under a declared export contract |
 | [Spatial.Context](Spatial/StrangeMatter.Spatial.Context.schema.json) | `spatial context` | Spatial entity links and ordered paths in its own `Instance.Relations` |
+| [Document.Asset](Documents/StrangeMatter.Document.Asset.schema.json) | Source document use, such as `design requirements document` or `program space list` | PDF, CSV, or spreadsheet source bytes via URI or binary store |
+| [Requirement.Design](Requirements/StrangeMatter.Requirement.Design.schema.json) | Building, area, or space design requirement | One independently versioned requirement statement |
+| [Program.Space](Programs/StrangeMatter.Program.Space.schema.json) | `program space` | Target space count, area, and occupancy |
+| [Room.Specification](Specifications/StrangeMatter.Room.Specification.schema.json) | `room specification` | Items and exact requirement links layered onto a program space |
 | [Document.Source](Documents/StrangeMatter.Document.Source.schema.json) | `document source` | Source resource in Provenance, entity-wide subject from `EntityGUID` or exact component target from `extends`, local context in Payload |
 | [Recording.Session](Recordings/StrangeMatter.Recording.Session.schema.json) | `meeting recording session`, `narration recording session` | Session metadata |
 | [Recording.Video](Recordings/StrangeMatter.Recording.Video.schema.json) | `screen capture video`, `review video` | Screen and review video |

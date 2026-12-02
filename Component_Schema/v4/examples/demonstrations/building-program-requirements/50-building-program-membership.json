@@ -1,0 +1,77 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Collection.Hierarchy.Membership",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.2",
+    "ComponentClassification": "building program hierarchy",
+    "Status": "active",
+    "EntityGUID": "019d0000-0000-7000-8000-0000000020c3",
+    "ComponentGUID": "019d0000-0000-7000-8000-000000002102",
+    "ComponentVersionGUID": "019d0000-0000-7000-8000-000000002103",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "extracted_from",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-00000000200d",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-00000000200e"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": null,
+      "ToolID": null,
+      "Authority": null,
+      "Version": null,
+      "RunID": null
+    },
+    "Context": {
+      "Path": "file:///example/project/program/typical-space-list.csv",
+      "Document": {
+        "Name": "typical-space-list.csv"
+      },
+      "DataSource": null,
+      "ProjectName": "Example Civic Building",
+      "ProjectNumber": "DEMO-002",
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "Entries": [
+      {
+        "Member": {
+          "ComponentGUID": "019d0000-0000-7000-8000-0000000020fe",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-0000000020ff"
+        },
+        "Parent": null,
+        "FractionalIndex": "a0"
+      },
+      {
+        "Member": {
+          "ComponentGUID": "019d0000-0000-7000-8000-000000002100",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-000000002101"
+        },
+        "Parent": null,
+        "FractionalIndex": "a1"
+      }
+    ]
+  }
+}

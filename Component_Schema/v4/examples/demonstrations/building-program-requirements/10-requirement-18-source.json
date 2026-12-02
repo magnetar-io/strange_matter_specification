@@ -1,0 +1,64 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Document.Source",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.2",
+    "ComponentClassification": "document source",
+    "Status": "active",
+    "EntityGUID": "019d0000-0000-7000-8000-0000000020a8",
+    "ComponentGUID": "019d0000-0000-7000-8000-0000000020af",
+    "ComponentVersionGUID": "019d0000-0000-7000-8000-0000000020b0",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "extends",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-0000000020ad",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-0000000020ae"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": "document",
+      "ToolID": null,
+      "Authority": null,
+      "Version": null,
+      "RunID": null
+    },
+    "Context": {
+      "Path": "file:///example/project/requirements/design-requirements.pdf",
+      "Document": {
+        "Name": "design-requirements.pdf"
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "LocalContext": {
+      "Kind": "page",
+      "Reference": "5"
+    },
+    "PositionReference": "Requirement R-18"
+  }
+}

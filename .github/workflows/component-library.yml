@@ -20,3 +20,5 @@ jobs:
         run: python -m pip install jsonschema==4.23.0
       - name: Validate V4 examples
         run: python scripts/validate_component_examples.py
+      - name: Validate demonstration references
+        run: python scripts/validate_demonstration_graphs.py

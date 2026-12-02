@@ -1,0 +1,51 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Entity.Classification",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.1",
+    "ComponentClassification": "entity classification",
+    "Status": "active",
+    "EntityGUID": "019d0000-0000-7000-8000-0000000020dd",
+    "ComponentGUID": "019d0000-0000-7000-8000-0000000020e0",
+    "ComponentVersionGUID": "019d0000-0000-7000-8000-0000000020e1",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": null,
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": null,
+      "ToolID": null,
+      "Authority": null,
+      "Version": null,
+      "RunID": null
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "Scheme": null,
+    "Value": "program space"
+  }
+}

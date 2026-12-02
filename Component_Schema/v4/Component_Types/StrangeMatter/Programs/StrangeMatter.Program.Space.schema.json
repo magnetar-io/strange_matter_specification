@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Program.Space",
+  "version": "1.0",
+  "HeaderSchemaVersion": "4.4",
+  "description": "One planned space type or program item, separate from a placed room. Its entity Identity names the space. Its payload holds target quantity and area; collection membership identifies its department and program without a back-pointer.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "Payload"
+  ],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Program.Space"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "ComponentClassification": {
+          "const": "program space"
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Program.Space"
+            }
+          }
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": [
+        "SpaceCount",
+        "NetAreaPerSpace",
+        "AreaUnit"
+      ],
+      "properties": {
+        "SpaceCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "NetAreaPerSpace": {
+          "type": "number",
+          "minimum": 0
+        },
+        "AreaUnit": {
+          "enum": [
+            "m2",
+            "ft2"
+          ]
+        },
+        "TargetOccupancy": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
