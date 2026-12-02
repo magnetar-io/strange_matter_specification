@@ -56,6 +56,9 @@
       "$ref": "#/$defs/Types/StrangeMatter.Instruction"
     },
     {
+      "$ref": "#/$defs/Types/StrangeMatter.Meeting.Info"
+    },
+    {
       "$ref": "#/$defs/Types/StrangeMatter.Recording.Audio"
     },
     {
@@ -1776,251 +1779,6 @@
           }
         }
       },
-      "StrangeMatter.Sheet.PageGeometry": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "title": "StrangeMatter.Sheet.PageGeometry",
-        "version": "1.0",
-        "HeaderSchemaVersion": "4.4",
-        "description": "The page coordinate space and bounds of a sheet. It describes the sheet's canvas, not a view's geometric scope or the placement of an individual view on the sheet. Publish it on the sheet entity established by Identity.",
-        "allOf": [
-          {
-            "$ref": "#/$defs/Envelope"
-          }
-        ],
-        "type": "object",
-        "required": [
-          "Payload"
-        ],
-        "properties": {
-          "Instance": {
-            "type": "object",
-            "properties": {
-              "ComponentType": {
-                "const": "StrangeMatter.Sheet.PageGeometry"
-              },
-              "SchemaVersion": {
-                "const": "1.0"
-              },
-              "ComponentClassification": {
-                "const": "sheet page geometry"
-              },
-              "PayloadDataType": {
-                "const": "application/json"
-              },
-              "InheritsFrom": {
-                "const": null,
-                "description": "This first page-geometry contract defines no inheritance merge."
-              },
-              "HeaderSchemaVersion": {
-                "const": "4.4"
-              }
-            }
-          },
-          "Payload": {
-            "type": "object",
-            "required": [
-              "PageBounds",
-              "CoordinateSystem",
-              "Units"
-            ],
-            "description": "Sheet page bounds and coordinate interpretation. Minimum and maximum coordinates must be ordered; a consumer checks that relationship because JSON Schema does not express it here.",
-            "properties": {
-              "PageBounds": {
-                "$ref": "#/$defs/Types/StrangeMatter.Sheet.PageGeometry/$defs/Bounds2D"
-              },
-              "PrintableBounds": {
-                "$ref": "#/$defs/Types/StrangeMatter.Sheet.PageGeometry/$defs/Bounds2D"
-              },
-              "CoordinateSystem": {
-                "type": "string",
-                "minLength": 1
-              },
-              "Units": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "additionalProperties": false
-          }
-        },
-        "$defs": {
-          "Bounds2D": {
-            "type": "object",
-            "required": [
-              "Minimum",
-              "Maximum"
-            ],
-            "properties": {
-              "Minimum": {
-                "type": "array",
-                "items": {
-                  "type": "number"
-                },
-                "minItems": 2,
-                "maxItems": 2
-              },
-              "Maximum": {
-                "type": "array",
-                "items": {
-                  "type": "number"
-                },
-                "minItems": 2,
-                "maxItems": 2
-              }
-            },
-            "additionalProperties": false
-          }
-        }
-      },
-      "StrangeMatter.Geometry.Placement": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "title": "StrangeMatter.Geometry.Placement",
-        "version": "1.0",
-        "HeaderSchemaVersion": "4.4",
-        "description": "A 3D placement of one exact reusable element-geometry representation component version. Globally positioned view scope is defined directly by View.GeometricScope instead. Geometry is authored in local coordinates around its origin; this separate component maps that local frame into a named 3D target coordinate system with a 4-by-4 homogeneous matrix. Use a component-scope extends relation to pin the representation being placed. Several placements of one representation can coexist without changing its geometry.",
-        "allOf": [
-          {
-            "$ref": "#/$defs/Envelope"
-          }
-        ],
-        "type": "object",
-        "required": [
-          "Payload"
-        ],
-        "properties": {
-          "Instance": {
-            "type": "object",
-            "properties": {
-              "ComponentType": {
-                "const": "StrangeMatter.Geometry.Placement"
-              },
-              "SchemaVersion": {
-                "const": "1.0"
-              },
-              "PayloadDataType": {
-                "const": "application/json"
-              },
-              "ComponentClassification": {
-                "type": "string",
-                "minLength": 1,
-                "description": "What reusable element geometry this places, such as 2D curve placement, projected graphics placement, or solid placement. The exact target version is in Relations."
-              },
-              "Relations": {
-                "type": "array",
-                "contains": {
-                  "type": "object",
-                  "required": [
-                    "Scope",
-                    "Kind"
-                  ],
-                  "properties": {
-                    "Scope": {
-                      "const": "component"
-                    },
-                    "Kind": {
-                      "const": "extends"
-                    }
-                  }
-                },
-                "minContains": 1,
-                "maxContains": 1,
-                "description": "Exactly one component-scope extends relation identifies the geometric representation version positioned by this matrix. Other relations, such as supersedes, may also occur."
-              },
-              "InheritsFrom": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "properties": {
-                  "ComponentType": {
-                    "const": "StrangeMatter.Geometry.Placement"
-                  }
-                },
-                "description": "An optional compatible placement source. The producer must define composition before executing inheritance."
-              },
-              "HeaderSchemaVersion": {
-                "const": "4.4"
-              }
-            },
-            "required": [
-              "Relations"
-            ]
-          },
-          "Payload": {
-            "type": "object",
-            "required": [
-              "Matrix",
-              "CoordinateSystem",
-              "Units"
-            ],
-            "description": "A row-major 4-by-4 affine matrix applied to column vectors [x,y,z,1] in the referenced geometry local frame. The last row is [0,0,0,1]. Translation is expressed in Units of the target CoordinateSystem. Scale, reflection, and shear may be represented even if a source tool cannot author them. A resolver checks invertibility and the coordinate/unit mapping.",
-            "properties": {
-              "Matrix": {
-                "type": "array",
-                "minItems": 4,
-                "maxItems": 4,
-                "description": "Rows 0–2 contain the 3D linear transform and translation in column 3; row 3 is [0,0,0,1].",
-                "prefixItems": [
-                  {
-                    "type": "array",
-                    "minItems": 4,
-                    "maxItems": 4,
-                    "items": {
-                      "type": "number"
-                    }
-                  },
-                  {
-                    "type": "array",
-                    "minItems": 4,
-                    "maxItems": 4,
-                    "items": {
-                      "type": "number"
-                    }
-                  },
-                  {
-                    "type": "array",
-                    "minItems": 4,
-                    "maxItems": 4,
-                    "items": {
-                      "type": "number"
-                    }
-                  },
-                  {
-                    "type": "array",
-                    "prefixItems": [
-                      {
-                        "const": 0
-                      },
-                      {
-                        "const": 0
-                      },
-                      {
-                        "const": 0
-                      },
-                      {
-                        "const": 1
-                      }
-                    ],
-                    "minItems": 4,
-                    "maxItems": 4
-                  }
-                ]
-              },
-              "CoordinateSystem": {
-                "type": "string",
-                "minLength": 1,
-                "description": "The 3D destination coordinate reference or frame."
-              },
-              "Units": {
-                "type": "string",
-                "minLength": 1,
-                "description": "Units of destination coordinates and matrix translation."
-              }
-            },
-            "additionalProperties": false
-          }
-        }
-      },
       "StrangeMatter.Entity.Classification": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "StrangeMatter.Entity.Classification",
@@ -2248,6 +2006,537 @@
           }
         }
       },
+      "StrangeMatter.Geometry.BRep.STEP.Instance": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Geometry.BRep.STEP.Instance",
+        "version": "1.0",
+        "HeaderSchemaVersion": "4.4",
+        "description": "Reusable BRep geometry in STEP, authored in local coordinates; instance use. Placement is a separate component. Binary bytes may be stored in a database BLOB column keyed by ComponentVersionGUID, with no JSON Payload value; a URI is another storage option. Null means inherited source bytes. A null payload requires a compatible InheritsFrom source at export and resolution time. Mesh.OpenUSD does not claim exact B-rep topology.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          },
+          {
+            "if": {
+              "required": [
+                "Payload"
+              ],
+              "properties": {
+                "Payload": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "Instance": {
+                  "type": "object",
+                  "required": [
+                    "InheritsFrom"
+                  ],
+                  "properties": {
+                    "InheritsFrom": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Geometry.BRep.STEP.Instance"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Specific representation use; Revit detail level belongs in a separate Revit classification component."
+              },
+              "PayloadDataType": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Media type or documented binary encoding of the actual STEP payload."
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "enum": [
+                      "StrangeMatter.Geometry.BRep.STEP.Typical",
+                      "StrangeMatter.Geometry.BRep.STEP.Instance"
+                    ]
+                  }
+                },
+                "description": "Exact compatible geometry component version. Typical denotes intended reuse; Instance may point to a typical or another compatible instance."
+              },
+              "HeaderSchemaVersion": {
+                "const": "4.4"
+              }
+            }
+          },
+          "Payload": {
+            "description": "Optional JSON projection of the geometry bytes. In a database, the actual bytes may live in a BLOB column keyed by ComponentVersionGUID, and Payload is omitted from JSON. A URI can be used by an external asset store. Null is reserved for exact InheritsFrom reuse with no own bytes. The storage layer verifies that a non-inherited version has bytes or a resolvable URI.",
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "StrangeMatter.Geometry.BRep.STEP.Typical": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Geometry.BRep.STEP.Typical",
+        "version": "1.0",
+        "HeaderSchemaVersion": "4.4",
+        "description": "Reusable BRep geometry in STEP, authored in local coordinates; typical use. Placement is a separate component. Binary bytes may be stored in a database BLOB column keyed by ComponentVersionGUID, with no JSON Payload value; a URI is another storage option. Null means inherited source bytes. A null payload requires a compatible InheritsFrom source at export and resolution time. Mesh.OpenUSD does not claim exact B-rep topology.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          },
+          {
+            "if": {
+              "required": [
+                "Payload"
+              ],
+              "properties": {
+                "Payload": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "Instance": {
+                  "type": "object",
+                  "required": [
+                    "InheritsFrom"
+                  ],
+                  "properties": {
+                    "InheritsFrom": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Geometry.BRep.STEP.Typical"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Specific representation use; Revit detail level belongs in a separate Revit classification component."
+              },
+              "PayloadDataType": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Media type or documented binary encoding of the actual STEP payload."
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "enum": [
+                      "StrangeMatter.Geometry.BRep.STEP.Typical",
+                      "StrangeMatter.Geometry.BRep.STEP.Instance"
+                    ]
+                  }
+                },
+                "description": "Exact compatible geometry component version. Typical denotes intended reuse; Instance may point to a typical or another compatible instance."
+              },
+              "HeaderSchemaVersion": {
+                "const": "4.4"
+              }
+            }
+          },
+          "Payload": {
+            "description": "Optional JSON projection of the geometry bytes. In a database, the actual bytes may live in a BLOB column keyed by ComponentVersionGUID, and Payload is omitted from JSON. A URI can be used by an external asset store. Null is reserved for exact InheritsFrom reuse with no own bytes. The storage layer verifies that a non-inherited version has bytes or a resolvable URI.",
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "StrangeMatter.Geometry.Mesh.OpenUSD.Instance": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Geometry.Mesh.OpenUSD.Instance",
+        "version": "1.0",
+        "HeaderSchemaVersion": "4.4",
+        "description": "Reusable Mesh geometry in OpenUSD, authored in local coordinates; instance use. Placement is a separate component. Binary bytes may be stored in a database BLOB column keyed by ComponentVersionGUID, with no JSON Payload value; a URI is another storage option. Null means inherited source bytes. A null payload requires a compatible InheritsFrom source at export and resolution time. Mesh.OpenUSD does not claim exact B-rep topology.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          },
+          {
+            "if": {
+              "required": [
+                "Payload"
+              ],
+              "properties": {
+                "Payload": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "Instance": {
+                  "type": "object",
+                  "required": [
+                    "InheritsFrom"
+                  ],
+                  "properties": {
+                    "InheritsFrom": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Geometry.Mesh.OpenUSD.Instance"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Specific representation use; Revit detail level belongs in a separate Revit classification component."
+              },
+              "PayloadDataType": {
+                "enum": [
+                  "model/vnd.usda",
+                  "model/vnd.usdz+zip",
+                  "application/octet-stream; format=usdc"
+                ],
+                "description": "OpenUSD text USDA, packaged USDZ, or binary USDC. The USDC value is a Strange Matter convention because it has no registered specific media type."
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "enum": [
+                      "StrangeMatter.Geometry.Mesh.OpenUSD.Typical",
+                      "StrangeMatter.Geometry.Mesh.OpenUSD.Instance"
+                    ]
+                  }
+                },
+                "description": "Exact compatible geometry component version. Typical denotes intended reuse; Instance may point to a typical or another compatible instance."
+              },
+              "HeaderSchemaVersion": {
+                "const": "4.4"
+              }
+            }
+          },
+          "Payload": {
+            "description": "Optional JSON projection of the geometry bytes. In a database, the actual bytes may live in a BLOB column keyed by ComponentVersionGUID, and Payload is omitted from JSON. A URI can be used by an external asset store. Null is reserved for exact InheritsFrom reuse with no own bytes. The storage layer verifies that a non-inherited version has bytes or a resolvable URI.",
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "StrangeMatter.Geometry.Mesh.OpenUSD.Typical": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Geometry.Mesh.OpenUSD.Typical",
+        "version": "1.0",
+        "HeaderSchemaVersion": "4.4",
+        "description": "Reusable Mesh geometry in OpenUSD, authored in local coordinates; typical use. Placement is a separate component. Binary bytes may be stored in a database BLOB column keyed by ComponentVersionGUID, with no JSON Payload value; a URI is another storage option. Null means inherited source bytes. A null payload requires a compatible InheritsFrom source at export and resolution time. Mesh.OpenUSD does not claim exact B-rep topology.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          },
+          {
+            "if": {
+              "required": [
+                "Payload"
+              ],
+              "properties": {
+                "Payload": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "Instance": {
+                  "type": "object",
+                  "required": [
+                    "InheritsFrom"
+                  ],
+                  "properties": {
+                    "InheritsFrom": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Geometry.Mesh.OpenUSD.Typical"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Specific representation use; Revit detail level belongs in a separate Revit classification component."
+              },
+              "PayloadDataType": {
+                "enum": [
+                  "model/vnd.usda",
+                  "model/vnd.usdz+zip",
+                  "application/octet-stream; format=usdc"
+                ],
+                "description": "OpenUSD text USDA, packaged USDZ, or binary USDC. The USDC value is a Strange Matter convention because it has no registered specific media type."
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "enum": [
+                      "StrangeMatter.Geometry.Mesh.OpenUSD.Typical",
+                      "StrangeMatter.Geometry.Mesh.OpenUSD.Instance"
+                    ]
+                  }
+                },
+                "description": "Exact compatible geometry component version. Typical denotes intended reuse; Instance may point to a typical or another compatible instance."
+              },
+              "HeaderSchemaVersion": {
+                "const": "4.4"
+              }
+            }
+          },
+          "Payload": {
+            "description": "Optional JSON projection of the geometry bytes. In a database, the actual bytes may live in a BLOB column keyed by ComponentVersionGUID, and Payload is omitted from JSON. A URI can be used by an external asset store. Null is reserved for exact InheritsFrom reuse with no own bytes. The storage layer verifies that a non-inherited version has bytes or a resolvable URI.",
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "StrangeMatter.Geometry.Placement": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Geometry.Placement",
+        "version": "1.0",
+        "HeaderSchemaVersion": "4.4",
+        "description": "A 3D placement of one exact reusable element-geometry representation component version. Globally positioned view scope is defined directly by View.GeometricScope instead. Geometry is authored in local coordinates around its origin; this separate component maps that local frame into a named 3D target coordinate system with a 4-by-4 homogeneous matrix. Use a component-scope extends relation to pin the representation being placed. Several placements of one representation can coexist without changing its geometry.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Geometry.Placement"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What reusable element geometry this places, such as 2D curve placement, projected graphics placement, or solid placement. The exact target version is in Relations."
+              },
+              "Relations": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "Scope",
+                    "Kind"
+                  ],
+                  "properties": {
+                    "Scope": {
+                      "const": "component"
+                    },
+                    "Kind": {
+                      "const": "extends"
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1,
+                "description": "Exactly one component-scope extends relation identifies the geometric representation version positioned by this matrix. Other relations, such as supersedes, may also occur."
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Geometry.Placement"
+                  }
+                },
+                "description": "An optional compatible placement source. The producer must define composition before executing inheritance."
+              },
+              "HeaderSchemaVersion": {
+                "const": "4.4"
+              }
+            },
+            "required": [
+              "Relations"
+            ]
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "Matrix",
+              "CoordinateSystem",
+              "Units"
+            ],
+            "description": "A row-major 4-by-4 affine matrix applied to column vectors [x,y,z,1] in the referenced geometry local frame. The last row is [0,0,0,1]. Translation is expressed in Units of the target CoordinateSystem. Scale, reflection, and shear may be represented even if a source tool cannot author them. A resolver checks invertibility and the coordinate/unit mapping.",
+            "properties": {
+              "Matrix": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "description": "Rows 0–2 contain the 3D linear transform and translation in column 3; row 3 is [0,0,0,1].",
+                "prefixItems": [
+                  {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "const": 0
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "const": 1
+                      }
+                    ],
+                    "minItems": 4,
+                    "maxItems": 4
+                  }
+                ]
+              },
+              "CoordinateSystem": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The 3D destination coordinate reference or frame."
+              },
+              "Units": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Units of destination coordinates and matrix translation."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
       "StrangeMatter.Instruction": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "StrangeMatter.Instruction",
@@ -2406,6 +2695,92 @@
                   "string",
                   "null"
                 ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "StrangeMatter.Meeting.Info": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Meeting.Info",
+        "version": "1.0",
+        "HeaderSchemaVersion": "4.4",
+        "description": "Meeting-specific facts that can be versioned independently of the meeting Identity, recording media, transcript, and follow-up instructions. Identity carries the meeting name and number; this component carries time, agenda, and outcome.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Meeting.Info"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "ComponentClassification": {
+                "const": "meeting information"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Meeting.Info"
+                  }
+                }
+              },
+              "HeaderSchemaVersion": {
+                "const": "4.4"
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "StartedAt",
+              "EndedAt",
+              "Agenda",
+              "Summary"
+            ],
+            "properties": {
+              "StartedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "EndedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "Location": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Agenda": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "Summary": {
+                "type": "string",
+                "minLength": 1
               }
             },
             "additionalProperties": false
@@ -2850,6 +3225,102 @@
                 "const": "4.4"
               }
             }
+          }
+        }
+      },
+      "StrangeMatter.Sheet.PageGeometry": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Sheet.PageGeometry",
+        "version": "1.0",
+        "HeaderSchemaVersion": "4.4",
+        "description": "The page coordinate space and bounds of a sheet. It describes the sheet's canvas, not a view's geometric scope or the placement of an individual view on the sheet. Publish it on the sheet entity established by Identity.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Sheet.PageGeometry"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "ComponentClassification": {
+                "const": "sheet page geometry"
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "InheritsFrom": {
+                "const": null,
+                "description": "This first page-geometry contract defines no inheritance merge."
+              },
+              "HeaderSchemaVersion": {
+                "const": "4.4"
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "PageBounds",
+              "CoordinateSystem",
+              "Units"
+            ],
+            "description": "Sheet page bounds and coordinate interpretation. Minimum and maximum coordinates must be ordered; a consumer checks that relationship because JSON Schema does not express it here.",
+            "properties": {
+              "PageBounds": {
+                "$ref": "#/$defs/Types/StrangeMatter.Sheet.PageGeometry/$defs/Bounds2D"
+              },
+              "PrintableBounds": {
+                "$ref": "#/$defs/Types/StrangeMatter.Sheet.PageGeometry/$defs/Bounds2D"
+              },
+              "CoordinateSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "Units": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "$defs": {
+          "Bounds2D": {
+            "type": "object",
+            "required": [
+              "Minimum",
+              "Maximum"
+            ],
+            "properties": {
+              "Minimum": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "Maximum": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "additionalProperties": false
           }
         }
       },
@@ -3586,388 +4057,6 @@
             "additionalProperties": false
           }
         }
-      },
-      "StrangeMatter.Geometry.Mesh.OpenUSD.Typical": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "title": "StrangeMatter.Geometry.Mesh.OpenUSD.Typical",
-        "version": "1.0",
-        "HeaderSchemaVersion": "4.4",
-        "description": "Reusable Mesh geometry in OpenUSD, authored in local coordinates; typical use. Placement is a separate component. Binary bytes may be stored in a database BLOB column keyed by ComponentVersionGUID, with no JSON Payload value; a URI is another storage option. Null means inherited source bytes. A null payload requires a compatible InheritsFrom source at export and resolution time. Mesh.OpenUSD does not claim exact B-rep topology.",
-        "allOf": [
-          {
-            "$ref": "#/$defs/Envelope"
-          },
-          {
-            "if": {
-              "required": [
-                "Payload"
-              ],
-              "properties": {
-                "Payload": {
-                  "type": "null"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "Instance": {
-                  "type": "object",
-                  "required": [
-                    "InheritsFrom"
-                  ],
-                  "properties": {
-                    "InheritsFrom": {
-                      "type": "object"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        ],
-        "type": "object",
-        "properties": {
-          "Instance": {
-            "type": "object",
-            "properties": {
-              "ComponentType": {
-                "const": "StrangeMatter.Geometry.Mesh.OpenUSD.Typical"
-              },
-              "SchemaVersion": {
-                "const": "1.0"
-              },
-              "ComponentClassification": {
-                "type": "string",
-                "minLength": 1,
-                "description": "Specific representation use; Revit detail level belongs in a separate Revit classification component."
-              },
-              "PayloadDataType": {
-                "enum": [
-                  "model/vnd.usda",
-                  "model/vnd.usdz+zip",
-                  "application/octet-stream; format=usdc"
-                ],
-                "description": "OpenUSD text USDA, packaged USDZ, or binary USDC. The USDC value is a Strange Matter convention because it has no registered specific media type."
-              },
-              "InheritsFrom": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "properties": {
-                  "ComponentType": {
-                    "enum": [
-                      "StrangeMatter.Geometry.Mesh.OpenUSD.Typical",
-                      "StrangeMatter.Geometry.Mesh.OpenUSD.Instance"
-                    ]
-                  }
-                },
-                "description": "Exact compatible geometry component version. Typical denotes intended reuse; Instance may point to a typical or another compatible instance."
-              },
-              "HeaderSchemaVersion": {
-                "const": "4.4"
-              }
-            }
-          },
-          "Payload": {
-            "description": "Optional JSON projection of the geometry bytes. In a database, the actual bytes may live in a BLOB column keyed by ComponentVersionGUID, and Payload is omitted from JSON. A URI can be used by an external asset store. Null is reserved for exact InheritsFrom reuse with no own bytes. The storage layer verifies that a non-inherited version has bytes or a resolvable URI.",
-            "oneOf": [
-              {
-                "type": "string",
-                "format": "uri",
-                "minLength": 1
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        }
-      },
-      "StrangeMatter.Geometry.Mesh.OpenUSD.Instance": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "title": "StrangeMatter.Geometry.Mesh.OpenUSD.Instance",
-        "version": "1.0",
-        "HeaderSchemaVersion": "4.4",
-        "description": "Reusable Mesh geometry in OpenUSD, authored in local coordinates; instance use. Placement is a separate component. Binary bytes may be stored in a database BLOB column keyed by ComponentVersionGUID, with no JSON Payload value; a URI is another storage option. Null means inherited source bytes. A null payload requires a compatible InheritsFrom source at export and resolution time. Mesh.OpenUSD does not claim exact B-rep topology.",
-        "allOf": [
-          {
-            "$ref": "#/$defs/Envelope"
-          },
-          {
-            "if": {
-              "required": [
-                "Payload"
-              ],
-              "properties": {
-                "Payload": {
-                  "type": "null"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "Instance": {
-                  "type": "object",
-                  "required": [
-                    "InheritsFrom"
-                  ],
-                  "properties": {
-                    "InheritsFrom": {
-                      "type": "object"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        ],
-        "type": "object",
-        "properties": {
-          "Instance": {
-            "type": "object",
-            "properties": {
-              "ComponentType": {
-                "const": "StrangeMatter.Geometry.Mesh.OpenUSD.Instance"
-              },
-              "SchemaVersion": {
-                "const": "1.0"
-              },
-              "ComponentClassification": {
-                "type": "string",
-                "minLength": 1,
-                "description": "Specific representation use; Revit detail level belongs in a separate Revit classification component."
-              },
-              "PayloadDataType": {
-                "enum": [
-                  "model/vnd.usda",
-                  "model/vnd.usdz+zip",
-                  "application/octet-stream; format=usdc"
-                ],
-                "description": "OpenUSD text USDA, packaged USDZ, or binary USDC. The USDC value is a Strange Matter convention because it has no registered specific media type."
-              },
-              "InheritsFrom": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "properties": {
-                  "ComponentType": {
-                    "enum": [
-                      "StrangeMatter.Geometry.Mesh.OpenUSD.Typical",
-                      "StrangeMatter.Geometry.Mesh.OpenUSD.Instance"
-                    ]
-                  }
-                },
-                "description": "Exact compatible geometry component version. Typical denotes intended reuse; Instance may point to a typical or another compatible instance."
-              },
-              "HeaderSchemaVersion": {
-                "const": "4.4"
-              }
-            }
-          },
-          "Payload": {
-            "description": "Optional JSON projection of the geometry bytes. In a database, the actual bytes may live in a BLOB column keyed by ComponentVersionGUID, and Payload is omitted from JSON. A URI can be used by an external asset store. Null is reserved for exact InheritsFrom reuse with no own bytes. The storage layer verifies that a non-inherited version has bytes or a resolvable URI.",
-            "oneOf": [
-              {
-                "type": "string",
-                "format": "uri",
-                "minLength": 1
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        }
-      },
-      "StrangeMatter.Geometry.BRep.STEP.Typical": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "title": "StrangeMatter.Geometry.BRep.STEP.Typical",
-        "version": "1.0",
-        "HeaderSchemaVersion": "4.4",
-        "description": "Reusable BRep geometry in STEP, authored in local coordinates; typical use. Placement is a separate component. Binary bytes may be stored in a database BLOB column keyed by ComponentVersionGUID, with no JSON Payload value; a URI is another storage option. Null means inherited source bytes. A null payload requires a compatible InheritsFrom source at export and resolution time. Mesh.OpenUSD does not claim exact B-rep topology.",
-        "allOf": [
-          {
-            "$ref": "#/$defs/Envelope"
-          },
-          {
-            "if": {
-              "required": [
-                "Payload"
-              ],
-              "properties": {
-                "Payload": {
-                  "type": "null"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "Instance": {
-                  "type": "object",
-                  "required": [
-                    "InheritsFrom"
-                  ],
-                  "properties": {
-                    "InheritsFrom": {
-                      "type": "object"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        ],
-        "type": "object",
-        "properties": {
-          "Instance": {
-            "type": "object",
-            "properties": {
-              "ComponentType": {
-                "const": "StrangeMatter.Geometry.BRep.STEP.Typical"
-              },
-              "SchemaVersion": {
-                "const": "1.0"
-              },
-              "ComponentClassification": {
-                "type": "string",
-                "minLength": 1,
-                "description": "Specific representation use; Revit detail level belongs in a separate Revit classification component."
-              },
-              "PayloadDataType": {
-                "type": "string",
-                "minLength": 1,
-                "description": "Media type or documented binary encoding of the actual STEP payload."
-              },
-              "InheritsFrom": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "properties": {
-                  "ComponentType": {
-                    "enum": [
-                      "StrangeMatter.Geometry.BRep.STEP.Typical",
-                      "StrangeMatter.Geometry.BRep.STEP.Instance"
-                    ]
-                  }
-                },
-                "description": "Exact compatible geometry component version. Typical denotes intended reuse; Instance may point to a typical or another compatible instance."
-              },
-              "HeaderSchemaVersion": {
-                "const": "4.4"
-              }
-            }
-          },
-          "Payload": {
-            "description": "Optional JSON projection of the geometry bytes. In a database, the actual bytes may live in a BLOB column keyed by ComponentVersionGUID, and Payload is omitted from JSON. A URI can be used by an external asset store. Null is reserved for exact InheritsFrom reuse with no own bytes. The storage layer verifies that a non-inherited version has bytes or a resolvable URI.",
-            "oneOf": [
-              {
-                "type": "string",
-                "format": "uri",
-                "minLength": 1
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        }
-      },
-      "StrangeMatter.Geometry.BRep.STEP.Instance": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "title": "StrangeMatter.Geometry.BRep.STEP.Instance",
-        "version": "1.0",
-        "HeaderSchemaVersion": "4.4",
-        "description": "Reusable BRep geometry in STEP, authored in local coordinates; instance use. Placement is a separate component. Binary bytes may be stored in a database BLOB column keyed by ComponentVersionGUID, with no JSON Payload value; a URI is another storage option. Null means inherited source bytes. A null payload requires a compatible InheritsFrom source at export and resolution time. Mesh.OpenUSD does not claim exact B-rep topology.",
-        "allOf": [
-          {
-            "$ref": "#/$defs/Envelope"
-          },
-          {
-            "if": {
-              "required": [
-                "Payload"
-              ],
-              "properties": {
-                "Payload": {
-                  "type": "null"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "Instance": {
-                  "type": "object",
-                  "required": [
-                    "InheritsFrom"
-                  ],
-                  "properties": {
-                    "InheritsFrom": {
-                      "type": "object"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        ],
-        "type": "object",
-        "properties": {
-          "Instance": {
-            "type": "object",
-            "properties": {
-              "ComponentType": {
-                "const": "StrangeMatter.Geometry.BRep.STEP.Instance"
-              },
-              "SchemaVersion": {
-                "const": "1.0"
-              },
-              "ComponentClassification": {
-                "type": "string",
-                "minLength": 1,
-                "description": "Specific representation use; Revit detail level belongs in a separate Revit classification component."
-              },
-              "PayloadDataType": {
-                "type": "string",
-                "minLength": 1,
-                "description": "Media type or documented binary encoding of the actual STEP payload."
-              },
-              "InheritsFrom": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "properties": {
-                  "ComponentType": {
-                    "enum": [
-                      "StrangeMatter.Geometry.BRep.STEP.Typical",
-                      "StrangeMatter.Geometry.BRep.STEP.Instance"
-                    ]
-                  }
-                },
-                "description": "Exact compatible geometry component version. Typical denotes intended reuse; Instance may point to a typical or another compatible instance."
-              },
-              "HeaderSchemaVersion": {
-                "const": "4.4"
-              }
-            }
-          },
-          "Payload": {
-            "description": "Optional JSON projection of the geometry bytes. In a database, the actual bytes may live in a BLOB column keyed by ComponentVersionGUID, and Payload is omitted from JSON. A URI can be used by an external asset store. Null is reserved for exact InheritsFrom reuse with no own bytes. The storage layer verifies that a non-inherited version has bytes or a resolvable URI.",
-            "oneOf": [
-              {
-                "type": "string",
-                "format": "uri",
-                "minLength": 1
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        }
       }
     }
   },
@@ -3981,11 +4070,15 @@
     "Collections/StrangeMatter.Collection.View.3D.Membership.schema.json",
     "Deprecated/StrangeMatter.Collection.View.Membership.schema.json",
     "Documents/StrangeMatter.Document.Source.schema.json",
-    "Drawings/StrangeMatter.Sheet.PageGeometry.schema.json",
-    "Geometry/StrangeMatter.Geometry.Placement.schema.json",
     "Identity/StrangeMatter.Entity.Classification.schema.json",
     "Identity/StrangeMatter.Entity.Identity.schema.json",
+    "Geometry/StrangeMatter.Geometry.BRep.STEP.Instance.schema.json",
+    "Geometry/StrangeMatter.Geometry.BRep.STEP.Typical.schema.json",
+    "Geometry/StrangeMatter.Geometry.Mesh.OpenUSD.Instance.schema.json",
+    "Geometry/StrangeMatter.Geometry.Mesh.OpenUSD.Typical.schema.json",
+    "Geometry/StrangeMatter.Geometry.Placement.schema.json",
     "Instructions/StrangeMatter.Instruction.schema.json",
+    "Meetings/StrangeMatter.Meeting.Info.schema.json",
     "Recordings/StrangeMatter.Recording.Audio.schema.json",
     "Recordings/StrangeMatter.Recording.CaptureJournal.schema.json",
     "Recordings/StrangeMatter.Recording.DiagnosticLog.schema.json",
@@ -3994,13 +4087,10 @@
     "Recordings/StrangeMatter.Recording.Transcript.schema.json",
     "Recordings/StrangeMatter.Recording.TranscriptProvenance.schema.json",
     "Recordings/StrangeMatter.Recording.Video.schema.json",
+    "Drawings/StrangeMatter.Sheet.PageGeometry.schema.json",
     "Spatial/StrangeMatter.Spatial.Context.schema.json",
     "Views/StrangeMatter.View.2D.DisplaySettings.schema.json",
     "Views/StrangeMatter.View.3D.DisplaySettings.schema.json",
-    "Views/StrangeMatter.View.GeometricScope.schema.json",
-    "Geometry/StrangeMatter.Geometry.Mesh.OpenUSD.Typical.schema.json",
-    "Geometry/StrangeMatter.Geometry.Mesh.OpenUSD.Instance.schema.json",
-    "Geometry/StrangeMatter.Geometry.BRep.STEP.Typical.schema.json",
-    "Geometry/StrangeMatter.Geometry.BRep.STEP.Instance.schema.json"
+    "Views/StrangeMatter.View.GeometricScope.schema.json"
   ]
 }

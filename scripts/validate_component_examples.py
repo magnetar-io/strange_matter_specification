@@ -16,7 +16,7 @@ def main():
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     errors = []
-    files = sorted(EXAMPLES.glob("*.json"))
+    files = sorted(EXAMPLES.rglob("*.json"))
     for path in files:
         instance = json.loads(path.read_text(encoding="utf-8"))
         for error in validator.iter_errors(instance):

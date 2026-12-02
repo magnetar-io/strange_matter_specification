@@ -1,0 +1,58 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Recording.Transcript",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.2",
+    "ComponentClassification": "readable transcript",
+    "Status": "active",
+    "EntityGUID": "019c0000-0000-7000-8000-000000001006",
+    "ComponentGUID": "019c0000-0000-7000-8000-00000000100f",
+    "ComponentVersionGUID": "019c0000-0000-7000-8000-000000001010",
+    "PayloadDataType": "text/markdown",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "transcribed_from",
+        "Target": {
+          "ComponentGUID": "019c0000-0000-7000-8000-00000000100d",
+          "ComponentVersionGUID": "019c0000-0000-7000-8000-00000000100e"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": "agent",
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": "meeting-transcriber-example",
+      "Version": null
+    },
+    "Source": {
+      "Kind": "tool",
+      "ToolID": "example-speech-to-text",
+      "Authority": null,
+      "Version": "1.0",
+      "RunID": "transcript-01"
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": "00:00 Alex: We need one source capture per reusable chair prototype.\n01:12 Sam: A placed chair should point to that exact typical geometry version.\n02:25 Alex: Joins or cuts can make a chair unique, so the exporter must check before reusing it.\n03:40 Sam: I will write the reuse checks and sample the exception cases."
+}

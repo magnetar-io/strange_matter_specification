@@ -62,7 +62,7 @@ def build():
             raise ValueError(f"Blank example JSONL line {line_number}")
         row = json.loads(line)
         path = (EXAMPLES / row["File"]).resolve()
-        if path.parent != EXAMPLES.resolve() or path.suffix != ".json" or path.name == SOURCE.name or path in outputs:
+        if EXAMPLES.resolve() not in path.parents or path.suffix != ".json" or path.name == SOURCE.name or path in outputs:
             raise ValueError(f"Invalid or duplicate example path on line {line_number}")
         compact = row["Instance"]
         name = compact["ComponentType"]
@@ -98,7 +98,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     outputs = build()
-    extras = set(EXAMPLES.glob("*.json")) - set(outputs)
+    extras = set(EXAMPLES.rglob("*.json")) - set(outputs)
     if extras:
         raise SystemExit(f"Unlisted examples: {sorted(str(path) for path in extras)}")
     if args.check:
@@ -108,6 +108,7 @@ def main():
         print(f"{len(outputs)} full examples are current")
     else:
         for path, data in outputs.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
         print(f"Generated {len(outputs)} full examples")
 

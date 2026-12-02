@@ -1,13 +1,13 @@
 {
   "Instance": {
-    "ComponentType": "StrangeMatter.Recording.Session",
+    "ComponentType": "StrangeMatter.Meeting.Info",
     "HeaderSchemaVersion": "4.4",
-    "SchemaVersion": "1.2",
-    "ComponentClassification": "meeting recording session",
+    "SchemaVersion": "1.0",
+    "ComponentClassification": "meeting information",
     "Status": "active",
-    "EntityGUID": "019a0000-0000-7000-8000-000000000011",
-    "ComponentGUID": "019a0000-0000-7000-8000-000000000014",
-    "ComponentVersionGUID": "019a0000-0000-7000-8000-000000000015",
+    "EntityGUID": "019c0000-0000-7000-8000-000000001015",
+    "ComponentGUID": "019c0000-0000-7000-8000-00000000101a",
+    "ComponentVersionGUID": "019c0000-0000-7000-8000-00000000101b",
     "PayloadDataType": "application/json",
     "Date": null,
     "ForeignIDs": {},
@@ -44,5 +44,14 @@
       "Alias3": null
     }
   },
-  "Payload": "https://example.org/recordings/team-meeting-2/session.json"
+  "Payload": {
+    "StartedAt": "2026-10-13T14:00:00-04:00",
+    "EndedAt": "2026-10-13T14:30:00-04:00",
+    "Location": "Video call",
+    "Agenda": [
+      "Review the sample export",
+      "Assign validation and handoff work"
+    ],
+    "Summary": "Reviewed the prototype sample and assigned validation of media and component-version references."
+  }
 }

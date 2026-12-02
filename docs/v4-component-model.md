@@ -70,7 +70,7 @@ Validate a full stored collection against its type schema. Collection.Series.Mem
 
 The references establish which versions are covered. UUIDs alone do not authenticate bytes or prove that a publisher is trusted; integrity and access control remain transport or future protocol concerns. JSON Schema validates the reference shapes but cannot prove that a listed component exists or that the collection's claims are true.
 
-For the recording example, first create [Team Meetings Identity](../Component_Schema/v4/examples/series-identity.json), then its [collection component](../Component_Schema/v4/examples/series-collection.json). Separately create [Meeting 2 Identity](../Component_Schema/v4/examples/meeting-identity.json); its [recording](../Component_Schema/v4/examples/meeting-session.json) and [transcript](../Component_Schema/v4/examples/meeting-transcript.json) components share the meeting `EntityGUID` but contain no collection reference. The collection payload lists the meeting Identity, recording, and transcript versions. Meeting 3 would get another Identity component and entity GUID; a later collection version could cover its components too.
+The [meeting series demonstration](../Component_Schema/v4/examples/demonstrations/meeting-series/README.md) starts with a collection Identity, then creates two separate meeting entities. Each meeting has Identity, Meeting.Info, a media URI, a fictional transcript, and follow-up instructions. The final Series.Membership payload lists their exact component versions in meeting order; the members have no back-pointer to the collection.
 
 ## Geometric representation and placement
 
@@ -101,7 +101,7 @@ Put source resource identity in `Provenance.Context`: `Path` for a URI or path, 
 
 A component can carry direct `Provenance`. `Initiator.Kind` is `human` or `agent`, with exactly the corresponding `HumanID` or `AgentID`; `Kind` selects the identifier branch and is not a second identity. `Source.Kind` is `tool`, `document`, `data_source`, or `uri`. A tool source may include `ToolID`, `Authority`, `Version`, and `RunID`, but none is required just to state that the source was a tool. A document or other resource source uses `Context` to identify the resource. The schema does not specify where IDs come from. A collection can carry selected shared source-resource or project context when its type declares how those facts apply to members; its initiator and source identity remain the collection's own. Entity-level external IDs can live in an Identity payload; component-specific external IDs remain available in `Instance.ForeignIDs`.
 
-The [transcript example](../Component_Schema/v4/examples/meeting-transcript.json) shows an agent initiating a transcript produced by a tool. All stored examples use the same full envelope; an API projection may omit fields according to its response contract.
+The [transcript example](../Component_Schema/v4/examples/demonstrations/meeting-series/01-meeting-transcript.json) shows an agent initiating a transcript produced by a tool. All stored examples use the same full envelope; an API projection may omit fields according to its response contract.
 
 V4 permits a component's direct `Provenance` and one or more covering collections' `Provenance` together. They are separately attributed sources, not an implicit deep merge. A producer and consumer need a defined conflict rule before treating them as one flattened provenance record.
 

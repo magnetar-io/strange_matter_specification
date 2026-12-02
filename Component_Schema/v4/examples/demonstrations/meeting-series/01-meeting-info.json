@@ -1,13 +1,13 @@
 {
   "Instance": {
-    "ComponentType": "StrangeMatter.Entity.Classification",
+    "ComponentType": "StrangeMatter.Meeting.Info",
     "HeaderSchemaVersion": "4.4",
-    "SchemaVersion": "1.1",
-    "ComponentClassification": "entity classification",
+    "SchemaVersion": "1.0",
+    "ComponentClassification": "meeting information",
     "Status": "active",
-    "EntityGUID": "019a0000-0000-7000-8000-000000000011",
-    "ComponentGUID": "019b0000-0000-7000-8000-0000000003ed",
-    "ComponentVersionGUID": "019b0000-0000-7000-8000-0000000007d5",
+    "EntityGUID": "019c0000-0000-7000-8000-000000001006",
+    "ComponentGUID": "019c0000-0000-7000-8000-00000000100b",
+    "ComponentVersionGUID": "019c0000-0000-7000-8000-00000000100c",
     "PayloadDataType": "application/json",
     "Date": null,
     "ForeignIDs": {},
@@ -45,7 +45,13 @@
     }
   },
   "Payload": {
-    "Scheme": null,
-    "Value": "meeting"
+    "StartedAt": "2026-10-06T14:00:00-04:00",
+    "EndedAt": "2026-10-06T14:30:00-04:00",
+    "Location": "Video call",
+    "Agenda": [
+      "Review the geometry export handoff",
+      "Choose prototype reuse checks"
+    ],
+    "Summary": "Agreed to capture one source-native geometry record per reusable prototype and report instance-specific exceptions."
   }
 }

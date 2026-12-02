@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Meeting.Info",
+  "version": "1.0",
+  "HeaderSchemaVersion": "4.4",
+  "description": "Meeting-specific facts that can be versioned independently of the meeting Identity, recording media, transcript, and follow-up instructions. Identity carries the meeting name and number; this component carries time, agenda, and outcome.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "Payload"
+  ],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Meeting.Info"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "ComponentClassification": {
+          "const": "meeting information"
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Meeting.Info"
+            }
+          }
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": [
+        "StartedAt",
+        "EndedAt",
+        "Agenda",
+        "Summary"
+      ],
+      "properties": {
+        "StartedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "EndedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "Agenda": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "Summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

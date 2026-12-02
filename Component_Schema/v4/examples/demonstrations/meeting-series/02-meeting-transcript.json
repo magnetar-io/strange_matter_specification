@@ -1,0 +1,58 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Recording.Transcript",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.2",
+    "ComponentClassification": "readable transcript",
+    "Status": "active",
+    "EntityGUID": "019c0000-0000-7000-8000-000000001015",
+    "ComponentGUID": "019c0000-0000-7000-8000-00000000101e",
+    "ComponentVersionGUID": "019c0000-0000-7000-8000-00000000101f",
+    "PayloadDataType": "text/markdown",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "transcribed_from",
+        "Target": {
+          "ComponentGUID": "019c0000-0000-7000-8000-00000000101c",
+          "ComponentVersionGUID": "019c0000-0000-7000-8000-00000000101d"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": "agent",
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": "meeting-transcriber-example",
+      "Version": null
+    },
+    "Source": {
+      "Kind": "tool",
+      "ToolID": "example-speech-to-text",
+      "Authority": null,
+      "Version": "1.0",
+      "RunID": "transcript-02"
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": "00:00 Sam: The sample has one typical geometry component and two chair instances.\n01:05 Alex: The second chair has a cut, so its R3DG instance owns separate bytes.\n02:18 Sam: The parameter type reference still points to the same typical parameter snapshot.\n03:30 Alex: Let's validate every version reference before we hand this to the exporter."
+}

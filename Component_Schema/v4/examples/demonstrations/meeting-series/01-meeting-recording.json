@@ -1,0 +1,48 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Recording.Video",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.2",
+    "ComponentClassification": "screen capture video",
+    "Status": "active",
+    "EntityGUID": "019c0000-0000-7000-8000-000000001006",
+    "ComponentGUID": "019c0000-0000-7000-8000-00000000100d",
+    "ComponentVersionGUID": "019c0000-0000-7000-8000-00000000100e",
+    "PayloadDataType": "video/mp4",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": null,
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": "tool",
+      "ToolID": "example-screen-recorder",
+      "Authority": null,
+      "Version": "1.0",
+      "RunID": "meeting-01"
+    },
+    "Context": {
+      "Path": "file:///C:/example/strange-matter/meetings/meeting-01/recording.mp4",
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": "file:///C:/example/strange-matter/meetings/meeting-01/recording.mp4"
+}

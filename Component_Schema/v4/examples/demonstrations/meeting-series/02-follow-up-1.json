@@ -1,0 +1,67 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Instruction",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.1",
+    "ComponentClassification": "meeting follow-up task",
+    "Status": "active",
+    "EntityGUID": "019c0000-0000-7000-8000-000000001015",
+    "ComponentGUID": "019c0000-0000-7000-8000-000000001020",
+    "ComponentVersionGUID": "019c0000-0000-7000-8000-000000001021",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": null,
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": null,
+      "ToolID": null,
+      "Authority": null,
+      "Version": null,
+      "RunID": null
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "Topics": [
+      "validation",
+      "references"
+    ],
+    "Issues": [],
+    "Instruction": "Validate every collection member and inherited component version in the sample.",
+    "AssignedTo": {
+      "Kind": "agent",
+      "ID": "schema-check-agent",
+      "Authority": null,
+      "DisplayName": "Schema check agent",
+      "Organization": null
+    },
+    "Status": "assigned",
+    "Priority": "normal",
+    "DueAt": null,
+    "CompletedAt": null,
+    "Result": null
+  }
+}
