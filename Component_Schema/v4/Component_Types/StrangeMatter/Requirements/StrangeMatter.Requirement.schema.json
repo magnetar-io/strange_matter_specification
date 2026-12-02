@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Requirement",
+  "version": "1.0",
+  "HeaderSchemaVersion": "4.4",
+  "description": "A reusable requirement statement. ComponentClassification gives its stable subtype, such as design requirement or inspection requirement. Applicability and statement values remain in Payload; source and task links are exact component relations.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "Payload"
+  ],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Requirement"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "ComponentClassification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Requirement"
+            }
+          }
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": [
+        "Statement"
+      ],
+      "properties": {
+        "Statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "AcceptanceCriteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "Rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "Applicability": {
+          "enum": [
+            "building",
+            "area",
+            "room",
+            null
+          ],
+          "description": "Where this requirement applies; classification names the stable requirement subtype."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Room.Specification.Item",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.0",
+    "ComponentClassification": "individual desk",
+    "Status": "active",
+    "EntityGUID": "019d0000-0000-7000-8000-0000000020f3",
+    "ComponentGUID": "019f0000-0000-7000-8000-000000003011",
+    "ComponentVersionGUID": "019f0000-0000-7000-8000-000000003012",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "extends",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-0000000020f8",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-0000000020f9"
+        },
+        "Qualifier": null
+      },
+      {
+        "Scope": "component",
+        "Kind": "implements_requirement",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-000000002041",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-000000002042"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": "tool",
+      "ToolID": "example-room-specification-service",
+      "Authority": null,
+      "Version": "1.0",
+      "RunID": "room-spec-run-1"
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "Description": "Individual desk with task light",
+    "Quantity": 1,
+    "Unit": "set",
+    "Notes": null
+  }
+}

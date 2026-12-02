@@ -1,0 +1,63 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Requirement",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.0",
+    "ComponentClassification": "design requirement",
+    "Status": "active",
+    "EntityGUID": "019d0000-0000-7000-8000-000000002018",
+    "ComponentGUID": "019d0000-0000-7000-8000-00000000201d",
+    "ComponentVersionGUID": "019d0000-0000-7000-8000-00000000201e",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "extracted_from",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-000000002006",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-000000002007"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": "tool",
+      "ToolID": "example-requirement-extractor",
+      "Authority": null,
+      "Version": "1.0",
+      "RunID": "requirements-run-1"
+    },
+    "Context": {
+      "Path": "file:///example/project/requirements/design-requirements.pdf",
+      "Document": {
+        "Name": "design-requirements.pdf"
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "Statement": "The lobby must provide clear orientation to the public and staff routes.",
+    "AcceptanceCriteria": [],
+    "Rationale": null,
+    "Applicability": "area"
+  }
+}

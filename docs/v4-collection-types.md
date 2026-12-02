@@ -1,6 +1,6 @@
 # V4 collection type boundaries
 
-The publisher-qualified `ComponentType` names a reusable component contract and its use. `StrangeMatter.Collection.Hierarchy.Membership` describes a Strange Matter collection used as a hierarchy, in the same way that `IFC.BRep.Instance` describes reusable B-rep geometry used as an instance. A type schema requires the complete string. A component classification identifies the collection component's specific application, such as a building program hierarchy, without changing the collection type. A separate Entity.Classification component identifies the collection entity's kind. The use name describes the component itself; it does not point to another component.
+The publisher-qualified `ComponentType` names a reusable component contract and its use. `StrangeMatter.Collection.Hierarchy.Membership` describes a Strange Matter collection used as a hierarchy, in the same way that `IFC.BRep.Instance` describes reusable B-rep geometry used as an instance. A type schema requires the complete string. A component classification identifies the collection component's specific application, such as a building program hierarchy, without changing the collection type. A separate Entity.Classification component is optional when an additional entity-wide taxonomy needs independent authorship or versioning. The use name describes the component itself; it does not point to another component.
 
 ## Every collection is an entity
 

@@ -89,10 +89,16 @@
       "$ref": "#/$defs/Types/StrangeMatter.Recording.Video"
     },
     {
+      "$ref": "#/$defs/Types/StrangeMatter.Requirement"
+    },
+    {
       "$ref": "#/$defs/Types/StrangeMatter.Requirement.Design"
     },
     {
       "$ref": "#/$defs/Types/StrangeMatter.Room.Specification"
+    },
+    {
+      "$ref": "#/$defs/Types/StrangeMatter.Room.Specification.Item"
     },
     {
       "$ref": "#/$defs/Types/StrangeMatter.Sheet.PageGeometry"
@@ -3378,12 +3384,97 @@
           }
         }
       },
+      "StrangeMatter.Requirement": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Requirement",
+        "version": "1.0",
+        "HeaderSchemaVersion": "4.4",
+        "description": "A reusable requirement statement. ComponentClassification gives its stable subtype, such as design requirement or inspection requirement. Applicability and statement values remain in Payload; source and task links are exact component relations.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Requirement"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Requirement"
+                  }
+                }
+              },
+              "HeaderSchemaVersion": {
+                "const": "4.4"
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "Statement"
+            ],
+            "properties": {
+              "Statement": {
+                "type": "string",
+                "minLength": 1
+              },
+              "AcceptanceCriteria": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "Rationale": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Applicability": {
+                "enum": [
+                  "building",
+                  "area",
+                  "room",
+                  null
+                ],
+                "description": "Where this requirement applies; classification names the stable requirement subtype."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
       "StrangeMatter.Requirement.Design": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "StrangeMatter.Requirement.Design",
         "version": "1.0",
         "HeaderSchemaVersion": "4.4",
-        "description": "One independently versioned design requirement extracted from a source or authored directly. Classification states its application, such as building-wide, area, or room requirement. Source document version references belong in Relations and the position within the document belongs in a Document.Source sibling component.",
+        "description": "Deprecated V4 requirement subtype retained for stored instances. New producers use StrangeMatter.Requirement with ComponentClassification design requirement or another stable subtype. One independently versioned design requirement extracted from a source or authored directly. Classification states its application, such as building-wide, area, or room requirement. Source document version references belong in Relations and the position within the document belongs in a Document.Source sibling component.",
         "allOf": [
           {
             "$ref": "#/$defs/Envelope"
@@ -3452,14 +3543,15 @@
             },
             "additionalProperties": false
           }
-        }
+        },
+        "deprecated": true
       },
       "StrangeMatter.Room.Specification": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "StrangeMatter.Room.Specification",
         "version": "1.0",
         "HeaderSchemaVersion": "4.4",
-        "description": "A room specification layered onto one exact Program.Space component version. Payload Items are values, each with a local ItemKey. An extends relation pins the Program.Space version; implements_requirement relations point to exact Requirement.Design versions and use Qualifier.ItemKey to identify the supported item. A resolver checks that every referenced ItemKey exists in Payload.",
+        "description": "Deprecated aggregate room specification retained for historical V4 instances. Its payload item keys were used to qualify requirement links. New producers use one StrangeMatter.Room.Specification.Item component per item, with exact links entirely in Instance.Relations. A room specification layered onto one exact Program.Space component version. Payload Items are values, each with a local ItemKey. An extends relation pins the Program.Space version; implements_requirement relations point to exact Requirement versions and use Qualifier.ItemKey to identify the supported item. A resolver checks that every referenced ItemKey exists in Payload.",
         "allOf": [
           {
             "$ref": "#/$defs/Envelope"
@@ -3621,6 +3713,131 @@
                   },
                   "additionalProperties": false
                 }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "deprecated": true
+      },
+      "StrangeMatter.Room.Specification.Item": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "StrangeMatter.Room.Specification.Item",
+        "version": "1.0",
+        "HeaderSchemaVersion": "4.4",
+        "description": "One independently versioned room specification item on a Program.Space entity. ComponentClassification states the item kind. An extends relation pins the exact Program.Space version; implements_requirement relations point to exact Requirement versions. All cross-component links are in Instance.Relations, not in Payload.",
+        "allOf": [
+          {
+            "$ref": "#/$defs/Envelope"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "Payload"
+        ],
+        "properties": {
+          "Instance": {
+            "type": "object",
+            "required": [
+              "Relations"
+            ],
+            "properties": {
+              "ComponentType": {
+                "const": "StrangeMatter.Room.Specification.Item"
+              },
+              "SchemaVersion": {
+                "const": "1.0"
+              },
+              "ComponentClassification": {
+                "type": "string",
+                "minLength": 1
+              },
+              "PayloadDataType": {
+                "const": "application/json"
+              },
+              "InheritsFrom": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "ComponentType": {
+                    "const": "StrangeMatter.Room.Specification.Item"
+                  }
+                }
+              },
+              "Relations": {
+                "type": "array",
+                "allOf": [
+                  {
+                    "contains": {
+                      "type": "object",
+                      "required": [
+                        "Kind",
+                        "Scope"
+                      ],
+                      "properties": {
+                        "Kind": {
+                          "const": "extends"
+                        },
+                        "Scope": {
+                          "const": "component"
+                        }
+                      }
+                    },
+                    "minContains": 1,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "required": [
+                        "Kind",
+                        "Scope"
+                      ],
+                      "properties": {
+                        "Kind": {
+                          "const": "implements_requirement"
+                        },
+                        "Scope": {
+                          "const": "component"
+                        }
+                      }
+                    },
+                    "minContains": 1
+                  }
+                ]
+              },
+              "HeaderSchemaVersion": {
+                "const": "4.4"
+              }
+            }
+          },
+          "Payload": {
+            "type": "object",
+            "required": [
+              "Description",
+              "Quantity",
+              "Unit"
+            ],
+            "properties": {
+              "Description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "Quantity": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "Unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "Notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "additionalProperties": false
@@ -4488,8 +4705,10 @@
     "Recordings/StrangeMatter.Recording.Transcript.schema.json",
     "Recordings/StrangeMatter.Recording.TranscriptProvenance.schema.json",
     "Recordings/StrangeMatter.Recording.Video.schema.json",
-    "Requirements/StrangeMatter.Requirement.Design.schema.json",
-    "Specifications/StrangeMatter.Room.Specification.schema.json",
+    "Requirements/StrangeMatter.Requirement.schema.json",
+    "Deprecated/StrangeMatter.Requirement.Design.schema.json",
+    "Deprecated/StrangeMatter.Room.Specification.schema.json",
+    "Specifications/StrangeMatter.Room.Specification.Item.schema.json",
     "Drawings/StrangeMatter.Sheet.PageGeometry.schema.json",
     "Spatial/StrangeMatter.Spatial.Context.schema.json",
     "Views/StrangeMatter.View.2D.DisplaySettings.schema.json",

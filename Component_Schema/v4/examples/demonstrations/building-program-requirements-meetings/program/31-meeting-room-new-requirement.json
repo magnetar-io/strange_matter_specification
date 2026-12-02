@@ -1,0 +1,65 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Requirement",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.0",
+    "ComponentClassification": "design requirement",
+    "Status": "active",
+    "EntityGUID": "019d0000-0000-7000-8000-0000000020dd",
+    "ComponentGUID": "019e0000-0000-7000-8000-000000000003",
+    "ComponentVersionGUID": "019e0000-0000-7000-8000-000000000004",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "result_of_instruction",
+        "Target": {
+          "ComponentGUID": "019e0000-0000-7000-8000-000000000001",
+          "ComponentVersionGUID": "019e0000-0000-7000-8000-000000000002"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": "agent",
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": "program-requirements-agent",
+      "Version": null
+    },
+    "Source": {
+      "Kind": "tool",
+      "ToolID": "example-program-editor",
+      "Authority": null,
+      "Version": "1.0",
+      "RunID": "room-requirement-1"
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "Statement": "The Meeting Room must provide one accessible control point for the hybrid meeting system.",
+    "AcceptanceCriteria": [
+      "One control point operates the room display and audio system."
+    ],
+    "Rationale": "Meeting 2 requested a simpler control interface.",
+    "Applicability": "room"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Room.Specification",
+  "version": "1.0",
+  "HeaderSchemaVersion": "4.4",
+  "description": "Deprecated aggregate room specification retained for historical V4 instances. Its payload item keys were used to qualify requirement links. New producers use one StrangeMatter.Room.Specification.Item component per item, with exact links entirely in Instance.Relations. A room specification layered onto one exact Program.Space component version. Payload Items are values, each with a local ItemKey. An extends relation pins the Program.Space version; implements_requirement relations point to exact Requirement versions and use Qualifier.ItemKey to identify the supported item. A resolver checks that every referenced ItemKey exists in Payload.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "Payload"
+  ],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Room.Specification"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "ComponentClassification": {
+          "const": "room specification"
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Room.Specification"
+            }
+          }
+        },
+        "Relations": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "Kind",
+                  "Scope"
+                ],
+                "properties": {
+                  "Kind": {
+                    "const": "extends"
+                  },
+                  "Scope": {
+                    "const": "component"
+                  }
+                }
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "Kind",
+                  "Scope"
+                ],
+                "properties": {
+                  "Kind": {
+                    "const": "implements_requirement"
+                  },
+                  "Scope": {
+                    "const": "component"
+                  }
+                }
+              },
+              "minContains": 1
+            }
+          ],
+          "items": {
+            "if": {
+              "properties": {
+                "Kind": {
+                  "const": "implements_requirement"
+                }
+              },
+              "required": [
+                "Kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "Qualifier"
+              ],
+              "properties": {
+                "Scope": {
+                  "const": "component"
+                },
+                "Qualifier": {
+                  "type": "object",
+                  "required": [
+                    "ItemKey"
+                  ],
+                  "properties": {
+                    "ItemKey": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": [
+        "Items"
+      ],
+      "properties": {
+        "Items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "Key",
+              "Description",
+              "Quantity",
+              "Unit"
+            ],
+            "properties": {
+              "Key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "Description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "Quantity": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "Unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "Notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "deprecated": true
+}

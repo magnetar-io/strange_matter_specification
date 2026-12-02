@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrangeMatter.Room.Specification.Item",
+  "version": "1.0",
+  "HeaderSchemaVersion": "4.4",
+  "description": "One independently versioned room specification item on a Program.Space entity. ComponentClassification states the item kind. An extends relation pins the exact Program.Space version; implements_requirement relations point to exact Requirement versions. All cross-component links are in Instance.Relations, not in Payload.",
+  "allOf": [
+    {
+      "$ref": "../../../Header_Schema/component_v4.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "Payload"
+  ],
+  "properties": {
+    "Instance": {
+      "type": "object",
+      "required": [
+        "Relations"
+      ],
+      "properties": {
+        "ComponentType": {
+          "const": "StrangeMatter.Room.Specification.Item"
+        },
+        "SchemaVersion": {
+          "const": "1.0"
+        },
+        "ComponentClassification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "PayloadDataType": {
+          "const": "application/json"
+        },
+        "InheritsFrom": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ComponentType": {
+              "const": "StrangeMatter.Room.Specification.Item"
+            }
+          }
+        },
+        "Relations": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "Kind",
+                  "Scope"
+                ],
+                "properties": {
+                  "Kind": {
+                    "const": "extends"
+                  },
+                  "Scope": {
+                    "const": "component"
+                  }
+                }
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "Kind",
+                  "Scope"
+                ],
+                "properties": {
+                  "Kind": {
+                    "const": "implements_requirement"
+                  },
+                  "Scope": {
+                    "const": "component"
+                  }
+                }
+              },
+              "minContains": 1
+            }
+          ]
+        },
+        "HeaderSchemaVersion": {
+          "const": "4.4"
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "required": [
+        "Description",
+        "Quantity",
+        "Unit"
+      ],
+      "properties": {
+        "Description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Quantity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "Unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

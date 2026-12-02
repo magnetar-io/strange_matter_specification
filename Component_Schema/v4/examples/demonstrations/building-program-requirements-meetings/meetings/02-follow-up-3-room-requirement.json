@@ -1,0 +1,77 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Instruction",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.1",
+    "ComponentClassification": "create room design requirement",
+    "Status": "active",
+    "EntityGUID": "019c0000-0000-7000-8000-000000001015",
+    "ComponentGUID": "019e0000-0000-7000-8000-000000000001",
+    "ComponentVersionGUID": "019e0000-0000-7000-8000-000000000002",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "requests_requirement_for",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-0000000020e2",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-0000000020e3"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": "human",
+      "HumanID": "alex@example.org",
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": "tool",
+      "ToolID": "example-meeting-notes",
+      "Authority": null,
+      "Version": "1.0",
+      "RunID": "meeting-02"
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "Topics": [
+      "meeting room",
+      "hybrid meetings"
+    ],
+    "Issues": [],
+    "Instruction": "Add a design requirement for a single accessible control point for the Meeting Room hybrid meeting system.",
+    "AssignedTo": {
+      "Kind": "agent",
+      "ID": "program-requirements-agent",
+      "Authority": null,
+      "DisplayName": "Program requirements agent",
+      "Organization": null
+    },
+    "Status": "completed",
+    "Priority": "normal",
+    "DueAt": null,
+    "CompletedAt": "2026-10-14T15:00:00-04:00",
+    "Result": "Added the Meeting Room control requirement to the program space."
+  }
+}

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1030" viewBox="0 0 1800 1030" role="img" aria-labelledby="title desc">
+<title id="title">V4 building program and meeting connection fields</title>
+<desc id="desc">Light diagram showing exact Instance.Relations targets, shared entity identity, and the collection payload membership exception.</desc>
+<rect width="1800" height="1030" fill="#f8fafc"/>
+<text x="40" y="42" fill="#0f172a" font-family="Arial, sans-serif" font-size="32" font-weight="700">How the V4 components connect</text>
+<text x="40" y="72" fill="#475569" font-family="Arial, sans-serif" font-size="19" font-weight="400">Solid arrows are exact references. Dashed lines group components with one EntityGUID.</text>
+<text x="40" y="110" fill="#475569" font-family="Arial, sans-serif" font-size="17" font-weight="700">MEETING</text>
+<text x="650" y="110" fill="#475569" font-family="Arial, sans-serif" font-size="17" font-weight="700">PROGRAM</text>
+<text x="1260" y="110" fill="#475569" font-family="Arial, sans-serif" font-size="17" font-weight="700">SOURCE DOCUMENTS</text>
+<rect x="40" y="130" width="500" height="130" rx="14" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+<text x="60" y="162" fill="#0f172a" font-family="Arial, sans-serif" font-size="23" font-weight="700">Meeting series</text>
+<text x="60" y="191" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentType: Collection.Series.Membership</text>
+<text x="60" y="214" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Payload[]: exact meeting component versions</text>
+<text x="60" y="237" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Instance.EntityGUID: series entity</text>
+<rect x="40" y="310" width="500" height="130" rx="14" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+<text x="60" y="342" fill="#0f172a" font-family="Arial, sans-serif" font-size="23" font-weight="700">Meeting 2</text>
+<text x="60" y="371" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Identity, Meeting.Info, transcript, recording</text>
+<text x="60" y="394" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Instruction shares this EntityGUID</text>
+<text x="60" y="417" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Member of series via collection Payload[]</text>
+<rect x="40" y="490" width="500" height="145" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="60" y="522" fill="#0f172a" font-family="Arial, sans-serif" font-size="23" font-weight="700">Room requirement instruction</text>
+<text x="60" y="551" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentType: Instruction</text>
+<text x="60" y="574" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Instance.Relations.Kind: requests_requirement_for</text>
+<text x="60" y="597" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Target: Program.Space ComponentGUID + VersionGUID</text>
+<rect x="40" y="700" width="500" height="145" rx="14" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+<text x="60" y="732" fill="#0f172a" font-family="Arial, sans-serif" font-size="23" font-weight="700">New room requirement</text>
+<text x="60" y="761" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentType: Requirement</text>
+<text x="60" y="784" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentClassification: design requirement</text>
+<text x="60" y="807" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Relations: result_of_instruction -&gt; exact instruction</text>
+<rect x="650" y="130" width="500" height="130" rx="14" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+<text x="670" y="162" fill="#0f172a" font-family="Arial, sans-serif" font-size="23" font-weight="700">Building program</text>
+<text x="670" y="191" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentType: Collection.Hierarchy.Membership</text>
+<text x="670" y="214" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Payload.Entries[].Member: department versions</text>
+<text x="670" y="237" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Instance.EntityGUID: program entity</text>
+<rect x="650" y="310" width="500" height="130" rx="14" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+<text x="670" y="342" fill="#0f172a" font-family="Arial, sans-serif" font-size="23" font-weight="700">Public department</text>
+<text x="670" y="371" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentType: Collection.Hierarchy.Membership</text>
+<text x="670" y="394" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Payload.Entries[].Member: space versions</text>
+<text x="670" y="417" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Instance.EntityGUID: department entity</text>
+<rect x="650" y="490" width="500" height="145" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="670" y="522" fill="#0f172a" font-family="Arial, sans-serif" font-size="23" font-weight="700">Meeting Room program space</text>
+<text x="670" y="551" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentType: Program.Space</text>
+<text x="670" y="574" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Relations: extracted_from -&gt; CSV asset</text>
+<text x="670" y="597" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Document.Source extends this version (cell locator)</text>
+<rect x="650" y="700" width="500" height="145" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="670" y="732" fill="#0f172a" font-family="Arial, sans-serif" font-size="23" font-weight="700">Room specification item</text>
+<text x="670" y="761" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentType: Room.Specification.Item</text>
+<text x="670" y="784" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Relations: extends -&gt; Program.Space</text>
+<text x="670" y="807" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Relations: implements_requirement -&gt; Requirement</text>
+<rect x="1260" y="130" width="500" height="130" rx="14" fill="#ecfccb" stroke="#65a30d" stroke-width="2"/>
+<text x="1280" y="162" fill="#0f172a" font-family="Arial, sans-serif" font-size="23" font-weight="700">Requirements PDF</text>
+<text x="1280" y="191" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentType: Document.Asset</text>
+<text x="1280" y="214" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">PayloadDataType: application/pdf</text>
+<text x="1280" y="237" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentGUID + VersionGUID: exact source</text>
+<rect x="1260" y="310" width="500" height="130" rx="14" fill="#ecfccb" stroke="#65a30d" stroke-width="2"/>
+<text x="1280" y="342" fill="#0f172a" font-family="Arial, sans-serif" font-size="23" font-weight="700">PDF design requirements (20)</text>
+<text x="1280" y="371" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentType: Requirement</text>
+<text x="1280" y="394" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentClassification: design requirement</text>
+<text x="1280" y="417" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Relations: extracted_from -&gt; PDF asset</text>
+<rect x="1260" y="490" width="500" height="145" rx="14" fill="#ecfccb" stroke="#65a30d" stroke-width="2"/>
+<text x="1280" y="522" fill="#0f172a" font-family="Arial, sans-serif" font-size="23" font-weight="700">Typical space list CSV</text>
+<text x="1280" y="551" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentType: Document.Asset</text>
+<text x="1280" y="574" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">PayloadDataType: text/csv</text>
+<text x="1280" y="597" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">ComponentGUID + VersionGUID: exact source</text>
+<rect x="1260" y="700" width="500" height="145" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="1280" y="732" fill="#0f172a" font-family="Arial, sans-serif" font-size="23" font-weight="700">Connection rule</text>
+<text x="1280" y="761" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Direct links: Instance.Relations.Target</text>
+<text x="1280" y="784" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Exact target: ComponentGUID + ComponentVersionGUID</text>
+<text x="1280" y="807" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Collection members: Payload exception</text>
+<text x="1280" y="830" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="400">Ordinary Payload: values only</text>
+<path d="M290 260 L290 310" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polygon points="290,310 284,298 296,298" fill="#334155"/>
+<text x="305" y="292" fill="#334155" font-family="Arial, sans-serif" font-size="15" font-weight="600">Payload[] member</text>
+<path d="M290 440 L290 490" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="7 6"/>
+<text x="305" y="473" fill="#334155" font-family="Arial, sans-serif" font-size="15" font-weight="600">same EntityGUID</text>
+<path d="M500 700 L500 635" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polygon points="500,635 494,647 506,647" fill="#334155"/>
+<text x="422" y="674" fill="#334155" font-family="Arial, sans-serif" font-size="15" font-weight="600">result of</text>
+<path d="M540 562 L650 562" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polygon points="650,562 638,556 638,568" fill="#334155"/>
+<text x="554" y="548" fill="#334155" font-family="Arial, sans-serif" font-size="15" font-weight="600">Relations</text>
+<path d="M900 260 L900 310" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polygon points="900,310 894,298 906,298" fill="#334155"/>
+<text x="915" y="292" fill="#334155" font-family="Arial, sans-serif" font-size="15" font-weight="600">Payload member</text>
+<path d="M900 440 L900 490" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polygon points="900,490 894,478 906,478" fill="#334155"/>
+<text x="915" y="473" fill="#334155" font-family="Arial, sans-serif" font-size="15" font-weight="600">Payload member</text>
+<path d="M880 700 L880 635" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polygon points="880,635 874,647 886,647" fill="#334155"/>
+<text x="894" y="674" fill="#334155" font-family="Arial, sans-serif" font-size="15" font-weight="600">extends</text>
+<path d="M650 777 L540 777" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polygon points="540,777 552,771 552,783" fill="#334155"/>
+<text x="548" y="764" fill="#334155" font-family="Arial, sans-serif" font-size="15" font-weight="600">implements</text>
+<path d="M1150 562 L1260 562" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polygon points="1260,562 1248,556 1248,568" fill="#334155"/>
+<text x="1154" y="548" fill="#334155" font-family="Arial, sans-serif" font-size="15" font-weight="600">extracted from</text>
+<path d="M1510 310 L1510 260" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polygon points="1510,260 1504,272 1516,272" fill="#334155"/>
+<text x="1523" y="292" fill="#334155" font-family="Arial, sans-serif" font-size="15" font-weight="600">extracted from</text>
+<path d="M1150 790 L1205 790 L1205 375 L1260 375" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polygon points="1260,375 1248,369 1248,381" fill="#334155"/>
+<text x="40" y="940" fill="#0f172a" font-family="Arial, sans-serif" font-size="21" font-weight="700">Direct links are discoverable from Instance without reading ordinary Payload.</text>
+<text x="40" y="973" fill="#475569" font-family="Arial, sans-serif" font-size="18" font-weight="400">Collection membership remains in Payload by the current V4 contract; its header identifies the collection, but does not list members.</text>
+</svg>

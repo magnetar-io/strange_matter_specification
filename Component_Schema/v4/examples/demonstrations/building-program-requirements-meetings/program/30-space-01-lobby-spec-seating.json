@@ -1,0 +1,72 @@
+{
+  "Instance": {
+    "ComponentType": "StrangeMatter.Room.Specification.Item",
+    "HeaderSchemaVersion": "4.4",
+    "SchemaVersion": "1.0",
+    "ComponentClassification": "waiting seating",
+    "Status": "active",
+    "EntityGUID": "019d0000-0000-7000-8000-0000000020d2",
+    "ComponentGUID": "019f0000-0000-7000-8000-000000003003",
+    "ComponentVersionGUID": "019f0000-0000-7000-8000-000000003004",
+    "PayloadDataType": "application/json",
+    "Date": null,
+    "ForeignIDs": {},
+    "Relations": [
+      {
+        "Scope": "component",
+        "Kind": "extends",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-0000000020d7",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-0000000020d8"
+        },
+        "Qualifier": null
+      },
+      {
+        "Scope": "component",
+        "Kind": "implements_requirement",
+        "Target": {
+          "ComponentGUID": "019d0000-0000-7000-8000-000000002026",
+          "ComponentVersionGUID": "019d0000-0000-7000-8000-000000002027"
+        },
+        "Qualifier": null
+      }
+    ],
+    "InheritsFrom": null
+  },
+  "Provenance": {
+    "Initiator": {
+      "Kind": null,
+      "HumanID": null,
+      "Authority": null,
+      "DisplayName": null,
+      "Email": null,
+      "AgentID": null,
+      "Version": null
+    },
+    "Source": {
+      "Kind": "tool",
+      "ToolID": "example-room-specification-service",
+      "Authority": null,
+      "Version": "1.0",
+      "RunID": "room-spec-run-1"
+    },
+    "Context": {
+      "Path": null,
+      "Document": {
+        "Name": null
+      },
+      "DataSource": null,
+      "ProjectName": null,
+      "ProjectNumber": null,
+      "Alias1": null,
+      "Alias2": null,
+      "Alias3": null
+    }
+  },
+  "Payload": {
+    "Description": "Waiting seats",
+    "Quantity": 1,
+    "Unit": "set",
+    "Notes": null
+  }
+}
